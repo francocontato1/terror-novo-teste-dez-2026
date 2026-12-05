@@ -34,19 +34,20 @@ plt.rcParams.update({
 def tension_curve():
     # (min, tensão, rótulo, tipo)  tipo: T dread, P pico, R respiro
     pts = [
-        (0, 2, "Prólogo", "T"), (1.5, 2.5, "", "T"), (2.7, 4, "Três piscadas", "T"),
+        (0, 2, "Prólogo", "T"), (1.3, 2.5, "", "T"), (2.7, 4, "Três piscadas", "T"),
         (5, 3, "", "T"), (8.5, 4, "", "T"), (11, 5, "Teto com lama", "T"),
         (13, 6, "", "T"), (14.5, 8, "1 · Silhueta", "P"), (16, 3, "", "R"),
-        (19, 5, "Fita do pai", "T"), (22.5, 9, "2 · Paralisia 1994", "P"), (25, 3, "", "R"),
-        (27, 5, "Rádio mudo", "T"), (29, 4, "", "T"), (31, 7, "Miro", "T"),
-        (32.5, 9, "3 · A porta", "P"), (35, 2, "", "R"), (37.5, 5, "Cemitério", "T"),
-        (40.5, 7, "Reviravolta", "T"), (42.5, 6, "", "T"),
-        (43.5, 10, "4 · O sótão", "P"), (45.5, 4, "", "R"), (47, 10, "Clímax · a cova", "P"),
-        (48.5, 1, "Aurora", "R"), (50, 2, "Dormi.", "R"),
+        (19, 5, "Fita do pai", "T"), (21.5, 9, "2 · Paralisia 1994", "P"), (25, 3, "", "R"),
+        (28, 6, "Rádio do Miro", "T"), (31, 7, "", "T"),
+        (32.5, 9, "3 · O trinco", "P"), (35, 2, "", "R"), (37, 5, "Cemitério", "T"),
+        (39.5, 7, "Reviravolta", "T"), (41.5, 6, "", "T"),
+        (42.5, 10, "4 · O sótão", "P"), (44.5, 3.5, "", "R"), (47, 3, "", "R"),
+        (50.5, 10, "Clímax · a cova", "P"),
+        (53, 1, "Aurora", "R"), (55, 2, "Dormi.", "R"),
     ]
     x = np.array([p[0] for p in pts])
     y = np.array([p[1] for p in pts])
-    xs = np.linspace(0, 50, 600)
+    xs = np.linspace(0, 55, 660)
     ys = np.interp(xs, x, y)
     # suaviza levemente
     k = np.exp(-np.linspace(-2, 2, 15) ** 2)
@@ -56,7 +57,7 @@ def tension_curve():
     fig, ax = plt.subplots(figsize=(14, 5.2), dpi=150)
     fig.patch.set_facecolor(BG)
     ax.set_facecolor(BG)
-    for a, b, name in [(0, 15, "ATO 1 · VAZANTE"), (15, 42, "ATO 2 · O FUNDO"), (42, 50, "ATO 3 · A CHEIA")]:
+    for a, b, name in [(0, 15, "ATO 1 · VAZANTE"), (15, 41, "ATO 2 · O FUNDO"), (41, 54, "ATO 3 · A CHEIA")]:
         ax.axvspan(a, b, color="#ffffff", alpha=0.02 if name.startswith("ATO 2") else 0.0)
         ax.text((a + b) / 2, 10.8, name, ha="center", va="bottom", fontsize=9, color=DIM)
         ax.axvline(b, color=DIM, lw=0.5, ls=":")
@@ -70,7 +71,7 @@ def tension_curve():
             ax.scatter([px], [py], s=18, color="#7fa0b8", zorder=5)
         elif lab:
             ax.text(px, py + 0.35, lab, ha="center", fontsize=7.5, color=FG, alpha=0.85)
-    ax.set_xlim(0, 50)
+    ax.set_xlim(0, 55)
     ax.set_ylim(0, 11.6)
     ax.set_xlabel("minutos de jogo (playthrough de referência)")
     ax.set_ylabel("tensão")
@@ -170,7 +171,6 @@ def map_desterro():
     # casa de Zilá, parte mais baixa, perto do antigo rio
     house(ax, 52, 22, 9, 8, "Casa de\nDona Zilá", color="#5d4f3c", lw=1.2)
     ax.text(56.5, 19.8, "porta pregada · sótão", fontsize=6.5, color=ACCENT, ha="center")
-    ax.plot([45, 52], [44, 30], color="#8a7b64", lw=1.6, alpha=0.7, ls="--")
 
     # oratórios (saves)
     for (ox, oy) in [(90, 83), (62, 58.5), (9, 47), (36, 69), (30, 26), (66, 34)]:
@@ -180,6 +180,26 @@ def map_desterro():
     rx, ry = zip(*route)
     ax.plot(rx, ry, color=ACCENT, lw=0.9, ls=(0, (2, 3)), alpha=0.8)
 
+    # postes e fiação da Rua Direita (ela atravessa a rua por eles)
+    for px in (14, 24, 34, 44, 54):
+        ax.plot([px], [57.4], marker="s", ms=2.5, color="#b8a98a")
+        ax.plot([px], [51.6], marker="s", ms=2.5, color="#b8a98a")
+        ax.plot([px, px], [51.6, 57.4], color="#b8a98a", lw=0.4, alpha=0.7)
+    ax.plot([14, 54], [57.4, 57.4], color="#b8a98a", lw=0.4, alpha=0.6)
+    ax.text(60.5, 51.2, "postes + fiação", fontsize=6.5, color=DIM)
+    # cerca de mourão até a casa de Zilá e mangueira morta
+    ax.plot([42, 47, 52, 55], [44, 38, 33, 30.2], color="#b8a98a", lw=0.8, ls=(0, (1, 1.5)))
+    ax.text(48.5, 38.6, "cerca de mourão", fontsize=6.5, color=DIM, rotation=-48)
+    ax.plot([61.8], [30.5], marker="*", ms=9, color="#9a8f78")
+    ax.text(63.2, 30.6, "mangueira morta", fontsize=6.5, color=DIM)
+    ax.plot([26.5], [37.6], marker="*", ms=8, color="#9a8f78")
+    # trilha de tábuas da Lúcia
+    ax.plot([45, 48, 50, 53], [43.5, 37, 33, 30], color=ACCENT, lw=1.6, alpha=0.45)
+    ax.text(41.5, 34.5, "tábuas da Lúcia", fontsize=6.5, color=ACCENT, rotation=-60)
+    # casas de pau a pique com chão de terra (seguras)
+    for (hx, hy) in [(64, 64), (66, 44)]:
+        ax.add_patch(Rectangle((hx, hy), 5, 4, facecolor="#7a6247", edgecolor="#c9a46a", lw=0.8))
+    ax.text(66.5, 69.2, "pau a pique\n(chão de terra)", fontsize=6.3, color="#c9a46a", ha="center")
     # legenda
     ax.plot([4], [94], marker="^", ms=7, color="#e6d7a6")
     ax.text(6, 93.6, "oratório (salvar)", fontsize=7.5, color=FG)
@@ -191,6 +211,8 @@ def map_desterro():
     ax.text(6, 83.2, "rota principal", fontsize=7.5, color=FG)
     ax.add_patch(Rectangle((3, 79.6), 2.2, 1.6, facecolor=MUD, edgecolor=FG, lw=0.6))
     ax.text(6, 80, "barro a céu aberto (ela não pisa)", fontsize=7.5, color=FG)
+    ax.add_patch(Rectangle((3, 76.2), 2.2, 1.6, facecolor="#7a6247", edgecolor="#c9a46a", lw=0.8))
+    ax.text(6, 76.6, "casa com chão de terra (segura)", fontsize=7.5, color=FG)
 
     ax.text(60, 97, "DESTERRO — leito seco da represa do Paraúna (esquemático, ~600 × 500 m)",
             fontsize=11, color=FG, ha="center")
