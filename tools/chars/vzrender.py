@@ -84,12 +84,12 @@ def game_rig(cam_obj, target, radius):
     world((0.02, 0.025, 0.04), 0.25)
     t = Vector(target); r = radius
     # moon rim: behind-left, high
-    light('SUN', t + Vector((-1.0, 2.0, 2.2)), t, 1.6, (0.55, 0.66, 1.0), size=math.radians(1.5), name='_rvmoon')
+    light('SUN', t + Vector((-1.0, 2.0, 2.2)), t, 5.0, (0.55, 0.66, 1.0), size=math.radians(1.5), name='_rvmoon')
     # flashlight: from camera, slightly right/below (held in right hand)
     cm = cam_obj.matrix_world
     pos = cm @ Vector((0.12 * r, -0.10 * r, 0.0))
     d = (cam_obj.location - t).length
-    light('SPOT', pos, t, 60 * d * d, (1.0, 0.80, 0.58), size=0.015, spot=math.radians(32), blend=0.55, name='_rvflash')
+    light('SPOT', pos, t, 900 * d * d, (1.0, 0.80, 0.58), size=0.015, spot=math.radians(44), blend=0.5, name='_rvflash')
 
 
 def render(path):

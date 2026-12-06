@@ -211,8 +211,9 @@ export class AudioEngine {
     }
   }
 
-  duck(amount: number, ramp = 0.4): void {
-    this.ducker.gain.setTargetAtTime(1 - amount, this.ctx.currentTime, ramp / 3);
+  /** Nível de ambiente+música (1 = normal, 0.5 = abaixado para a voz, 0 = mudo). */
+  duck(level: number, ramp = 0.4): void {
+    this.ducker.gain.setTargetAtTime(level, this.ctx.currentTime, ramp / 3);
   }
 
   play(id: string, opts: PlayOpts = {}): Handle {

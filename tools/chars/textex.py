@@ -127,7 +127,7 @@ def remove_painted_hair(a, seed=1):
 
 
 def grade_skin(src, dst_prefix, sat=0.75, val=1.0, hue_shift=0.0, tint=(1, 1, 1), size=2048, detail=1.0, nstrength=2.5,
-               pallor=0.0, pallor_col=(0.42, 0.45, 0.47), mud=None, marble=0.0, seed=1, gamma=1.0, base_rough=0.6,
+               pallor=0.0, pallor_col=(0.42, 0.45, 0.47), pallor_lift=1.0, mud=None, marble=0.0, seed=1, gamma=1.0, base_rough=0.6,
                dehair=False, freckles=0.0, stubble=0.0):
     a = load(src)[..., :3]
     a = resize(a, (size, size)) if a.shape[0] != size else a
@@ -148,7 +148,8 @@ def grade_skin(src, dst_prefix, sat=0.75, val=1.0, hue_shift=0.0, tint=(1, 1, 1)
     if pallor > 0:
         # drowned pallor: desaturate toward ashen grey-blue, keep luminance structure
         g = lum(c)[..., None]
-        ash = np.array(pallor_col) * (0.55 + 0.9 * g / (g.mean() + 1e-6))
+        pc = np.array(pallor_col); pc = pc / (pc.mean() + 1e-6)   # pallor_col = hue only, luminance preserved
+        ash = g * pc * pallor_lift
         c = c * (1 - pallor) + ash * pallor
     if marble > 0:
         v = fbm(L.shape, 10, 6, seed + 3)
@@ -242,6 +243,60 @@ def eye_texture(src, dst, milky=0.0, iris_tint=(1, 1, 1), sclera=(0.92, 0.88, 0.
     save(c, dst)
 
 
+def hair_clump_atlas(dst, color, size=(512, 1024), cols=8, seed=0, curl=0.0, curl_freq=9.0, wet=0.0, root_dark=0.25,
+                     strands=(70, 130), tip_converge=None, mud=None, mud_cols=0, spread=0.85, thick=(0.7, 1.4),
+                     len_range=(0.55, 1.0), shade=(0.72, 1.12)):
+    """Hair-card atlas v2: each column is one CLUMP of strands that tapers (wet hair converges to pointed tips).
+    V=0 root (top row of the image), V=1 tip.  RGBA, colour bled into transparent texels (no halo)."""
+    W, H = size; rng = np.random.default_rng(seed)
+    col = np.zeros((H, W, 3), np.float32); A = np.zeros((H, W), np.float32)
+    sw = W / cols
+    y = np.arange(H) / H
+    conv = (0.25 if wet else 0.7) if tip_converge is None else tip_converge
+    for k in range(cols):
+        x0c = k * sw; cx = x0c + sw * 0.5
+        n = int(rng.integers(strands[0], strands[1]))
+        mudk = (k < mud_cols) and mud is not None
+        for s_ in range(n):
+            r0 = (rng.random() - 0.5) * spread * sw
+            L = rng.uniform(*len_range)
+            ph = rng.uniform(0, 6.28)
+            t = np.clip(y / L, 0, 1)
+            xr = cx + r0 * (1 - (1 - conv) * t ** 0.8)
+            xr += rng.normal(0, 0.8) * np.sin(y * rng.uniform(2, 5) * 6.28 + ph)
+            if curl:
+                xr += curl * sw * 0.32 * np.sin(y * curl_freq * 6.28 * rng.uniform(0.85, 1.15) + ph) * np.clip(y * 6, 0, 1)
+            xr = np.clip(xr, x0c + 1.5, x0c + sw - 2.5)
+            w = rng.uniform(*thick)
+            taper = np.clip((L - y) / (0.18 * L), 0, 1) * np.clip(y * 40, 0.3, 1)
+            sh = rng.uniform(*shade)
+            c = np.array(color, np.float32) * sh
+            if mudk:
+                c = c * (1 - 0.6) + np.array(mud, np.float32) * 0.6
+            rootd = 1 - root_dark * np.clip(1 - y * 3, 0, 1)
+            xi = np.floor(xr).astype(int)
+            for dx in (-2, -1, 0, 1, 2):
+                xx = xi + dx
+                d = np.abs(xx + 0.5 - xr)
+                a = np.clip(1 - d / w, 0, 1) * taper
+                sel = a > 0.01
+                rows = np.nonzero(sel)[0]
+                cc = xx[sel]
+                prev = A[rows, cc]
+                upd = a[sel] > prev * 0.6
+                col[rows[upd], cc[upd]] = c[None, :] * rootd[rows[upd], None]
+                A[rows, cc] = np.minimum(1.0, prev + a[sel] * 0.85)
+    rgba = np.concatenate([col, A[..., None]], -1)
+    rgb = rgba[..., :3]; m = (A > 0.02).astype(np.float32)
+    for r in (2, 6, 16, 40):
+        bc = blur(rgb * m[..., None], r); bm = blur(m, r)
+        fill = bc / (bm[..., None] + 1e-6)
+        rgb = np.where(m[..., None] > 0, rgb, fill); m = np.maximum(m, (bm > 0.01).astype(np.float32))
+    rgba[..., :3] = rgb
+    Image.fromarray((np.clip(rgba, 0, 1) * 255).astype(np.uint8), 'RGBA').save(dst)
+    print('[tex]', dst)
+
+
 if __name__ == '__main__':
     job = sys.argv[1]
     if job == 'grade':
@@ -256,3 +311,6 @@ if __name__ == '__main__':
     elif job == 'hair':
         kw = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
         hair_strand_atlas(sys.argv[2], **kw)
+    elif job == 'hair2':
+        kw = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
+        hair_clump_atlas(sys.argv[2], **kw)

@@ -154,7 +154,9 @@ export class Game {
       this.addInteract({ id: 'hide:' + h.id, pos: h.exit.clone().setY(h.exit.y + 1), reach: 1.8, owner: 'level', label: () => (this.hidden ? null : h.label), onUse: () => this.hide(h) });
     }
     const sp = this.level.spawn;
-    this.player = new Player(this.ph, this.input, this.audio, sp.x, 0, sp.z, window.innerWidth / window.innerHeight);
+    // nasce na altura do chão do ponto 'spawn' (a margem alta fica ~12 m acima do zero) e já olhando para a torre
+    this.player = new Player(this.ph, this.input, this.audio, sp.x, this.level.points.spawn?.y ?? 0, sp.z, window.innerWidth / window.innerHeight);
+    this.player.lookYaw = sp.yaw;
     this.player.setShadowRes(q === 'low' ? 512 : q === 'medium' ? 1024 : 1024);
     if (q === 'low') this.player.flashlight.castShadow = false;
     this.scene.add(this.player.yaw);
@@ -270,7 +272,8 @@ export class Game {
         if (epoch === this.epoch) this.hud.clearSub();
         res();
       };
-      h.onEnd(() => { if (!cues) finish(); });
+      // sem entrada no índice de voz (arquivo ainda não gerado), a legenda segue o tempo estimado
+      h.onEnd(() => { if (!cues && info) finish(); });
       const tick = () => {
         if (done) return;
         if (epoch !== this.epoch) { h.stop(0.1); finish(); return; }

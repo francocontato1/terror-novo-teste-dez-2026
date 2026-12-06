@@ -131,7 +131,9 @@ export class PlayerBody {
   }
 
   move(dx: number, dz: number, dt: number): { x: number; y: number; z: number } {
-    this.vy = this.grounded ? -1.0 : Math.max(this.vy - 9.81 * dt, -20);
+    // no chão: empurrão vertical mínimo (o snap cuida das descidas). Com -1 m/s o autostep do Rapier
+    // falhava em degraus > ~0.15 m a velocidade de caminhada; com -0.1 sobe até ~0.3 m.
+    this.vy = this.grounded ? -0.1 : Math.max(this.vy - 9.81 * dt, -20);
     const desired = { x: dx, y: this.vy * dt, z: dz };
     this.kcc.computeColliderMovement(this.collider, desired);
     const m = this.kcc.computedMovement();

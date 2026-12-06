@@ -7,7 +7,9 @@ ZILA_PHENOTYPE = {"gender": 0.0, "age": 0.93, "muscle": 0.35, "weight": 0.12, "p
 ZILA_TARGETS = [("head-fat-decr", 0.6), ("l-cheek-bones-incr", 0.7), ("r-cheek-bones-incr", 0.7),
                 ("l-cheek-volume-decr", 0.6), ("r-cheek-volume-decr", 0.6), ("l-eye-push1-in", 0.4),
                 ("r-eye-push1-in", 0.4), ("mouth-angles-down", 0.25), ("chin-prominent-incr", 0.3),
-                ("head-oval", 0.4), ("nose-volume-decr", 0.2), ("neck-scale-horiz-decr", 0.3),
+                ("head-oval", 0.4), ("nose-flaring-incr", 0.4), ("nose-nostrils-width-incr", 0.35), ("nose-point-width-incr", 0.25),
+                ("l-cheek-trans-down", 0.4), ("r-cheek-trans-down", 0.4), ("l-eye-eyefold-down", 0.4), ("r-eye-eyefold-down", 0.4),
+                ("l-eye-corner2-down", 0.25), ("r-eye-corner2-down", 0.25), ("forehead-temple-decr", 0.4), ("neck-scale-horiz-decr", 0.3),
                 ("mouth-lowerlip-volume-decr", 0.2), ("mouth-upperlip-volume-decr", 0.25),
                 ("l-eye-bag-incr", 0.5), ("r-eye-bag-incr", 0.5)]
 

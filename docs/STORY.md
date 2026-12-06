@@ -257,6 +257,10 @@ Regras: frases curtas, subtexto, mineirês leve e natural, ninguém explica o qu
 > **MIRO (rádio, descida da torre, início do Ato 2):** Tem um oratório na praça. Acende a vela.
 > **MIRO (rádio, Susto 1, lanterna acesa):** Apaga essa luz, moça. Ela vê a luz. (estática) Sai de debaixo de telhado.
 > **MIRO (rádio, Susto 1, lanterna já apagada):** Isso, moça, deixa apagada. Ela vê a luz. (estática) Sai de debaixo de telhado.
+> **MIRO (rádio, depois do oratório da praça, envergonhado):** Moça. (pausa) Eu devia ter descido com ela. Com a sua irmã. (pausa longa) Eu fiquei aqui em cima.
+> **MIRO (rádio, ao sair da casa dos Valadares):** Tô descendo, moça.
+> **MARTA (no rádio, depois da estática e do sussurro):** Miro? (pausa) Miro, câmbio.
+> **MIRO (rádio, E5 — o rádio liga sozinho):** (respira) Moça… (respira) não consigo mexer… (respira) ela tá…
 > **MARTA (fuga do sótão, se o jogador tentar se esconder):** Não dá pra esconder com você assim. Corre.
 > **MARTA (pensando, em legenda; clímax, 10 s sem entrada):** Fala, Marta. Fala logo.
 

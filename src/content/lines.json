@@ -34,6 +34,7 @@
     { "id": "a2_miro_shame", "speaker": "MIRO", "fx": "radio", "say": "Moça. (pausa) Eu devia ter descido com ela. Com a sua irmã. (pausa longa) Eu fiquei aqui em cima." },
     { "id": "a2_miro_descendo", "speaker": "MIRO", "fx": "radio", "say": "Tô descendo, moça." },
     { "id": "a2_miro_last", "speaker": "MIRO", "fx": "radio", "say": "(respira) Moça… (respira) não consigo mexer… (respira) ela tá…" },
+    { "id": "a2_marta_miro", "speaker": "MARTA", "fx": "direct", "say": "Miro? (pausa) Miro, câmbio." },
 
     { "id": "tape1", "speaker": "ADEMAR", "fx": "tape", "say": "(tosse) Hoje é dia… sei lá. A enfermeira falou que é terça. (pausa) Martinha. (pausa) Eu fiz as tábuas. Cortei, levei. O Miro segurou, o Zé pregou. Ela pediu pra gente não fazer. Pediu com educação. (pausa longa) Sua mãe nunca acreditou. Foi por isso que ela foi embora. (pausa) Você jurou que viu. E eu queria tanto que fosse alguém." },
     { "id": "tape2", "speaker": "ADEMAR", "fx": "tape", "say": "Lembra da lanterna? Você piscava três vezes da janela pra mim, quando eu tava no turno da noite, lá na obra. (tosse) E alguém respondia lá de baixo, da beira do rio. Você achava que era eu. (pausa) Não era eu, filha. Eu nem via sua janela de lá. (pausa) Era ela. A lamparina da Zilá. Ela me falou uma vez, na porta da venda: Sua menina me dá boa-noite, Ademar. Eu respondo." },

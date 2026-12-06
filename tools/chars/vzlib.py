@@ -250,8 +250,21 @@ def assign_material(o, mat):
         p.material_index = 0
 
 
+def unify_uv(o, name='UVMap'):
+    """Keep only the active/render UV layer and call it `name` (joined meshes merge UV layers by name)."""
+    me = o.data
+    if not me.uv_layers:
+        me.uv_layers.new(name=name); return
+    keep = next((l for l in me.uv_layers if l.active_render), me.uv_layers.active or me.uv_layers[0])
+    for l in [l for l in me.uv_layers if l.name != keep.name]:
+        me.uv_layers.remove(l)
+    me.uv_layers[0].name = name
+
+
 def join(objs, name):
     objs = [o for o in objs if o]
+    for o in objs:
+        unify_uv(o)
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs:
         o.select_set(True)

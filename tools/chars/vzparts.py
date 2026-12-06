@@ -676,3 +676,119 @@ def bake_normal_hilo(hi, lo, out_path, size=1024, lo_uv='pack', hi_normal_tex=No
     lo.data.materials.clear(); [lo.data.materials.append(m) for m in saved_lo]
     hi.data.materials.clear(); [hi.data.materials.append(m) for m in saved_hi]
     print('[bake] normal', out_path)
+
+
+# ----------------------------------------------------------------- headscarf (lenço amarrado na nuca)
+def head_dir_vec(az, el):
+    """az: 0 = front (-Y), +90deg = character's left (+X); el: elevation above the horizontal plane."""
+    return Vector((math.sin(az) * math.cos(el), -math.cos(az) * math.cos(el), math.sin(el)))
+
+
+def build_headscarf(head_objs, C, name='scarf', edge=(1.75, 33.5, -3.25), edge_fn=None, naz=64, nrows=12,
+                    base_off=0.006, puff=None, fold_amp=0.0035, seed=3, thickness=0.004, tails=True,
+                    knot_el=-28.0, tail_len=0.17, tail_w=0.045):
+    """Parametric tied headscarf.  The cloth is a grid in (azimuth, elevation) around the head centre C, ray-projected
+    onto the scalp and pushed out by `base_off` + puff(az, el, t) (hair volume under the cloth) + gathered folds that
+    radiate towards the knot at the nape.  Edge elevation (degrees) e(az) = a0 + a1 cos az + a2 cos 2az, or edge_fn."""
+    rnd = random.Random(seed)
+    tree = bvh_of(head_objs)
+    a0, a1, a2 = edge
+
+    def e_of(az):
+        if edge_fn:
+            return math.radians(edge_fn(az))
+        return math.radians(a0 + a1 * math.cos(az) + a2 * math.cos(2 * az))
+
+    def surf(d):
+        o = C + d * 0.35
+        hit = tree.ray_cast(o, -d, 0.5)
+        if hit[0] is None:
+            return C + d * 0.09, d
+        return hit[0], hit[1]
+
+    bm = bmesh.new(); uvl = bm.loops.layers.uv.new('UVMap')
+    grid = []
+    ph = [rnd.uniform(0, 6.28) for _ in range(4)]
+    for r in range(nrows + 1):
+        t = r / nrows
+        row = []
+        for k in range(naz):
+            az = -math.pi + 2 * math.pi * k / naz
+            el0 = e_of(az)
+            el = el0 + (math.radians(88) - el0) * (t ** 0.85)
+            d = head_dir_vec(az, el)
+            p, n = surf(d)
+            off = base_off + (puff(az, el, t) if puff else 0.0)
+            # folds gather towards the knot (back, low): amplitude grows towards the nape, along the edge
+            back = max(0.0, -math.cos(az)) ** 1.5
+            fold = fold_amp * (0.35 + back) * (1 - t) ** 0.6 * math.sin(az * 11 + ph[0] + 2.0 * t) \
+                + fold_amp * 0.5 * math.sin(az * 5 + el * 7 + ph[1])
+            if r == 0:
+                off += 0.0025  # rolled hem
+            q = p + n * (off + fold)
+            row.append(bm.verts.new(q))
+        grid.append(row)
+    for r in range(nrows):
+        for k in range(naz):
+            k2 = (k + 1) % naz
+            f = bm.faces.new((grid[r][k], grid[r][k2], grid[r + 1][k2], grid[r + 1][k]))
+            for lp, (kk, rr) in zip(f.loops, ((k, r), (k + 1, r), (k + 1, r + 1), (k, r + 1))):
+                lp[uvl].uv = (kk / naz * 3.0, rr / nrows * 1.0)
+    # pole
+    top = bm.verts.new(sum((v.co for v in grid[-1]), Vector()) / naz + Vector((0, 0, 0.002)))
+    for k in range(naz):
+        k2 = (k + 1) % naz
+        f = bm.faces.new((grid[-1][k], grid[-1][k2], top))
+        for lp, uv in zip(f.loops, ((k / naz * 3.0, 1.0), ((k + 1) / naz * 3.0, 1.0), ((k + 0.5) / naz * 3.0, 1.05))):
+            lp[uvl].uv = uv
+    bm.normal_update()
+    # make normals point outward
+    if sum((f.normal.dot(f.calc_center_median() - C) for f in bm.faces)) < 0:
+        bmesh.ops.reverse_faces(bm, faces=bm.faces[:])
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o)
+    for p in me.polygons:
+        p.use_smooth = True
+    if thickness:
+        s = o.modifiers.new('solid', 'SOLIDIFY'); s.thickness = thickness; s.offset = -1.0; s.use_rim = True
+        with bpy.context.temp_override(object=o, active_object=o):
+            bpy.ops.object.modifier_apply(modifier='solid')
+    parts = [o]
+    # knot + tails at the nape
+    if tails:
+        d = head_dir_vec(math.pi, math.radians(knot_el)); p, n = surf(d)
+        nape = p + n * (base_off + 0.012)
+        bmk = bmesh.new()
+        for sx, sc in ((-0.016, 1.0), (0.016, 0.9)):
+            res = bmesh.ops.create_icosphere(bmk, subdivisions=1, radius=0.019 * sc)
+            for v in res['verts']:
+                v.co = Vector((v.co.x * 1.25, v.co.y * 0.85, v.co.z * 0.85)) + nape + Vector((sx, 0.004, 0))
+        mk = bpy.data.meshes.new(name + '_knot'); bmk.to_mesh(mk); bmk.free()
+        ko = bpy.data.objects.new(name + '_knot', mk); bpy.context.scene.collection.objects.link(ko)
+        for p_ in mk.polygons:
+            p_.use_smooth = True
+        uvk = mk.uv_layers.new(name='UVMap')
+        for li, l in enumerate(mk.loops):
+            co = mk.vertices[l.vertex_index].co - nape
+            uvk.data[li].uv = (0.5 + co.x * 8, 0.5 + co.z * 8)
+        parts.append(ko)
+        for side in (-1, 1):
+            pts = [nape + Vector((0.012 * side, 0.012, -0.012))]
+            for i in range(6):
+                pts.append(pts[-1] + Vector((0.006 * side + 0.004 * math.sin(i * 1.3 + side), 0.007 - 0.001 * i, -tail_len / 6)))
+            tl = build_cards([pts], [tail_w * (1.0 if side < 0 else 0.85)], 1, name + '_tail', nape - Vector((0, 0.3, 0)),
+                             rnd=random.Random(side + 5), flat_normal_fn=lambda p: Vector((0, 1, 0)))
+            s = tl.modifiers.new('solid', 'SOLIDIFY'); s.thickness = 0.003; s.offset = 0
+            with bpy.context.temp_override(object=tl, active_object=tl):
+                bpy.ops.object.modifier_apply(modifier='solid')
+            parts.append(tl)
+    if len(parts) > 1:
+        o = V.join(parts, name)
+    return o
+
+
+def head_center(rig):
+    b = rig.data.bones['head']
+    M = rig.matrix_world @ b.matrix_local
+    H = M.translation.copy(); Y = M.to_3x3().col[1].normalized()
+    return H + Y * b.length * 0.42 + Vector((0, 0.012, 0))
