@@ -73,10 +73,10 @@ def world(color, strength):
 def neutral_rig(center, radius):
     """Soft studio light: grey ambient + key/fill/rim area lights scaled to subject."""
     c = Vector(center); r = radius
-    world((0.45, 0.47, 0.5), 0.35)
-    light('AREA', c + Vector((1.2, -1.6, 0.9)) * r, c, 140 * r * r, size=1.2 * r, name='_rvkey')
-    light('AREA', c + Vector((-1.6, -1.0, 0.2)) * r, c, 45 * r * r, size=1.5 * r, name='_rvfill')
-    light('AREA', c + Vector((-0.5, 1.6, 1.0)) * r, c, 90 * r * r, (0.95, 0.97, 1.0), size=0.8 * r, name='_rvrim')
+    world((0.45, 0.47, 0.5), 0.25)
+    light('AREA', c + Vector((1.2, -1.6, 0.9)) * r, c, 80 * r * r, size=1.2 * r, name='_rvkey')
+    light('AREA', c + Vector((-1.6, -1.0, 0.2)) * r, c, 25 * r * r, size=1.5 * r, name='_rvfill')
+    light('AREA', c + Vector((-0.5, 1.6, 1.0)) * r, c, 60 * r * r, (0.95, 0.97, 1.0), size=0.8 * r, name='_rvrim')
 
 
 def game_rig(cam_obj, target, radius):

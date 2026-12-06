@@ -311,6 +311,11 @@ if __name__ == '__main__':
     elif job == 'hair':
         kw = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
         hair_strand_atlas(sys.argv[2], **kw)
+    elif job == 'blend':   # blend two same-layout skins: dst a b weight_of_b
+        A = load(sys.argv[3])[..., :3]; Bm = load(sys.argv[4])[..., :3]
+        if Bm.shape != A.shape:
+            Bm = resize(Bm, A.shape[:2])
+        w = float(sys.argv[5]); save(A * (1 - w) + Bm * w, sys.argv[2])
     elif job == 'hair2':
         kw = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
         hair_clump_atlas(sys.argv[2], **kw)
