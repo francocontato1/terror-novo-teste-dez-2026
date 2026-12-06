@@ -1,0 +1,81 @@
+{
+  "_doc": "Falas canônicas (fonte: docs/STORY.md §6 e §8). 'say' é o texto falado; marcas entre parênteses: (pausa)=0,8 s, (pausa longa)=1,8 s, (respira)=respiração audível ~0,7 s, (tosse)=tosse curta, (estática)=0,6 s de silêncio (o jogo põe chiado). 'fx' é o tratamento aplicado em tempo real: direct, radio, tape, phone, recorder, am1994, whisper, thought.",
+  "speakers": {
+    "MARTA": { "label": "MARTA", "voice": "Mulher, 39, mineira de BH, grave-média, frases curtas, cansada, controlada; sob medo, respiração curta." },
+    "LUCIA": { "label": "LÚCIA", "voice": "Mulher, 34, mais aguda e rápida que Marta, irônica e carinhosa." },
+    "MIRO": { "label": "MIRO", "voice": "Homem, 66, rouco, devagar, interiorano, pausas longas." },
+    "ADEMAR": { "label": "PAI", "voice": "Homem, 71, voz fraca de hospital, oxigênio chiando, fôlego curto." },
+    "ZILA": { "label": "DONA ZILÁ", "voice": "Mulher idosa (68), firme, mineira, de quem não pede licença." },
+    "REPORTER": { "label": "REPÓRTER", "voice": "Homem, 40, locutor de rádio AM do interior, 1994." },
+    "SUSSURRO": { "label": "", "voice": "Mulher idosa, sussurro sem voz (só ar), muito perto, de cima." }
+  },
+  "lines": [
+    { "id": "pro_lucia_msg", "speaker": "LUCIA", "fx": "phone", "say": "Ma, sou eu. Tô em Desterro. Apareceu tudo, a igreja, a rua… Eu achei a casa dela. (pausa) Vou dormir aqui embaixo hoje, amanhã cedo eu subo. Você devia vir. (pausa) Você sabe por quê." },
+
+    { "id": "g_miro_1", "speaker": "MIRO", "fx": "direct", "say": "A senhora é a irmã." },
+    { "id": "g_marta_1", "speaker": "MARTA", "fx": "direct", "say": "Sou." },
+    { "id": "g_miro_2", "speaker": "MIRO", "fx": "direct", "say": "Os bombeiro parou quando escureceu. Disseram que de noite a lama engole." },
+    { "id": "g_marta_2", "speaker": "MARTA", "fx": "direct", "say": "E o senhor?" },
+    { "id": "g_miro_3", "speaker": "MIRO", "fx": "direct", "say": "(pausa) Eu fico aqui em cima." },
+    { "id": "g_marta_3", "speaker": "MARTA", "fx": "direct", "say": "Me empresta isso." },
+    { "id": "g_miro_4", "speaker": "MIRO", "fx": "direct", "say": "Canal três. (pausa) Leva isso também. Pra santo, se achar algum." },
+    { "id": "g_marta_4", "speaker": "MARTA", "fx": "direct", "say": "Ela deu sinal. Lá na torre." },
+    { "id": "g_miro_5", "speaker": "MIRO", "fx": "direct", "say": "(pausa longa) Eu ligo pros bombeiro. (pausa) Antes das seis eles não vêm, moça." },
+    { "id": "g_miro_6", "speaker": "MIRO", "fx": "direct", "say": "Moça. Se ouvir alguém andando em cima, não olha pra cima. Sai de debaixo." },
+
+    { "id": "r1_miro_1", "speaker": "MIRO", "fx": "radio", "say": "…tá me ouvindo? Câmbio." },
+    { "id": "r1_marta_1", "speaker": "MARTA", "fx": "direct", "say": "Tô." },
+    { "id": "r1_miro_2", "speaker": "MIRO", "fx": "radio", "say": "Fica no barro. No barro ela não vem. Nem em chão de terra." },
+    { "id": "r1_marta_2", "speaker": "MARTA", "fx": "direct", "say": "Ela quem?" },
+
+    { "id": "s1_miro_lit", "speaker": "MIRO", "fx": "radio", "say": "Apaga essa luz, moça. Ela vê a luz. (estática) Sai de debaixo de telhado." },
+    { "id": "s1_miro_dark", "speaker": "MIRO", "fx": "radio", "say": "Isso, moça, deixa apagada. Ela vê a luz. (estática) Sai de debaixo de telhado." },
+    { "id": "a2_miro_oratorio", "speaker": "MIRO", "fx": "radio", "say": "Tem um oratório na praça. (pausa) Acende a vela." },
+    { "id": "a2_miro_shame", "speaker": "MIRO", "fx": "radio", "say": "Moça. (pausa) Eu devia ter descido com ela. Com a sua irmã. (pausa longa) Eu fiquei aqui em cima." },
+    { "id": "a2_miro_descendo", "speaker": "MIRO", "fx": "radio", "say": "Tô descendo, moça." },
+    { "id": "a2_miro_last", "speaker": "MIRO", "fx": "radio", "say": "(respira) Moça… (respira) não consigo mexer… (respira) ela tá…" },
+
+    { "id": "tape1", "speaker": "ADEMAR", "fx": "tape", "say": "(tosse) Hoje é dia… sei lá. A enfermeira falou que é terça. (pausa) Martinha. (pausa) Eu fiz as tábuas. Cortei, levei. O Miro segurou, o Zé pregou. Ela pediu pra gente não fazer. Pediu com educação. (pausa longa) Sua mãe nunca acreditou. Foi por isso que ela foi embora. (pausa) Você jurou que viu. E eu queria tanto que fosse alguém." },
+    { "id": "tape2", "speaker": "ADEMAR", "fx": "tape", "say": "Lembra da lanterna? Você piscava três vezes da janela pra mim, quando eu tava no turno da noite, lá na obra. (tosse) E alguém respondia lá de baixo, da beira do rio. Você achava que era eu. (pausa) Não era eu, filha. Eu nem via sua janela de lá. (pausa) Era ela. A lamparina da Zilá. Ela me falou uma vez, na porta da venda: Sua menina me dá boa-noite, Ademar. Eu respondo." },
+
+    { "id": "rec_1632", "speaker": "LUCIA", "fx": "recorder", "say": "A Pisadeira, pra quem não é de Minas, é uma velha comprida que mora no telhado. Quando alguém dorme de barriga pra cima, ela desce e senta no peito. Você acorda e não consegue mexer, não consegue gritar. (pausa) Em Desterro, ela tinha nome e endereço." },
+    { "id": "rec_1750", "speaker": "LUCIA", "fx": "recorder", "say": "A casa dela tá de pé, Ma. Pregada. Os pregos ainda tão lá, enferrujados, dá pra ver a marca do martelo. Ninguém achou o corpo. Ninguém procurou. (pausa) Eu vou entrar amanhã cedo. Hoje não. Hoje tem uma coisa andando no telhado da venda e eu tô fingindo que é gato." },
+    { "id": "rec_1840", "speaker": "LUCIA", "fx": "recorder", "say": "Passei no posto. A mãe contava da bicicleta, lembra? Que eu caí na rua de cima e você me carregou no colo até aqui. (pausa) Eu ainda tenho a marca. Você tinha nove anos e já era enfermeira." },
+
+    { "id": "s3_reporter_1", "speaker": "REPORTER", "fx": "am1994", "say": "A senhora não tem medo da água, Dona Zilá?" },
+    { "id": "s3_zila_1", "speaker": "ZILA", "fx": "am1994", "say": "Medo eu tenho de gente. Água não tem maldade." },
+    { "id": "s3_reporter_2", "speaker": "REPORTER", "fx": "am1994", "say": "E a casa nova que a empresa ofereceu?" },
+    { "id": "s3_zila_2", "speaker": "ZILA", "fx": "am1994", "say": "O meu menino ficou ali, ó. A firma levou os morto de quem pagou. O meu ficou. Eu fico com ele." },
+
+    { "id": "whisper_1", "speaker": "SUSSURRO", "fx": "whisper", "say": "Martinha… (pausa) não dorme." },
+    { "id": "whisper_end", "speaker": "SUSSURRO", "fx": "whisper", "say": "Agora dorme, Martinha." },
+
+    { "id": "ph_marta_audio", "speaker": "MARTA", "fx": "phone", "say": "Lu. Para com isso. (pausa) Ela não fez nada, tá? Eu sei. (pausa longa) Eu sei faz tempo. (respira) Deixa isso lá no fundo. Por favor. Sobe." },
+    { "id": "ph_lucia_unsent", "speaker": "LUCIA", "fx": "phone", "say": "(pausa) …Ô, Ma. (pausa) Tá. Então eu faço sozinha." },
+
+    { "id": "a3_marta_levanta", "speaker": "MARTA", "fx": "direct", "say": "Lu. Olha pra mim. (pausa) Levanta." },
+    { "id": "a3_marta_corre", "speaker": "MARTA", "fx": "direct", "say": "Não dá pra esconder com você assim. Corre." },
+    { "id": "a3_lucia_1", "speaker": "LUCIA", "fx": "direct", "say": "Ela deita em mim toda noite, Ma. Pesa… mas não me leva. (pausa) Eu não devo nada pra ela." },
+    { "id": "a3_marta_1", "speaker": "MARTA", "fx": "direct", "say": "Fica aqui. Perto da vela." },
+    { "id": "a3_lucia_2", "speaker": "LUCIA", "fx": "direct", "say": "Ela não quer a gente. Ela quer que você fale." },
+    { "id": "a3_marta_2", "speaker": "MARTA", "fx": "direct", "say": "Falar o quê?" },
+    { "id": "a3_lucia_3", "speaker": "LUCIA", "fx": "direct", "say": "Você sabe o quê. (pausa) A cova do lado do menino. Eu marquei pra ela. (pausa) Ela não pisa na terra, Ma. Ela só desce pra quem deita." },
+
+    { "id": "cl_1", "speaker": "MARTA", "fx": "direct", "say": "Fui eu." },
+    { "id": "cl_2", "speaker": "MARTA", "fx": "direct", "say": "Eu falei seu nome." },
+    { "id": "cl_3", "speaker": "MARTA", "fx": "direct", "say": "Eu tinha nove anos, eu tava com medo, e eu falei seu nome." },
+    { "id": "cl_4", "speaker": "MARTA", "fx": "direct", "say": "A senhora não fez nada." },
+    { "id": "cl_5", "speaker": "MARTA", "fx": "direct", "say": "Ninguém fez nada. O Davi morreu sozinho." },
+    { "id": "cl_6", "speaker": "MARTA", "fx": "direct", "say": "E eu sabia." },
+    { "id": "cl_7", "speaker": "MARTA", "fx": "direct", "say": "Desculpa. Desculpa, Dona Zilá." },
+    { "id": "cl_s3", "speaker": "MARTA", "fx": "direct", "say": "O João Batista ficou. Agora a senhora fica com ele." },
+    { "id": "cl_think", "speaker": "MARTA", "fx": "thought", "say": "Fala, Marta. Fala logo." },
+
+    { "id": "au_lucia", "speaker": "LUCIA", "fx": "direct", "say": "Você falou pra ela?" },
+    { "id": "au_marta", "speaker": "MARTA", "fx": "direct", "say": "Falei." },
+
+    { "id": "bark_breath", "speaker": "MARTA", "fx": "thought", "say": "Respira. Quatro segundos. Solta." },
+    { "id": "bark_lucia_name", "speaker": "MARTA", "fx": "direct", "say": "Lu?" },
+    { "id": "bark_lucia_call", "speaker": "MARTA", "fx": "direct", "say": "Lúcia!" }
+  ]
+}

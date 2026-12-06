@@ -1,0 +1,185 @@
+"""Texture generation / grading for VAZANTE characters (system Python: numpy + Pillow).
+
+All output is procedural or derived from CC0 MakeHuman system textures.
+Usage: python3 -I textex.py <job> [args]   (see main())
+"""
+import sys, os, json, math
+import numpy as np
+from PIL import Image, ImageFilter
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+BUILD = os.environ.get('VZ_BUILD', os.path.join(HERE, '.build'))
+os.makedirs(BUILD, exist_ok=True)
+MPFB_USER = os.path.expanduser('~/.config/blender/4.5/extensions/.user/user_default/mpfb/data')
+MPFB_SYS = os.path.expanduser('~/.config/blender/4.5/extensions/user_default/mpfb/data')
+
+
+def load(p):
+    return np.asarray(Image.open(p).convert('RGBA')).astype(np.float32) / 255.0
+
+
+def save(a, p, mode='RGB'):
+    a = np.clip(a, 0, 1)
+    if mode == 'RGB':
+        a = a[..., :3]
+    elif mode == 'L':
+        a = a if a.ndim == 2 else a[..., 0]
+    Image.fromarray((a * 255 + 0.5).astype(np.uint8), mode).save(p)
+    print('[tex]', p)
+
+
+def rgb2hsv(c):
+    r, g, b = c[..., 0], c[..., 1], c[..., 2]
+    mx = np.max(c[..., :3], -1); mn = np.min(c[..., :3], -1); d = mx - mn + 1e-8
+    h = np.where(mx == r, ((g - b) / d) % 6, np.where(mx == g, (b - r) / d + 2, (r - g) / d + 4)) / 6.0
+    s = np.where(mx > 0, (mx - mn) / (mx + 1e-8), 0)
+    return np.stack([h, s, mx], -1)
+
+
+def hsv2rgb(h):
+    H, S, V = h[..., 0] * 6, h[..., 1], h[..., 2]
+    i = np.floor(H).astype(int) % 6; f = H - np.floor(H)
+    p = V * (1 - S); q = V * (1 - S * f); t = V * (1 - S * (1 - f))
+    out = np.zeros(h.shape)
+    for k, (a, b, c) in enumerate([(V, t, p), (q, V, p), (p, V, t), (p, q, V), (t, p, V), (V, p, q)]):
+        m = i == k
+        out[..., 0][m] = a[m]; out[..., 1][m] = b[m]; out[..., 2][m] = c[m]
+    return out
+
+
+def blur(a, r):
+    if r <= 0:
+        return a
+    if a.ndim == 3:
+        return np.stack([blur(a[..., i], r) for i in range(a.shape[-1])], -1)
+    # three passes of a separable box blur ~ gaussian (sigma r), edge-clamped
+    w = max(1, int(round(math.sqrt(12 * r * r / 3 + 1))))
+    h = w // 2
+    out = a.astype(np.float32)
+    for _ in range(3):
+        for ax in (0, 1):
+            p = np.pad(out, [(h + 1, h) if i == ax else (0, 0) for i in range(2)], mode='edge')
+            c = np.cumsum(p, axis=ax, dtype=np.float64)
+            n = out.shape[ax]
+            if ax == 0:
+                out = ((c[w:w + n] - c[0:n]) / w).astype(np.float32)
+            else:
+                out = ((c[:, w:w + n] - c[:, 0:n]) / w).astype(np.float32)
+    return out
+
+
+def lum(a):
+    return a[..., 0] * 0.2126 + a[..., 1] * 0.7152 + a[..., 2] * 0.0722
+
+
+def fbm(shape, scale, octaves=5, seed=0):
+    rng = np.random.default_rng(seed)
+    H, W = shape; out = np.zeros(shape, np.float32); amp = 1.0; tot = 0
+    for o in range(octaves):
+        s = max(2, int(scale * 2 ** o))
+        g = rng.random((s + 1, s + 1)).astype(np.float32)
+        im = Image.fromarray(g, 'F').resize((W, H), Image.BICUBIC)
+        out += amp * np.asarray(im); tot += amp; amp *= 0.5
+    out /= tot
+    return (out - out.min()) / (out.max() - out.min() + 1e-8)
+
+
+def normal_from_height(h, strength):
+    gy, gx = np.gradient(h)
+    n = np.stack([-gx * strength, gy * strength, np.ones_like(h)], -1)
+    n /= np.linalg.norm(n, axis=-1, keepdims=True)
+    return n * 0.5 + 0.5
+
+
+def resize(a, size):
+    chans = a.shape[-1] if a.ndim == 3 else 0
+    if chans:
+        return np.stack([resize(a[..., i], size) for i in range(chans)], -1)
+    return np.asarray(Image.fromarray(a.astype(np.float32), 'F').resize(size, Image.LANCZOS))
+
+
+def grade_skin(src, dst_prefix, sat=0.75, val=1.0, hue_shift=0.0, tint=(1, 1, 1), size=2048, detail=1.0, nstrength=2.5,
+               pallor=0.0, pallor_col=(0.42, 0.45, 0.47), mud=None, marble=0.0, seed=1, gamma=1.0, base_rough=0.6):
+    a = load(src)[..., :3]
+    a = resize(a, (size, size)) if a.shape[0] != size else a
+    hsv = rgb2hsv(a)
+    hsv[..., 0] = (hsv[..., 0] + hue_shift) % 1.0
+    hsv[..., 1] *= sat
+    hsv[..., 2] = np.clip(hsv[..., 2] * val, 0, 1) ** gamma
+    c = hsv2rgb(hsv) * np.array(tint)
+    L = lum(a)
+    # detail height from high-pass of luminance (pores, painted wrinkles) + fine noise
+    hp = L - blur(L, 6)
+    rng = np.random.default_rng(seed)
+    pores = blur(rng.random(L.shape).astype(np.float32), 0.8) - 0.5
+    pores = pores / (np.abs(pores).max() + 1e-6)
+    height = hp * detail + pores * 0.025
+    if pallor > 0:
+        # drowned pallor: desaturate toward ashen grey-blue, keep luminance structure
+        g = lum(c)[..., None]
+        ash = np.array(pallor_col) * (0.55 + 0.9 * g / (g.mean() + 1e-6))
+        c = c * (1 - pallor) + ash * pallor
+    if marble > 0:
+        v = fbm(L.shape, 10, 6, seed + 3)
+        veins = np.exp(-((v - 0.5) ** 2) / 0.0009)  # thin iso-lines = venous marbling
+        c = c * (1 - marble * veins[..., None] * np.array([0.35, 0.25, 0.1]))
+    rough = np.clip(base_rough + hp * 1.2 + (pores * 0.05), 0.3, 0.9)
+    save(c, dst_prefix + '_base.png')
+    save(normal_from_height(height, nstrength), dst_prefix + '_normal.png')
+    r = np.stack([np.ones_like(rough), rough, np.zeros_like(rough)], -1)  # glTF: G=roughness, B=metal
+    save(r, dst_prefix + '_rough.png')
+    return c
+
+
+def hair_strand_atlas(dst, color, size=(1024, 1024), cols=8, seed=0, curl=0.0, wet=0.0, root_dark=0.25, density=1.0):
+    """Hair card texture atlas: `cols` vertical strips, each a different clump of strands.
+    RGBA: RGB colour, A coverage. V=0 root (top), V=1 tip (bottom)."""
+    W, H = size; rng = np.random.default_rng(seed)
+    col = np.zeros((H, W, 3), np.float32); A = np.zeros((H, W), np.float32)
+    sw = W // cols
+    yy = np.arange(H)[:, None] / H
+    for k in range(cols):
+        x0 = k * sw
+        n = int((60 + 40 * rng.random()) * density)
+        for s in range(n):
+            cx = x0 + sw * (0.12 + 0.76 * rng.random())
+            amp = (0.8 + 2.5 * rng.random()) + curl * sw * 0.18
+            freq = rng.uniform(1.5, 4) + curl * 10
+            ph = rng.random() * 6.28
+            length = rng.uniform(0.6, 1.0)
+            wdt = rng.uniform(0.6, 1.4)
+            xs = cx + amp * np.sin(yy[:, 0] * freq * 6.28 + ph) + (yy[:, 0] ** 1.5) * rng.normal(0, sw * 0.12)
+            taper = np.clip((length - yy[:, 0]) / 0.25, 0, 1)
+            shade = rng.uniform(0.7, 1.15)
+            for y in range(H):
+                if taper[y] <= 0:
+                    continue
+                x = xs[y]; xi = int(x)
+                for dx in range(-2, 3):
+                    xx = xi + dx
+                    if x0 <= xx < x0 + sw:
+                        d = abs(xx + 0.5 - x)
+                        a = max(0.0, 1 - d / wdt) * taper[y]
+                        if a > A[y, xx] * 0.5:
+                            col[y, xx] = np.array(color) * shade * (1 - root_dark * (1 - yy[y, 0]) ** 3)
+                        A[y, xx] = min(1.0, A[y, xx] + a * 0.9)
+    rgba = np.concatenate([col, A[..., None]], -1)
+    # bleed colour into transparent areas to avoid halos
+    rgb = rgba[..., :3]; m = (A > 0.02).astype(np.float32)
+    for r in (2, 6, 16):
+        bc = blur(rgb * m[..., None], r); bm = blur(m, r)
+        fill = bc / (bm[..., None] + 1e-6)
+        rgb = np.where(m[..., None] > 0, rgb, fill); m = np.maximum(m, (bm > 0.01).astype(np.float32))
+    rgba[..., :3] = rgb
+    Image.fromarray((np.clip(rgba, 0, 1) * 255).astype(np.uint8), 'RGBA').save(dst)
+    print('[tex]', dst)
+
+
+if __name__ == '__main__':
+    job = sys.argv[1]
+    if job == 'grade':
+        kw = json.loads(sys.argv[4]) if len(sys.argv) > 4 else {}
+        grade_skin(sys.argv[2], sys.argv[3], **kw)
+    elif job == 'hair':
+        kw = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
+        hair_strand_atlas(sys.argv[2], **kw)

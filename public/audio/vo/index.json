@@ -1,0 +1,22 @@
+{
+ "pro_lucia_msg": {
+  "dur": 12.15,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 6.11,
+    "text": "Ma, sou eu. Tô em Desterro. Apareceu tudo,\na igreja, a rua… Eu achei a casa dela."
+   },
+   {
+    "t0": 6.73,
+    "t1": 10.33,
+    "text": "Vou dormir aqui embaixo hoje,\namanhã cedo eu subo. Você devia vir."
+   },
+   {
+    "t0": 11.07,
+    "t1": 12.15,
+    "text": "Você sabe por quê."
+   }
+  ]
+ }
+}

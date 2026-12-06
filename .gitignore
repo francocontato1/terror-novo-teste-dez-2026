@@ -7,3 +7,9 @@ tools/.venv/
 build/tmp/
 test-results/
 playwright-report/
+tools/.venv-voice/
+tools/chars/.build/
+tools/**/.build/
+__pycache__/
+*.blend1
+shots/
