@@ -54,7 +54,7 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<RenderC
   const post: PostParams = {
     vignette: uniform(0.55),
     grain: uniform(0.055),
-    aberration: uniform(0.0025),
+    aberration: uniform(0.0012), // baixa: na lua do título, mais que isso vira uma franja vermelha
     exposure: uniform(1.0),
     fear: uniform(0),
     flash: uniform(0),

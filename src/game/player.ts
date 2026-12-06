@@ -82,7 +82,8 @@ export class Player {
     this.flashlight.shadow.bias = -0.0002;
     this.flashlight.shadow.normalBias = 0.02;
     this.flashlight.shadow.camera.near = 0.15;
-    this.flashlight.position.set(0.15, -0.14, -0.4);
+    // a luz nasce logo à frente da lente: dentro do corpo ela acendia a tampa traseira da cabeça (borrão branco na mão)
+    this.flashlight.position.set(0.17, -0.19, -0.54);
     this.flashlight.target = this.flashTarget;
     this.flashTarget.position.set(0.03, -0.06, -6);
     this.flashlight.map = makeCookie();
@@ -329,17 +330,26 @@ export class Player {
 
 function makeFlashlightModel(): THREE.Group {
   const g = new THREE.Group();
-  const metal = new THREE.MeshStandardMaterial({ color: 0x1c1d1f, roughness: 0.45, metalness: 0.7 });
-  const rubber = new THREE.MeshStandardMaterial({ color: 0x0c0c0c, roughness: 0.9 });
+  // sem mapa de ambiente, metal puro fica preto: alumínio anodizado fosco, pouco metálico, para pegar a luz da noite
+  const metal = new THREE.MeshStandardMaterial({ color: 0x3a3d42, roughness: 0.5, metalness: 0.25 });
+  const rubber = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.85 });
+  const chrome = new THREE.MeshStandardMaterial({ color: 0x8d9096, roughness: 0.3, metalness: 0.35 });
   const body = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.2, 14), metal);
   body.rotation.x = Math.PI / 2;
-  const head = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.02, 0.06, 16), metal);
+  // com rotation.x = +90° o topo do cilindro (+Y) vai para +Z (para trás): a boca larga fica na frente
+  const head = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.03, 0.06, 16), metal);
   head.rotation.x = Math.PI / 2; head.position.z = -0.12;
   const lens = new THREE.Mesh(new THREE.CircleGeometry(0.027, 16), new THREE.MeshBasicMaterial({ color: 0xfff6e0 }));
   lens.position.z = -0.151; lens.rotation.y = Math.PI; lens.name = 'lens';
   const grip = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.08, 12), rubber);
   grip.rotation.x = Math.PI / 2; grip.position.z = 0.05;
-  g.add(body, head, lens, grip);
+  const bezel = new THREE.Mesh(new THREE.TorusGeometry(0.0282, 0.0025, 6, 20), metal);
+  bezel.position.z = -0.15;
+  const knurl = new THREE.Mesh(new THREE.CylinderGeometry(0.0195, 0.0195, 0.05, 14), rubber);
+  knurl.rotation.x = Math.PI / 2; knurl.position.z = -0.02;
+  const button = new THREE.Mesh(new THREE.BoxGeometry(0.008, 0.006, 0.014), chrome);
+  button.position.set(0, 0.02, -0.055);
+  g.add(body, head, lens, grip, bezel, knurl, button);
   g.traverse((o) => { o.castShadow = false; o.receiveShadow = false; });
   return g;
 }

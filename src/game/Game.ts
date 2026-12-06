@@ -79,6 +79,15 @@ export class Game {
   story!: Story;
   moon!: THREE.DirectionalLight;
   hemi!: THREE.HemisphereLight;
+  /** intensidade base da luz ambiente da noite (o roteiro e o relâmpago voltam a ela) */
+  readonly hemiBase = 1.1;
+  /** de onde vem a lua (relativo à jogadora): sul-sudeste, sobre a represa — ilumina as fachadas da Rua Direita
+   *  voltadas para o sul e a torre de quem desce a estrada; o disco aparece sobre a água, como no título */
+  readonly moonOff = new THREE.Vector3(28, 62, 58);
+  private hemiScale = 1;
+  /** intensidade da lua pedida pelo céu (o roteiro escreve aqui; o Game aplica, atenuando sob telhado sem sombras) */
+  moonSkyI = 1.45;
+  private moonK = 1;
   water!: THREE.Mesh;
   private waterTex!: THREE.Texture;
   sky!: THREE.Group;
@@ -179,16 +188,19 @@ export class Game {
     const q = this.rc.quality;
     const s = this.scene;
     s.background = new THREE.Color(0x070a10);
-    s.fog = new THREE.FogExp2(0x0a0e15, q === 'low' ? 0.03 : 0.024);
-    this.sky = makeSkyDome(0x141b26, 0x03050a, q === 'low' ? 0.5 : 1);
+    // noite de lua quase cheia: azul-ardósia legível (silhuetas contra a neblina), nunca preto chapado
+    s.fog = new THREE.FogExp2(0x161d29, q === 'low' ? 0.026 : 0.021);
+    this.sky = makeSkyDome(0x1c2433, 0x03050a, q === 'low' ? 0.5 : 1);
+    // a cúpula tem raio 700 e a câmera corta em 420: sem escala o centro da tela some (só os cantos mostram o céu)
+    this.sky.scale.setScalar(0.55);
     s.add(this.sky);
     const moonS = makeMoonSprite(26);
-    moonS.position.set(-160, 120, -190);
+    moonS.position.copy(this.moonOff).normalize().multiplyScalar(270);
     this.sky.add(moonS);
-    this.hemi = new THREE.HemisphereLight(0x3b4a66, 0x0d0b09, 0.42);
+    this.hemi = new THREE.HemisphereLight(0x4a5d80, 0x0d0b09, this.hemiBase);
     s.add(this.hemi);
-    this.moon = new THREE.DirectionalLight(0x9fb2d6, 0.55);
-    this.moon.position.set(-40, 60, -50);
+    this.moon = new THREE.DirectionalLight(0x9fb2d6, this.moonSkyI);
+    this.moon.position.copy(this.moonOff);
     if (q !== 'low') {
       this.moon.castShadow = true;
       const sz = q === 'high' ? 2048 : 1024;
@@ -196,7 +208,8 @@ export class Game {
       const c = this.moon.shadow.camera as THREE.OrthographicCamera;
       c.left = -38; c.right = 38; c.top = 38; c.bottom = -38; c.near = 1; c.far = 160;
       this.moon.shadow.bias = -0.0006;
-      this.moon.shadow.normalBias = 0.04;
+      this.moon.shadow.normalBias = 0.05;
+      this.moon.shadow.radius = 2.5; // borda macia: evita o serrilhado nos batentes rasantes à lua
     }
     s.add(this.moon, this.moon.target);
     // água remanescente (sul) e poças largas
@@ -204,6 +217,9 @@ export class Game {
     this.waterTex.wrapS = this.waterTex.wrapT = THREE.RepeatWrapping;
     this.waterTex.repeat.set(60, 30);
     const wm = new THREE.MeshStandardMaterial({ color: 0x0b1116, roughness: 0.12, metalness: 0.1, normalMap: this.waterTex, normalScale: new THREE.Vector2(0.35, 0.35) });
+    // reflexo do céu (gradiente minúsculo): sem isto a água lisa vira um buraco preto sem horizonte
+    wm.envMap = makeSkyEnv();
+    wm.envMapIntensity = 1.4;
     this.water = new THREE.Mesh(new THREE.PlaneGeometry(WORLD.maxX - WORLD.minX + 400, 300), wm);
     this.water.rotation.x = -Math.PI / 2;
     this.water.position.set((WORLD.minX + WORLD.maxX) / 2, WATER_Y, WORLD.maxZ + 40);
@@ -645,27 +661,36 @@ export class Game {
     const m = this.moon;
     const snap = 0.5;
     const cx = Math.round(pos.x / snap) * snap, cz = Math.round(pos.z / snap) * snap;
-    m.position.set(cx - 40, pos.y + 60, cz - 50);
+    m.position.set(cx + this.moonOff.x, pos.y + this.moonOff.y, cz + this.moonOff.z);
     m.target.position.set(cx, pos.y, cz);
     this.sky.position.set(pos.x, 0, pos.z);
     // água
     this.waterTex.offset.x = this.t * 0.004; this.waterTex.offset.y = this.t * 0.0025;
     // relâmpago
     if (this.lightningAuto && this.t > this.nextLightning) { this.lightning(0.6 + Math.random() * 0.5); this.nextLightning = this.t + 14 + Math.random() * 30; }
+    // luz ambiente: base da noite (ou a do céu do roteiro), mais fraca sob telhado (o hemisfério não tem oclusão)
+    this.hemiScale += ((this.indoor ? 0.5 : 1) - this.hemiScale) * Math.min(1, dt * 1.5);
+    const hemiNow = (this.story?.hemiI ?? this.hemiBase) * this.hemiScale;
+    // sem sombra da lua (qualidade baixa) o luar atravessa telhados e paredes: dentro de casa ele quase some
+    this.moonK += ((this.indoor && !this.moon.castShadow ? 0.1 : 1) - this.moonK) * Math.min(1, dt * 1.5);
+    this.moon.intensity = this.moonSkyI * this.moonK;
     if (this.flashT > 0) {
       this.flashT -= dt;
       const f = Math.max(0, this.flashT) / 0.35;
       const flick = f * (0.6 + 0.4 * Math.sin(this.t * 90));
       this.rc.post.flash.value = flick;
-      this.hemi.intensity = 0.42 + flick * 3;
-    } else if (this.rc.post.flash.value !== 0) { this.rc.post.flash.value = 0; this.hemi.intensity = 0.42; }
+      this.hemi.intensity = hemiNow + flick * 3;
+    } else {
+      if (this.rc.post.flash.value !== 0) this.rc.post.flash.value = 0;
+      this.hemi.intensity = hemiNow;
+    }
     // pós-processo de medo
     this.fear += (this.fearTarget - this.fear) * Math.min(1, dt * 0.8);
     const post = this.rc.post;
     post.fear.value = this.fear * (settings().reduceScares ? 0.5 : 1);
     post.vignette.value = 0.32 + this.fear * 0.25 + (p.holding ? 0.15 : 0);
-    post.aberration.value = 0.0015 + this.fear * 0.004;
-    post.exposure.value = settings().brightness;
+    post.aberration.value = 0.001 + this.fear * 0.004;
+    post.exposure.value = 1.0 + settings().brightness * 0.6; // mesmo mapeamento de main.ts (brilho -1..1)
     this.hud.setBreath(p.holding, p.holdT / p.holdCap, this.fear);
     this.hud.update(dt);
     // ouvinte
@@ -760,4 +785,19 @@ export async function startGame(opts: StartOpts): Promise<Game> {
   g.start();
   (window as unknown as { __game?: Game }).__game = g;
   return g;
+}
+
+/** Céu noturno equiretangular de 64×32 (só para o reflexo da água). */
+function makeSkyEnv(): THREE.Texture {
+  const c = document.createElement('canvas');
+  c.width = 64; c.height = 32;
+  const g = c.getContext('2d')!;
+  const grd = g.createLinearGradient(0, 0, 0, 32);
+  grd.addColorStop(0, '#04060b'); grd.addColorStop(0.38, '#121a28'); grd.addColorStop(0.5, '#334055');
+  grd.addColorStop(0.52, '#141a22'); grd.addColorStop(1, '#07090c');
+  g.fillStyle = grd; g.fillRect(0, 0, 64, 32);
+  const t = new THREE.CanvasTexture(c);
+  t.mapping = THREE.EquirectangularReflectionMapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  return t;
 }

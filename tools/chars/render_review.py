@@ -62,10 +62,11 @@ def shot(tag, cam_loc, target, lens, radius, game_lights=True):
             continue
         R.clear_lights()
         cam = R.camera(cam_loc, target, lens=lens)
+        fb = fm.node_tree.nodes['Principled BSDF'].inputs['Base Color']
         if lt == 'neutral':
-            R.neutral_rig(target, radius)
+            R.neutral_rig(target, radius); fb.default_value = (0.32, 0.32, 0.33, 1)
         else:
-            R.game_rig(cam, target, radius)
+            R.game_rig(cam, target, radius); fb.default_value = (0.035, 0.03, 0.025, 1)   # dark wet ground
         p = os.path.join(OUTD, '%s_%s_%s.png' % (name, tag, lt))
         R.render(p); outs.append(p)
         print('[review]', p)

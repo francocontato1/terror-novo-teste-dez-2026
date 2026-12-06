@@ -45,8 +45,10 @@ export class Input {
     const el = this.canvas as HTMLElement & { requestPointerLock(o?: unknown): Promise<void> | void };
     try {
       const r = el.requestPointerLock({ unadjustedMovement: true });
-      if (r && typeof (r as Promise<void>).catch === 'function') (r as Promise<void>).catch(() => { try { el.requestPointerLock(); } catch { /* ok */ } });
-    } catch { try { el.requestPointerLock(); } catch { /* ok */ } }
+      // sem gesto do usuário o navegador rejeita: a trava é pedida de novo no próximo clique (Game.onCanvasClick)
+      const retry = (): void => { try { const r2 = el.requestPointerLock(); if (r2 && typeof (r2 as Promise<void>).catch === 'function') (r2 as Promise<void>).catch(() => { /* ok */ }); } catch { /* ok */ } };
+      if (r && typeof (r as Promise<void>).catch === 'function') (r as Promise<void>).catch(retry);
+    } catch { try { const r3 = el.requestPointerLock(); if (r3 && typeof (r3 as Promise<void>).catch === 'function') (r3 as Promise<void>).catch(() => { /* ok */ }); } catch { /* ok */ } }
   }
   exitLock(): void { if (document.pointerLockElement) document.exitPointerLock(); }
   get locked(): boolean { return !!this.touch || document.pointerLockElement === this.canvas; }

@@ -24,7 +24,8 @@ export interface Partition {
   at: number;
   from: number;
   to: number;
-  door?: { at: number; w: number; id?: string; open?: number };
+  /** swing: lado para onde a folha abre (1 = padrão; -1 = o outro lado — use quando a folha invadiria um corredor) */
+  door?: { at: number; w: number; id?: string; open?: number; swing?: 1 | -1 };
 }
 
 export interface HouseSpec {
@@ -246,7 +247,7 @@ export function buildHouse(world: World, b: Builder, spec: HouseSpec, parent: TH
       b.box('plaster', p.x, y + (top + h) / 2, p.z, sx, h - top, sz, rot, { color: tint });
       if (pt.door.id) {
         makeDoor(world, parent, mats, {
-          id: pt.door.id, house: spec.id, pos: p, y, rot: rot + (pt.axis === 'x' ? 0 : Math.PI / 2), w: pt.door.w, h: 2.05, outward: 1,
+          id: pt.door.id, house: spec.id, pos: p, y, rot: rot + (pt.axis === 'x' ? 0 : Math.PI / 2), w: pt.door.w, h: 2.05, outward: pt.door.swing ?? 1,
           locked: false, open: pt.door.open ?? 0.15, hingeLeft: true, boarded: false, ph: b.ph !== null,
         }, b);
       }

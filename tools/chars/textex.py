@@ -219,7 +219,7 @@ def recolor(src, dst, sat=1.0, val=1.0, tint=(1, 1, 1), lift=0.0, size=None, alp
 
 
 def eye_texture(src, dst, milky=0.0, iris_tint=(1, 1, 1), sclera=(0.92, 0.88, 0.82), size=512, seed=4,
-                cloud=(0.52, 0.56, 0.58)):
+                cloud=(0.52, 0.56, 0.58), iris_r=0.125):
     """MakeHuman eye texture -> graded. milky>0: cloudy corneas (drowned) - pale grey-blue haze over iris and pupil."""
     a = load(src)[..., :3]
     a = resize(a, (size, size))
@@ -229,7 +229,7 @@ def eye_texture(src, dst, milky=0.0, iris_tint=(1, 1, 1), sclera=(0.92, 0.88, 0.
     # iris centres in MH eye atlas (u,v): (0.735,0.29) and (0.29,0.71) in image coords, radius ~0.115
     for cx, cy in ((0.705, 0.297), (0.289, 0.707)):
         r = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
-        iris = np.clip((0.125 - r) / 0.02, 0, 1)
+        iris = np.clip((iris_r - r) / 0.02, 0, 1)
         c = c * (1 - iris[..., None]) + c * np.array(iris_tint) * iris[..., None]
         if milky:
             haze = fbm((H, W), 6, 4, seed) * 0.25 + 0.75
@@ -297,6 +297,78 @@ def hair_clump_atlas(dst, color, size=(512, 1024), cols=8, seed=0, curl=0.0, cur
     print('[tex]', dst)
 
 
+def suit_recolor(src, dst, jacket=(0.17, 0.20, 0.11), shirt=(0.03, 0.03, 0.032), pants=(0.50, 0.44, 0.33), size=1024,
+                 contrast=0.8):
+    """MakeHuman male_casualsuit05 atlas -> new colours.  Regions: jeans (blue hue), shirt (the red/black striped
+    panels, found by dilating the red stripes), jacket (everything else).  Luminance detail (seams, folds, AO) kept."""
+    a = load(src)[..., :3]
+    a = np.clip(resize(a, (size, size)), 0, 1)
+    hsv = rgb2hsv(a)
+    h, s_, v = hsv[..., 0], hsv[..., 1], hsv[..., 2]
+    L = lum(a)
+    covered = (L > 0.02).astype(np.float32)
+    jeans = ((h > 0.50) & (h < 0.72) & (s_ > 0.12)).astype(np.float32)
+    jeans = np.clip(blur(jeans, 3) * 1.6, 0, 1)
+    red = (((h < 0.04) | (h > 0.92)) & (s_ > 0.35)).astype(np.float32)
+    shirtm = np.clip(blur(red, size / 180) * 6, 0, 1) * (1 - jeans)
+    jack = np.clip(1 - jeans - shirtm, 0, 1)
+    out = np.zeros_like(a)
+    Lb = blur(L, size / 256)
+    for m, col, Lr, k in ((jeans, pants, L * 0.4 + Lb * 0.6, contrast * 0.6), (shirtm, shirt, blur(L, size / 128), 0.5),
+                          (jack, jacket, L, contrast)):
+        sel = m > 0.5
+        mean = (Lr[sel & (covered > 0)].mean() if (sel & (covered > 0)).any() else 0.5)
+        detail = (np.maximum(Lr, 0) / (mean + 1e-6)) ** k
+        out += m[..., None] * np.array(col)[None, None, :] * detail[..., None]
+    out = out * covered[..., None]
+    save(np.clip(out, 0, 1), dst)
+    save(np.stack([jeans, shirtm, jack], -1), dst.replace('.png', '_regions.png'))
+
+
+def curly_tile(dst, color=(0.05, 0.036, 0.027), size=512, seed=3, n=420, normal_strength=4.0, amp=(6, 11), wl=(20, 30),
+               length=(60, 150), per=(5, 9), spread=0.35, var=(0.6, 1.3), edge_alpha=0.0):
+    """Tileable texture of ringlet curls (opaque, for a hair-volume shell): RGB + separate tangent normal map.
+    Scale: one tile ~ 15 cm of hair, ringlets ~ 1 cm wide, falling downwards (+v)."""
+    rng = np.random.default_rng(seed)
+    H = np.zeros((size, size), np.float32); Cc = np.zeros((size, size), np.float32)
+    for _ in range(n):
+        x0, y0 = rng.uniform(0, size, 2)
+        L = rng.uniform(*length); ang = rng.normal(np.pi / 2, spread)
+        a_ = rng.uniform(*amp); w_ = rng.uniform(*wl)
+        ph = rng.uniform(0, 6.28); br = rng.uniform(*var)
+        for k in range(rng.integers(per[0], per[1])):                                 # strands of one ringlet
+            t = np.linspace(0, L, int(L * 4))
+            ca, sa = np.cos(ang), np.sin(ang)
+            o2 = rng.normal(0, 1.6); p2 = ph + rng.normal(0, 0.25)
+            off = a_ * np.sin(2 * np.pi * t / w_ + p2) + o2
+            xs = x0 + t * ca - off * sa; ys = y0 + t * sa + off * ca
+            hgt = 0.55 + 0.45 * np.cos(2 * np.pi * t / w_ + p2)            # front/back of the coil
+            taper = np.clip(np.minimum(t, L - t) / 10, 0, 1)
+            sb = br * rng.uniform(0.8, 1.2)
+            for dx in (-1, 0, 1):
+                for dy in (-1, 0, 1):
+                    w = 1.0 if dx == 0 and dy == 0 else 0.4
+                    xi = (np.round(xs).astype(int) + dx) % size; yi = (np.round(ys).astype(int) + dy) % size
+                    np.maximum.at(H, (yi, xi), hgt * w * taper)
+                    np.maximum.at(Cc, (yi, xi), sb * hgt * w * taper)
+    H = blur(H, 1.0); Cc = blur(Cc, 0.7)
+    base = np.array(color, np.float32)
+    rgb = base[None, None, :] * (0.25 + 1.0 * Cc[..., None])
+    if edge_alpha > 0:
+        # ragged lower edge for a hair shell: top rows of the image (v -> 1) fade out through the strands
+        E = int(size * edge_alpha); y = np.arange(size)[:, None] / max(1, E)
+        cov = Cc / (Cc.max() + 1e-6)
+        rng2 = np.random.default_rng(seed + 11)
+        thr = np.clip(1.15 - y * 1.0, 0, 1)
+        jitter = blur(rng2.random((size, size)).astype(np.float32), 6) * 0.5
+        A = np.where(y >= 1.0, 1.0, (cov + jitter * 0.6 > thr + 0.15).astype(np.float32))
+        rgba = np.concatenate([np.clip(rgb, 0, 1), A[..., None]], -1)
+        save(rgba, dst, 'RGBA')
+    else:
+        save(np.clip(rgb, 0, 1), dst)
+    save(normal_from_height(H, normal_strength), dst.replace('.png', '_normal.png'))
+    print('[tex]', dst)
+
 if __name__ == '__main__':
     job = sys.argv[1]
     if job == 'grade':
@@ -316,6 +388,12 @@ if __name__ == '__main__':
         if Bm.shape != A.shape:
             Bm = resize(Bm, A.shape[:2])
         w = float(sys.argv[5]); save(A * (1 - w) + Bm * w, sys.argv[2])
+    elif job == 'suit':
+        kw = json.loads(sys.argv[4]) if len(sys.argv) > 4 else {}
+        suit_recolor(sys.argv[2], sys.argv[3], **kw)
+    elif job == 'curly':
+        kw = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
+        curly_tile(sys.argv[2], **kw)
     elif job == 'hair2':
         kw = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
         hair_clump_atlas(sys.argv[2], **kw)

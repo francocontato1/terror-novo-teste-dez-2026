@@ -72,7 +72,7 @@ export class Builder {
   geo(mat: MatKey, g: THREE.BufferGeometry, m: THREE.Matrix4, o: PrimOpts = {}): void {
     const b = this.batch(mat, o.cast !== false);
     tmpC.set(o.color ?? 0xffffff);
-    const gi = g.index ? g : g.toNonIndexed();
+    const gi = g; // indexada ou não: os dois casos são tratados abaixo
     const p = gi.attributes.position as THREE.BufferAttribute;
     const nA = gi.attributes.normal as THREE.BufferAttribute | undefined;
     const uA = gi.attributes.uv as THREE.BufferAttribute | undefined;

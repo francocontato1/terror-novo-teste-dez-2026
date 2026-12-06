@@ -263,6 +263,9 @@ Regras: frases curtas, subtexto, mineirês leve e natural, ninguém explica o qu
 > **MIRO (rádio, E5 — o rádio liga sozinho):** (respira) Moça… (respira) não consigo mexer… (respira) ela tá…
 > **MARTA (fuga do sótão, se o jogador tentar se esconder):** Não dá pra esconder com você assim. Corre.
 > **MARTA (pensando, em legenda; clímax, 10 s sem entrada):** Fala, Marta. Fala logo.
+> **MARTA (pensando; estrada velha, tutorial de fôlego, e depois de cada fuga):** Respira. Quatro segundos. Solta.
+> **MARTA (ao entrar na venda, a base da Lúcia):** Lúcia!
+> **MARTA (no sótão, ao ver a irmã deitada):** Lu?
 
 ---
 

@@ -10,7 +10,7 @@
 //
 // --- Margem alta / prólogo [Prólogo, Ato 1]
 //  car                    porta do motorista do carro de Marta, na plataforma da guarita (spawn) [P]
-//  spawn                  = car; olhando para a torre da igreja
+//  spawn                  = car_front (um passo à frente do carro, que não tapa a vista); olhando para a torre da igreja
 //  lucia_car              porta do passageiro do carro da Lúcia (destrancado) [1]
 //  lucia_car_glovebox     porta-luvas do carro da Lúcia — fita S3 (alto, painel) [1]
 //  guarita                porta da guarita do vigia [1]
@@ -170,7 +170,7 @@ import * as THREE from 'three/webgpu';
 import { Builder } from './builder';
 import { World, buildHouse, type HouseSpec, type Opening, type Side, type CNode } from './buildings';
 import { addFlat, addPath, buildTerrain, heightAt, rawHeightAt, WATER_Y } from './terrain';
-import { table, chair, bed, shelf, counter, catre, pew, saint, oratorio, wire, bunting, deadTree, boat, brasilia, cross, crate, barrel, debris, loc, crib as cribStatic } from './props';
+import { table, chair, bed, shelf, counter, catre, pew, saint, oratorio, wire, bunting, deadTree, crookedLimb, boat, brasilia, cross, crate, barrel, debris, loc, crib as cribStatic } from './props';
 import {
   mulberry32, pmat, glowMat, glowSprite, decal, copaTex, signTex, plaqueTex, handTextTex, zilaPlankTex, ceilingPrintsTex,
   scratchesTex, handprintsTex, familyPhotoTex, muralTex, headstoneTex, phoneScreenTex, limb, bar, woodPole, orangeTape,
@@ -235,6 +235,7 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
   const world = new World();
   const b = new Builder(ph);
   const rng = mulberry32(1994);
+  const rngT = mulberry32(4991); // só a forma dos galhos (não mexe na sequência de `rng`)
   const get = (k: MatKey) => mats.get(k);
 
   const P: Record<string, V3> = {};
@@ -364,8 +365,8 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
     partitions: [
       { axis: 'z', at: -1.7, from: 0, to: 4.5, door: { at: 2.2, w: 0.9, id: 'val_sala', open: 0.85 } },
       { axis: 'z', at: -1.7, from: -4.5, to: 0, door: { at: -2.2, w: 0.9 } },
-      { axis: 'z', at: -0.3, from: 0, to: 4.5, door: { at: 2.0, w: 0.9, id: 'val_quarto', open: 0.3 } },
-      { axis: 'z', at: -0.3, from: -4.5, to: 0, door: { at: -2.2, w: 0.9, id: 'val_pais', open: 0.5 } },
+      { axis: 'z', at: -0.3, from: 0, to: 4.5, door: { at: 2.0, w: 0.9, id: 'val_quarto', open: 0.3, swing: -1 } },
+      { axis: 'z', at: -0.3, from: -4.5, to: 0, door: { at: -2.2, w: 0.9, id: 'val_pais', open: 0.5, swing: -1 } },
       { axis: 'x', at: 0, from: -5.5, to: -1.7 },
       { axis: 'x', at: 0, from: -0.3, to: 5.5 },
     ],
@@ -415,7 +416,7 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
     ],
     partitions: [
       { axis: 'z', at: -0.6, from: -3.5, to: 1.5, door: { at: -2.4, w: 0.85, id: 'zila_quarto', open: 0.6 } },
-      { axis: 'z', at: 0.6, from: -3.5, to: 1.5, door: { at: -2.4, w: 0.85, id: 'zila_cozinha', open: 0.75 } },
+      { axis: 'z', at: 0.6, from: -3.5, to: 1.5, door: { at: -2.4, w: 0.85, id: 'zila_cozinha', open: 0.75, swing: -1 } },
       { axis: 'x', at: 0, from: -4, to: -0.6, door: { at: -2.3, w: 0.85 } },
     ],
   });
@@ -897,6 +898,8 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
     pt('lucia_car_glovebox', V(glove.x, lc.y + 0.92, glove.z));
     { const q = loc(lc.x, lc.z, 0.55, 0.5, 1.35); pt('lucia_car', gp(q.x, q.z)); }
     { const q = loc(mc.x, mc.z, Math.PI, -0.1, 1.2); pt('car', gp(q.x, q.z)); }
+    // onde a jogadora começa: um passo à frente do para-lama, para o carro não tapar a vista da torre
+    { const q = loc(mc.x, mc.z, Math.PI, 2.9, 1.15); pt('car_front', gp(q.x, q.z)); }
     pt('tower_view', gp(80, -106.5));
   }
 
@@ -1255,11 +1258,23 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
     const tb = gp(0.6, 88.2);
     const trunkTop = V(0.2, tb.y + 4.2, 88.6);
     limb(b, 'bark', tb.clone().setY(tb.y - 0.4), trunkTop, 0.3, 0.2, 7, 0x4f473f);
+    limb(b, 'bark', tb.clone().setY(tb.y - 0.2), tb.clone().add(V(0.15, 1.0, -0.1)), 0.42, 0.28, 7, 0x4f473f); // pé alargado (raízes)
     b.collider(tb.x, tb.y + 1.5, tb.z, 0.55, 3, 0.55, 0, 'wood');
     const br1 = V(-3.0, tb.y + 4.6, 89.6), br2 = V(3.2, tb.y + 5.4, 85.6), br3 = V(-1.6, tb.y + 5.6, 92.6), br4 = V(2.8, tb.y + 3.4, 91.4);
-    for (const e of [br1, br2, br3, br4]) limb(b, 'bark', trunkTop, e, 0.16, 0.05, 5, 0x544b42);
-    limb(b, 'bark', br1, V(-4.6, tb.y + 4.0, 90.4), 0.05, 0.02, 4, 0x544b42);
-    limb(b, 'bark', br3, V(-2.4, tb.y + 6.4, 94.4), 0.05, 0.02, 4, 0x544b42);
+    // galhos tortos (as pontas ficam onde a criatura anda; só o meio dobra)
+    const mainLimbs = [br1, br2, br3, br4].map((e) => crookedLimb(b, trunkTop, e, 0.17, 0.05, rngT, 0x544b42, 2, 6, 0.06));
+    crookedLimb(b, br1, V(-4.6, tb.y + 4.0, 90.4), 0.05, 0.015, rngT, 0x544b42, 1, 4);
+    crookedLimb(b, br3, V(-2.4, tb.y + 6.4, 94.4), 0.05, 0.015, rngT, 0x544b42, 1, 4);
+    crookedLimb(b, br2, V(4.1, tb.y + 6.6, 84.9), 0.05, 0.015, rngT, 0x544b42, 1, 4);
+    crookedLimb(b, br4, V(3.9, tb.y + 4.5, 92.3), 0.045, 0.015, rngT, 0x544b42, 1, 4);
+    // gravetos secos ao longo dos galhos grossos (quebram a silhueta em "T")
+    for (const pts of mainLimbs) {
+      for (let i = 1; i < pts.length; i++) {
+        const a = pts[i - 1].clone().lerp(pts[i], 0.3 + rngT() * 0.4); // sobre o próprio segmento torto
+        const c = a.clone().add(V((rngT() - 0.5) * 1.6, 0.5 + rngT() * 1.0, (rngT() - 0.5) * 1.6));
+        crookedLimb(b, a, c, 0.035, 0.01, rngT, 0x544b42, 1, 4);
+      }
+    }
     const nt = world.node(trunkTop, 'tree');
     const nb1 = world.node(br1, 'tree');
     link(nt, nb1);
@@ -1274,7 +1289,7 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
     const top = V(-11.2, tb.y + 4.6, 14.8);
     limb(b, 'bark', tb.clone().setY(tb.y - 0.4), top, 0.26, 0.15, 7, 0x4f473f);
     b.collider(tb.x, tb.y + 1.2, tb.z, 0.45, 2.4, 0.45, 0, 'wood');
-    for (const e of [V(-13.5, tb.y + 5.3, 13.2), V(-8.2, tb.y + 5.0, 15.6), V(-12.2, tb.y + 3.6, 18.6)]) limb(b, 'bark', top, e, 0.12, 0.04, 5, 0x544b42);
+    for (const e of [V(-13.5, tb.y + 5.3, 13.2), V(-8.2, tb.y + 5.0, 15.6), V(-12.2, tb.y + 3.6, 18.6)]) crookedLimb(b, top, e, 0.12, 0.035, rngT, 0x544b42, 2, 5);
     const n = world.node(top, 'tree');
     linkToHouse(n, 'casa_s3');
   }
@@ -1337,9 +1352,9 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
       limb(b, 'bark', tb.clone().setY(tb.y - 0.4), top, 0.28, 0.18, 7, 0x524a41);
       b.collider(tb.x, tb.y + 1.3, tb.z, 0.5, 2.6, 0.5, 0, 'wood');
       const branch = V(-48.6, tb.y + 3.0, 67.3);
-      limb(b, 'bark', top, branch, 0.12, 0.05, 5, 0x564d44);
-      limb(b, 'bark', branch, V(-49.6, tb.y + 2.6, 66.4), 0.05, 0.02, 4, 0x564d44);
-      for (const e of [V(-44.4, tb.y + 4.9, 70.4), V(-46.0, tb.y + 5.2, 72.2), V(-47.8, tb.y + 4.4, 71.4)]) limb(b, 'bark', top, e, 0.1, 0.03, 5, 0x564d44);
+      crookedLimb(b, top, branch, 0.13, 0.05, rngT, 0x564d44, 1, 6, 0.06);
+      crookedLimb(b, branch, V(-49.6, tb.y + 2.6, 66.4), 0.05, 0.015, rngT, 0x564d44, 1, 4);
+      for (const e of [V(-44.4, tb.y + 4.9, 70.4), V(-46.0, tb.y + 5.2, 72.2), V(-47.8, tb.y + 4.4, 71.4)]) crookedLimb(b, top, e, 0.1, 0.025, rngT, 0x564d44, 2, 5);
       const nt = world.node(top, 'tree'), nbr = world.node(branch, 'tree');
       link(nt, nbr);
       let bi = 0, bd = Infinity;
@@ -1662,7 +1677,7 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
   // =====================================================================================================
   // 14. UPDATE
   // =====================================================================================================
-  const spawnP = P.car;
+  const spawnP = P.car_front;
   pt('spawn', spawnP);
   const spawn = { x: spawnP.x, z: spawnP.z, yaw: yawTo(spawnP, V(-59, spawnP.y - 4, -7.3)) };
   const bellBase = props.bell.rotation.clone();

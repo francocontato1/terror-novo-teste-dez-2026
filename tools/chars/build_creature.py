@@ -279,7 +279,7 @@ for o in [body, gown, teeth, eyes, nails, brows, lashes, scarf, hair, rosary]:
 U = V.MPFB_USER
 if FROM <= 3:
     tex('grade', os.path.join(U, 'skins/old_african_female/old_darkskinned_female_diffuse.png'), os.path.join(TEX, 'skin_src'),
-        json.dumps(dict(sat=0.55, val=0.9, pallor=0.5, pallor_col=[0.95, 1.0, 1.05], pallor_lift=0.62, marble=0.35, detail=1.6,
+        json.dumps(dict(sat=0.55, val=0.9, pallor=0.5, pallor_col=[1.0, 0.99, 0.95], hue_shift=0.02, tint=[1.0, 0.97, 0.9], pallor_lift=0.62, marble=0.35, detail=1.6,
                         base_rough=0.62, dehair=True)))
     tex('eye', os.path.join(U, 'eyes/materials/brown_eye.png'), os.path.join(TEX, 'eyes.png'),
         json.dumps(dict(milky=0.68, sclera=[0.62, 0.60, 0.52], cloud=[0.55, 0.58, 0.59], size=256)))

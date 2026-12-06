@@ -145,7 +145,7 @@ for deg in range(0, 360, 5):                                   # roll of the fis
     if best is None or sc_ < best[0]:
         best = (sc_, Rot_, fd)
 _, Rot, fa_dir = best
-G = E + F * float(os.environ.get('VZ_GF', '0.33')) + RGT * 0.165 + UP * -0.16
+G = E + F * float(os.environ.get('VZ_GF', '0.36')) + RGT * 0.16 + UP * -0.125
 wrist = G - Rot @ (c_rest - Mh.translation)
 hand_R = Rot @ Mh.to_3x3().normalized()
 ang = fa_dir.angle(want); k = min(1.0, math.radians(18) / max(ang, 1e-4))
@@ -156,7 +156,7 @@ grip_axis_w = beam; grip_c_w = G
 
 # left: relaxed, reaching forward, palm down/in, soft finger curl
 for k_, f in enumerate(FING):
-    for i, ang_ in enumerate((10 + 4 * k_, 16 + 4 * k_, 10 + 3 * k_)):
+    for i, ang_ in enumerate((5 + 3 * k_, 12 + 4 * k_, 8 + 3 * k_)):
         P.rot_local(rig, '%s_0%d_l' % (f, i + 1), 'X', ang_)
 for i, ang_ in enumerate((4, 10, 10)):
     P.rot_local(rig, 'thumb_0%d_l' % (i + 1), 'X', ang_)
@@ -174,7 +174,7 @@ for deg in range(0, 360, 5):
     if best is None or sc_ < best[0]:
         best = (sc_, Rot_, fd)
 _, Rot, fa_l = best
-W_l = E + F * 0.31 + RGT * -0.17 + UP * -0.20
+W_l = E + F * 0.34 + RGT * -0.16 + UP * -0.155
 ang = fa_l.angle(want); k = min(1.0, math.radians(28) / max(ang, 1e-4))
 fa_l = (fa_l * (1 - k) + want * k).normalized()
 place_arm('l', Rot @ Mh.to_3x3().normalized(), W_l, fa_l)
@@ -275,7 +275,7 @@ if LAB:
     sys.exit(0)
 
 # ------------------------------------------------------------------ budgets
-decim_ratio = 2300 / max(1, V.tri_count(body, False))
+decim_ratio = 4000 / max(1, V.tri_count(body, False))
 V.decimate(body, min(1.0, decim_ratio), sym=False)
 if V.tri_count(nails, False) > 300:
     V.decimate(nails, 300 / V.tri_count(nails, False))

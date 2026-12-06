@@ -271,17 +271,65 @@ export function fenceLine(b: Builder, pts: THREE.Vector3[], spacing = 2.2, rng =
 }
 
 /** Árvore morta (paliteiro/mangueira): tronco + galhos recursivos. Retorna pontas altas (para o grafo). */
+/** Segmento de galho entre dois pontos (o cilindro do Builder nasce em `a` e cresce no seu +Y). */
+function seg(b: Builder, a: THREE.Vector3, c: THREE.Vector3, r0: number, r1: number, sides: number, color: number): void {
+  const d = c.clone().sub(a);
+  const len = d.length();
+  if (len < 0.01) return;
+  d.normalize();
+  const rz = -Math.asin(Math.max(-1, Math.min(1, d.x)));
+  const rx = Math.atan2(d.z, d.y);
+  // passa um pouco do ponto final para fechar a junta com o próximo segmento
+  b.cyl('bark', a.x, a.y, a.z, r0, r1, len + r1 * 1.5, sides, { color, rx, rz });
+}
+
+/** Galho torto: de `a` até `c` em 2–3 segmentos com dobras aleatórias (nunca um bastão reto).
+ *  ampK: desvio máximo das dobras (fração do comprimento) — use pouco em galhos por onde a criatura anda. */
+export function crookedLimb(b: Builder, a: THREE.Vector3, c: THREE.Vector3, r0: number, r1: number, rng: () => number, color: number, kinks = 2, sides = 5, ampK = 0.16): THREE.Vector3[] {
+  const d = c.clone().sub(a);
+  const len = d.length();
+  const amp = len * ampK;
+  const pts = [a.clone()];
+  for (let i = 1; i <= kinks; i++) {
+    const t = i / (kinks + 1);
+    pts.push(a.clone().addScaledVector(d, t).add(new THREE.Vector3((rng() - 0.5) * 2 * amp, (rng() - 0.3) * amp, (rng() - 0.5) * 2 * amp)));
+  }
+  pts.push(c.clone());
+  for (let i = 0; i < pts.length - 1; i++) {
+    const k0 = i / (pts.length - 1), k1 = (i + 1) / (pts.length - 1);
+    seg(b, pts[i], pts[i + 1], r0 + (r1 - r0) * k0, r0 + (r1 - r0) * k1, sides, color);
+  }
+  return pts;
+}
+
 export function deadTree(b: Builder, x: number, y: number, z: number, h: number, rng = Math.random, branchy = 1, color = 0x575049): THREE.Vector3 {
   const lean = (rng() - 0.5) * 0.12;
-  b.cyl('bark', x, y - 0.5, z, 0.09 + h * 0.025, 0.035 + h * 0.008, h + 0.5, 6, { color, rx: lean, rz: (rng() - 0.5) * 0.12 });
+  const rBase = 0.09 + h * 0.025, rTop = 0.035 + h * 0.008;
+  b.cyl('bark', x, y - 0.5, z, rBase, rTop, h + 0.5, 7, { color, rx: lean, rz: (rng() - 0.5) * 0.12 });
   const top = new THREE.Vector3(x, y + h, z);
   const n = Math.floor((2 + rng() * 3) * branchy);
+  // dobras e forquilhas usam um gerador próprio: a sequência de `rng` (e o resto do mapa) fica igual
+  let sd = (Math.floor(x * 73.1 + z * 19.7) >>> 0) || 1;
+  const shape = (): number => ((sd = Math.imul(sd ^ (sd >>> 15), 2246822519) + 0x9e3779b9) >>> 0) / 4294967296;
   for (let i = 0; i < n; i++) {
-    const yy = y + h * (0.45 + rng() * 0.45);
+    const k = 0.45 + rng() * 0.45;
+    const yy = y + h * k;
     const len = h * (0.2 + rng() * 0.3);
     const ang = rng() * Math.PI * 2;
-    const tilt = 0.5 + rng() * 0.7;
-    b.cyl('bark', x, yy, z, 0.04 + h * 0.008, 0.012, len, 4, { color, rx: Math.cos(ang) * tilt, rz: Math.sin(ang) * tilt });
+    const tilt = 0.45 + rng() * 0.6; // ângulo a partir da vertical: galhos sobem, não saem na horizontal
+    const rr = rBase + (rTop - rBase) * k;
+    // nasce na superfície do tronco (não atravessa o eixo)
+    const a = new THREE.Vector3(x + Math.cos(ang) * rr * 0.6, yy, z + Math.sin(ang) * rr * 0.6);
+    const c = new THREE.Vector3(x + Math.cos(ang) * Math.sin(tilt) * len, yy + Math.cos(tilt) * len, z + Math.sin(ang) * Math.sin(tilt) * len);
+    const r0 = Math.min(rr * 0.7, 0.04 + h * 0.008);
+    const pts = crookedLimb(b, a, c, r0, 0.012, shape, color, 1, 4);
+    // forquilha: um graveto saindo da dobra
+    if (shape() < 0.55) {
+      const m = pts[1];
+      const a2 = ang + (shape() < 0.5 ? -1 : 1) * (0.5 + shape() * 0.6);
+      const l2 = len * (0.35 + shape() * 0.3);
+      seg(b, m, new THREE.Vector3(m.x + Math.cos(a2) * l2 * 0.7, m.y + l2 * 0.7, m.z + Math.sin(a2) * l2 * 0.7), r0 * 0.5, 0.008, 4, color);
+    }
   }
   return top;
 }
