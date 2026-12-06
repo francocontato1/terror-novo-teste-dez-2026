@@ -39,7 +39,7 @@ Escala 0–10. **T** = dread, **P** = pico, **R** = respiro.
 | 52–54 | Aurora | 1 | **R** | Catarse. |
 | 54–55 | Epílogo | 2 | — | Arrepio final suave. |
 
-**Padrão:** cada pico é seguido de um respiro real (oratório, silêncio, insetos voltando). **Nunca dois picos a menos de 6 minutos** (o menor intervalo é Susto 4 → clímax: 8 min).
+**Padrão:** cada pico é seguido de um respiro real (oratório, silêncio, insetos voltando). **Nunca dois picos a menos de 6 minutos** (o menor intervalo é Susto 1 → Susto 2: 7 min).
 
 ---
 
@@ -66,7 +66,7 @@ Ao pegar a mochila, passos mancos atravessam o forro e **param bem em cima**. Re
 - **Gatilho:** o jogador chega à janela leste (vista da Rua Direita).
 - **Evento:** na cumeeira de uma casa geminada da Rua Direita, **a 35 m**, uma forma de quatro, recortada contra o brilho da lua no barro molhado e nas poças além dela; onde deveria estar a cabeça, uma corcova errada (a cabeça dobrada para trás). Silêncio total de 0,8 s; um estalo de telha.
   - **Se a lanterna estiver acesa:** ela para. Devagar, com micro-trancos, **vira de costas para a torre** e arqueia o tronco; por cima dos ombros aparece um borrão pálido de cabeça para baixo — ela está olhando. 1 s parada. Então **vem** pela cumeeira na direção da igreja, depressa e manca, até sumir atrás dos telhados geminados. Miro, no rádio: "Apaga essa luz, moça. Ela vê a luz."
-  - **Se apagada:** ela fica 1,5 s, "escuta", e escorrega para trás da cumeeira.
+  - **Se apagada:** ela fica 1,5 s, "escuta", e escorrega para trás da cumeeira. Miro, no rádio: "Isso, moça, deixa apagada. Ela vê a luz." (A regra 3 é ensinada nos dois ramos; falas em STORY §8.)
   - Em qualquer caso, a IA do Ato 1 é roteirizada: ela não alcança a torre. Ao descer, o jogador é levado ao oratório da praça (Miro: "Tem um oratório na praça. Acende a vela."), e ali a regra 5 é demonstrada.
 - **Legibilidade:** a silhueta tem ≥ 40 px de altura numa tela de 360 px de largura; o soft-lock leve aponta para a casa ao chegar à janela.
 - **Por que funciona:** o jogador vê o que vai enfrentar, mas não pode examinar; e aprende a regra 3 da pior forma — a luz que o protege a atrai.
@@ -74,7 +74,7 @@ Ao pegar a mochila, passos mancos atravessam o forro e **param bem em cima**. Re
 ### Susto 2 — "Paralisia, 1994" (técnica: *impotência*)
 - **Preparo:** Fita 1 ("Você jurou que viu"); o quarto de infância; o chocalho do Davi debaixo da cama (o jogador se agacha para pegá-lo); a música some; o relógio de Marta pisca 00:00.
 - **Evento:** fade para 1994. O jogador está deitado e **não pode andar**; só a câmera se move, devagar, ±25°. Abajur quente. O berço ao lado, **em silêncio** — nenhum som de bebê na cena inteira. O peso desce: ruído grave, FOV fecha, a respiração de Marta fica curta e alta. Uma forma comprida se ajoelha sobre o peito, a contraluz do abajur: ombros, cabelo, um braço longo demais que se apoia ao lado do travesseiro. O jogador pode segurar o fôlego — e isso não muda nada (a única vez: é memória). Corte no instante em que a cabeça entraria no quadro.
-- **Leitura depois da reviravolta:** era a Pisadeira da escola, desenhada pelo medo de uma criança. Caderno, depois do Ato 2: *"Ele não chorou aquela noite. Ele já não chorava."*
+- **Leitura depois da reviravolta:** era a Pisadeira da escola, desenhada pelo medo de uma criança. Caderno, depois da reviravolta (STORY §10, 00h55): *"Ele não chorou aquela noite. Ele já não chorava."*
 
 ### Susto 3 — "O trinco" (técnica: *o susto que vem depois*)
 - **Preparo enganoso:** o quartinho, Miro morto no catre. Tudo sinaliza susto (graves subindo, rangidos). **Nada acontece.** A música cai.
@@ -109,12 +109,12 @@ Não é susto. O jogador **escolhe** se deitar (Interagir na beira da cova).
 
 ## 5. Eventos ambientais (o grosso do terror)
 
-Disparados pelo **Diretor** (§6.1): no máximo 1 a cada 45–90 s, nunca durante um respiro.
+Nos trechos sistêmicos, disparados pelo **Diretor** (§6.1): no máximo 1 a cada 45–90 s, nunca durante um respiro. Nos trechos roteirizados (§6.1), os eventos amarrados a um beat (ex.: E8 e E11 ao acordar da memória) são fixos no roteiro e podem cair num respiro, desde que sejam leves (tensão ≤ 3).
 
 | # | Evento | Onde | Ato |
 |---|---|---|---|
 | E1 | Passos mancos em cima de uma casa da Rua Direita enquanto o jogador está na rua | Rua Direita | 1 |
-| E2 | Um poste de 1994 range e a fiação balança sem vento (ela atravessando) | Rua Direita | 1–2 |
+| E2 | Um poste de 1994 range e a fiação balança sem vento (ela atravessando). No Ato 1, só a fiação balançando, sem ninguém visível; no Ato 2, de relance, algo pendurado nela | Rua Direita | 1–2 |
 | E3 | Uma porta que estava aberta agora está fechada (o jogador passou por ela 2 min antes) | Venda/Rua | 1–2 |
 | E4 | As pegadas de lama no teto **continuam** para outro cômodo | Venda | 1 |
 | E5 | O rádio liga sozinho: a última transmissão do Miro (STORY Ato 2.5) | Caminho para a venda | 2 |
@@ -145,9 +145,9 @@ E3, E9 e E14 ficam deliberadamente ambíguos (vento? Lúcia? ela?). Todos os out
 | Trecho | Modo |
 |---|---|
 | Ato 1 (0–15) | Roteirizado (tutorial seguro, Susto 1). Sem captura possível. |
-| Ato 2, casa dos Valadares (17–26) | Roteirizado (memória, eventos). Sem captura. |
-| Ato 2, do Susto 3 em diante (32:30–41) e exploração opcional | **Sistêmico** com Diretor. Capturas possíveis. |
-| Ato 3 | Fuga roteirizada (§6.7) e clímax. |
+| Ato 2, até o Susto 3 (15–32:30: oratório da praça, casa dos Valadares, caminho, posto opcional, quartinho do Miro) | Roteirizado (memória, eventos, falsos preparos). Sem captura. |
+| Ato 2, do Susto 3 em diante (32:30–41), incluindo exploração opcional feita depois do Susto 3 | **Sistêmico** com Diretor. Capturas possíveis. |
+| Ato 3 (41–54) | Roteirizado: falso preparo 4, fuga (§6.7), respiro no oratório e clímax. Sem IA sistêmica; captura só na fuga. |
 
 ### 6.2 Superfícies e navegação
 **Tabela de pisos (regra 1):**
@@ -171,9 +171,9 @@ Lodo sobre piso conta como o piso de baixo. O paliteiro do meio do leito fica a 
 ### 6.3 Percepção
 | Sentido | Regra |
 |---|---|
-| **Audição** | Cada som do jogador emite um evento com raio (tabela abaixo). Paredes e forros atenuam 50% (raycast com `three-mesh-bvh`). Chuva reduz todos os raios em 30% no Ato 3. Inclui a **vibração do assoalho**: passos a ≤ 2,5 m dela são sempre ouvidos, mesmo agachado. |
-| **Visão** | **Só luz.** Cone de 100° / 18 m **preso ao osso da cabeça**: no teto e no telhado, aponta para baixo — vê o facho da lanterna e quem está iluminado. No escuro, não vê nada. **No assoalho**, a cabeça fica virada para o teto: não enxerga o jogador; segue só som e memória. |
-| **Memória** | Última posição conhecida + tempo, decai em 25 s. Lembra esconderijos onde já encontrou o jogador: verifica-os primeiro e **demora mais** neles (nunca aumenta a chance de captura). |
+| **Audição** | Cada som do jogador emite um evento com raio (tabela abaixo). Paredes e forros atenuam 50% (raycast com `three-mesh-bvh`). Inclui a **vibração do assoalho**: passos a ≤ 2,5 m dela são sempre ouvidos, mesmo agachado. |
+| **Visão** | **Só luz.** Cone de 100° / 18 m **preso ao osso da cabeça**. **No teto**, aponta para baixo — vê o facho da lanterna e quem está iluminado. **No telhado**, o rosto fica para o céu: para ver, ela para, vira de costas para o alvo e arqueia (`roof_look_back`, ~1 s, telegrafado); só então o cone cobre o chão e as janelas. No escuro, não vê nada. **No assoalho**, a cabeça fica virada para o teto: não enxerga o jogador; segue só som e memória. |
+| **Memória** | Última posição conhecida + tempo, decai em 25 s. Lembra esconderijos onde já encontrou o jogador: verifica-os primeiro e **demora mais** neles (até +1 s, sem que a janela da Busca passe de 4 s; nunca aumenta a chance de captura). |
 
 **Raios de ruído (efetivos):**
 | Ação do jogador | Raio | Através de forro/parede |
@@ -195,7 +195,7 @@ Lodo sobre piso conta como o piso de baixo. O paliteiro do meio do leito fica a 
 - **Patrulha:** percorre o grafo com destinos ponderados pelo Diretor; pausas de 0,5–4 s (imprevisível dentro de limites).
 - **Escuta:** para, gira a cabeça (animação própria), 2–5 s.
 - **Investigação:** vai pelo alto até a origem do som.
-- **Espreita:** sabe que o jogador está no cômodo abaixo; para no forro e respira. **Duração máxima: 4–7 s se ela não ouvir nada**; o fim é telegrafado (o terço estala e o passo manco se afasta). Com 8 s de fôlego máximo, ficar parado, agachado e prendendo a respiração sob ela **sempre** funciona (teste de balanceamento obrigatório: 100% de sobrevivência).
+- **Espreita:** sabe que o jogador está no cômodo abaixo; para no forro e respira. **Duração máxima: 4–7 s se ela não ouvir nada, e sempre pelo menos 1 s menor que o fôlego máximo atual do jogador (cansado: no máximo 4 s)**; o fim é telegrafado (o terço estala e o passo manco se afasta). Como a Espreita nunca passa do fôlego disponível, ficar parado, agachado e prendendo a respiração sob ela **sempre** funciona, descansado ou cansado (teste de balanceamento obrigatório: 100% de sobrevivência nos dois casos).
 - **Descida → Perseguição:** só se o jogador for ouvido/visto com confiança dentro de uma estrutura. Rajadas de 3–4 m e paradas para escutar (embaixo, ela é cega).
 - **Busca (determinística):** ela encosta a cabeça na porta do armário, ou passa a mão por baixo da cama. A janela dura **2–4 s, sinalizada pela respiração dela**. Se o jogador estiver prendendo o fôlego, ela desiste. Se estiver respirando, ela o arranca do esconderijo e o derruba de costas → captura (regra 4: ela só pisa em peito virado para cima). **Nunca há captura por sorteio, nem dentro do esconderijo.**
 - **Retirada:** volta ao forro.
@@ -208,7 +208,7 @@ Lodo sobre piso conta como o piso de baixo. O paliteiro do meio do leito fica a 
   - **Desktop:** segurar `Espaço` (ou botão do gamepad).
   - **Mobile:** botão grande ao alcance do polegar direito, em modo **alternar** (toque prende, toque solta devagar) por padrão; modo **segurar** opcional, no qual o mesmo dedo que segura o botão pode arrastar para mover a câmera. Controles com `touch-action: none`, `user-select: none`, `-webkit-touch-callout: none` e `preventDefault` no `touchstart`.
 - **Respiração dinâmica:** taxa = f(fôlego, medo). O medo sobe com a proximidade dela (o jogador não sabe a distância exata). Com fones, a própria respiração é o medidor; sem fones, a vinheta e o tremor da mão também.
-- **Lanterna:** bateria escassa — **5 pilhas no jogo** (3 no caminho principal, 2 em secundárias/opcionais), ~5 min cada; o modo foco gasta o dobro. Os exteriores são legíveis à luz da lua, então apagar a lanterna fora de casa é viável. Meta de balanceamento: luz disponível ≈ 50–60% do tempo em interiores; ajustar em playtest. Bater na lanterna quando falha (às vezes funciona).
+- **Lanterna:** bateria escassa — **7 pilhas no jogo**: 3 no caminho principal (Miro dá 2 na guarita; 1 na mochila de Lúcia) e 4 opcionais (posto de saúde, S1, S2, S4), ~5 min cada; o modo foco gasta o dobro. Os exteriores são legíveis à luz da lua, então apagar a lanterna fora de casa é viável. Meta de balanceamento: luz disponível ≈ 50–60% do tempo em interiores; ajustar em playtest. Quando a lanterna falha, apertar o botão da lanterna de novo faz Marta bater nela (às vezes funciona). Modo foco: segurar o botão da lanterna (desktop: botão direito do mouse; gamepad: botão Y/triângulo, já que os gatilhos inclinam). Nos beats roteirizados (Susto 4, clímax), bater na lanterna sempre devolve luz fraca: nenhum beat obrigatório fica no escuro por falta de pilha.
 - **Esconderijos:** armários, guarda-roupas, debaixo de camas, atrás de balcões; visão pela fresta.
 - **Distração:** garrafas e latas no cenário (arremesso, raio 10–15 m). Raras.
 - **Portas:** abrir devagar arrastando (silencioso) ou de uma vez (ruído 8 m).

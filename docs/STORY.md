@@ -8,7 +8,7 @@ Este documento é a **fonte canônica** de todas as falas (legendas e vozes saem
 
 ## 1. Premissa
 
-Em outubro de 2024, a pior seca em setenta anos baixou a represa do Paraúna e devolveu ao sol a cidade que ela engoliu em julho de 1994: Desterro, com sua igreja, sua rua de barro e os mortos pobres que a empresa não quis levar. Há três dias, Lúcia desceu para a lama com um gravador e não subiu mais. Os bombeiros pararam a busca ao escurecer. Marta, a irmã mais velha, larga o plantão no meio e chega sozinha às onze da noite, porque sabe o que Lúcia foi procurar lá embaixo — e por quê. Nas casas que ainda têm telhado, alguma coisa comprida anda devagar, de quatro, por cima do forro, prendendo a respiração para ouvir a sua. E faz trinta anos que ela espera a menina que disse o nome dela.
+Em outubro de 2024, a pior seca em setenta anos baixou a represa do Paraúna e devolveu ao sol a cidade que ela engoliu em julho de 1994: Desterro, com sua igreja, sua rua de barro e os mortos pobres que a empresa não quis levar. Há três dias, Lúcia desceu para a lama com um gravador e não subiu mais. Os bombeiros pararam a busca ao escurecer. Marta, a irmã mais velha, larga o plantão recém-começado e chega sozinha às onze da noite, porque sabe o que Lúcia foi procurar lá embaixo — e por quê. Nas casas que ainda têm telhado, alguma coisa comprida anda devagar, de quatro, por cima do forro, prendendo a respiração para ouvir a sua. E faz trinta anos que ela espera a menina que disse o nome dela.
 
 ---
 
@@ -40,10 +40,10 @@ Em outubro de 2024, a pior seca em setenta anos baixou a represa do Paraúna e d
 ## 3. Protagonista — Marta Valadares
 
 - **39 anos**, enfermeira de UTI num hospital público de Belo Horizonte. Plantões noturnos há doze anos. Divorciada há um ano, sem filhos. Morou em Desterro até os 9.
-- **Por que veio só agora:** Lúcia deixou uma mensagem na quarta à noite. Marta respondeu na quinta de manhã, pedindo que ela subisse — e depois, quando os bombeiros ligaram, disse a si mesma que era provocação da irmã. Ligou 31 vezes. Não foi. Às 19h de sábado, no meio do plantão, **Miro, o vigia**, ligou: a busca tinha parado e "a moça tinha deixado seu número, pra se não subisse". Marta saiu do hospital de pijama cirúrgico.
+- **Por que veio só agora:** Lúcia deixou uma mensagem na quarta à noite. Marta respondeu na quinta de manhã, pedindo que ela subisse — e depois, quando os bombeiros ligaram, disse a si mesma que era provocação da irmã. Ligou 31 vezes. Não foi. Às 19h de sábado, mal tinha assumido o plantão, **Miro, o vigia**, ligou: a busca tinha parado e "a moça tinha deixado seu número, pra se não subisse". Marta saiu do hospital de pijama cirúrgico.
 - **Por que não vai embora:** a irmã está lá embaixo. E a razão mais funda, que ela não admite nem para o jogador: **ela sabe o que Lúcia foi procurar e sabe que a culpa é dela.**
 - **O segredo:** numa madrugada de junho de 1994, aos 9 anos, Marta acordou paralisada e viu "uma velha comprida" ajoelhada sobre o peito dela, no quarto que dividia com o irmão **Davi, de 7 meses**. De manhã, Davi estava morto no berço. Marta contou ao pai que a velha era **Dona Zilá** — a benzedeira que as crianças da escola chamavam de *Pisadeira* e que tinha vindo, de dia, rezar a cólica do Davi naquela semana. O pai acreditou. A cidade quis acreditar. Na noite de 16 de julho, três homens pregaram as portas e janelas da casa de Zilá, que se recusava a sair. A água começou a subir de madrugada.
-  Em 2006, na faculdade de enfermagem, Marta estudou **paralisia do sono** e **síndrome da morte súbita do lactente**. Entendeu. **Nunca contou a ninguém** — nem ao pai, que morreu em agosto achando que tinha punido uma assassina.
+  Em 2006, na faculdade de enfermagem, Marta estudou **paralisia do sono** e **síndrome da morte súbita do lactente**. Entendeu. **Nunca disse a ninguém o que fez** — nem ao pai, que morreu em agosto achando que tinha punido uma assassina. Só à Lúcia, num áudio de quinta-feira, deixou escapar meia verdade — e pediu que ela deixasse aquilo no fundo.
 - **O que ela mostra:** competência fria, frases curtas, humor seco de plantão. Sob pressão, vira enfermeira: conta respirações, fala consigo no imperativo ("Respira. Quatro segundos. Solta.").
 - **Arco:** *negação controlada* → *confronto* → *confissão*. Ela entra em Desterro para buscar a irmã e sai tendo dito em voz alta as frases que evitou por trinta anos: **"Fui eu"** e **"O Davi morreu sozinho"** — ditas pela primeira vez no clímax.
 - **Sintoma que vira mecânica:** Marta ainda tem episódios de paralisia do sono. A respiração dela sobe com o medo e o cansaço — e é exatamente isso que a criatura escuta.
@@ -68,13 +68,13 @@ Na noite em que pregaram a casa, Zilá subiu para o sótão conforme a água sub
 | # | Regra (como o jogador a formula) | Por quê, na história | Como o jogador aprende |
 |---|---|---|---|
 | 1 | **Ela não pisa na terra.** Anda em tudo que mão de gente levantou — madeira, telha, cimento, ladrilho, viga, poste, cerca, árvore encostada em casa. Nunca em chão de terra, **nem dentro de casa** (chão batido é seguro). | A terra a chamaria para baixo, e ela não pode descansar enquanto a mentira estiver de pé. | Pegadas de lama **no teto** da venda; ela para na beira do telhado e não desce; Miro no rádio: "No barro ela não vem. Nem em chão de terra." |
-| 2 | **Ela escuta.** Passos, corrida, objetos caindo e, acima de tudo, respiração ofegante. Segurar o fôlego te torna inaudível. | Morreu sem ar; só pensa em ar. | Primeira perseguição: dentro do armário, ela para no forro logo acima; a própria Marta sussurra "Não respira." — e ela vai embora. |
+| 2 | **Ela escuta.** Passos, corrida, objetos caindo e, acima de tudo, respiração ofegante. Segurar o fôlego te torna inaudível. | Morreu sem ar; só pensa em ar. | Primeira perseguição: dentro do armário, ela encosta a cabeça na porta e respira; a própria Marta sussurra "Não respira." — e ela desiste e volta ao forro. |
 | 3 | **Ela vê a luz — e só a luz.** De cima (telhado, forro), enxerga o facho da lanterna e quem está iluminado, de longe. No escuro, é cega. Quando desce ao assoalho, o rosto fica virado para o teto: **embaixo, ela só ouve.** | Morreu no escuro; a luz era a fresta entre as telhas. | Susto 1: ela vira a cabeça para o facho e **vem** em direção à torre. Miro: "Apaga essa luz, moça. Ela vê a luz." |
 | 4 | **Ela só pisa em peito virado para cima.** A captura é cair de costas e sentir o peso. Debaixo da cama ou no armário, ela precisa te tirar de lá — e só tira se te ouvir. | Folclore original. | O corpo do Miro no catre, de barriga para cima; Lúcia no sótão. |
-| 5 | **Diante de santo aceso, ela para.** | Ela era benzedeira. Ainda reza. | Primeiro oratório: ela chega à beira do telhado, vê a vela, e recua. Caderno: "Ela rezava. Ainda reza." |
+| 5 | **Diante de santo aceso, ela para.** | Ela era benzedeira. Ainda reza. | Oratório da praça (início do Ato 2, logo após o Susto 1): ela chega à beira de um telhado, vê a vela acesa, e recua. Caderno: "Ela rezava. Ainda reza." |
 | 6 | **A terra recebe quem é inocentada em voz alta por quem a acusou.** | Resolução. | Clímax. |
 
-**Por que no clímax ela pisa na terra:** a regra 4 vence a regra 1 quando alguém **se oferece**, deitado de peito para cima, ao alcance dela. Ela desce, pisa — e a terra começa a puxá-la. Ela resiste, cravando as unhas, sem tirar o peso do peito de Marta. Só para de resistir quando ouve a verdade. Lúcia planta isso no Ato 3: "Ela só desce pra quem deita, Ma."
+**Por que no clímax ela pisa na terra:** a regra 4 vence a regra 1 quando alguém **se oferece**, deitado de peito para cima, ao alcance dela. Ela desce, pisa — e a terra começa a puxá-la. Ela resiste, cravando as unhas, sem tirar o peso do peito de Marta. Só para de resistir quando ouve a verdade. Lúcia planta isso no Ato 3: "Ela não pisa na terra, Ma. Ela só desce pra quem deita."
 
 ### Revelação gradual
 1. **Som** (Ato 1, 0–10 min): tábuas estalando *em cima*; um peso que anda manco sobre as telhas; uma respiração molhada atrás de um forro.
@@ -88,7 +88,7 @@ Na noite em que pregaram a casa, Zilá subiu para o sótão conforme a água sub
 ## 5. Personagens secundários
 
 ### Lúcia Valadares (34) — a irmã
-Jornalista freelancer, faz um podcast independente sobre "cidades que a água engoliu". Tinha 4 anos em 1994 e não lembra de nada. Depois da morte do pai, achou as **fitas cassete** que ele gravou no hospital, endereçadas a Marta e nunca entregues. Investigou: cartório, arquivo da empresa, rádio. Desceu a Desterro pela primeira vez em setembro, quando a torre apareceu; achou o túmulo do filho de Zilá e marcou a cova vazia ao lado dele. Voltou na quarta, dia 16, quando a casa de Zilá saiu da água — para achá-la, enterrá-la com o filho e contar a verdade no podcast.
+Jornalista freelancer, faz um podcast independente sobre "cidades que a água engoliu". Tinha 4 anos em 1994 e não lembra de nada. Depois da morte do pai, achou as **fitas cassete** que ele gravou no hospital, endereçadas a Marta e nunca entregues. Investigou: cartório, arquivo da empresa, rádio. Desceu a Desterro pela primeira vez em setembro, quando a torre apareceu; achou o túmulo do filho de Zilá e marcou a cova vazia ao lado dele. Voltou na quarta, dia 16, quando a água enfim baixou até a porta da casa de Zilá (o telhado já estava de fora havia uma semana) — para achá-la, enterrá-la com o filho e contar a verdade no podcast.
 Voz: rápida, irônica, carinhosa com a irmã, sem paciência para silêncio. **Presença:** gravador (notas de voz do dia 16), câmera (fotos do dia 16), mural de investigação na casa da infância, celular (na casa de Zilá); encontrada viva no Ato 3.
 
 ### Ademar Valadares (1953–2024) — o pai
@@ -116,7 +116,7 @@ Interior do carro, à noite. Estrada de terra, cascalho batendo no assoalho. No 
 Abaixo, na tela: *31 chamadas efetuadas — Lu*. Uma notificação desce no topo: *"Bombeiros suspendem buscas por jornalista desaparecida na represa do Paraúna."* Marta (mão em quadro) vira o celular para baixo. Faróis cortam a poeira; placa da concessionária; fita zebrada. Letreiro discreto: **Marta Valadares — Represa do Paraúna, MG — sábado, 19 de outubro de 2024 — 22h47.** O carro para. Controle passa ao jogador.
 
 ### Ato 1 — "Vazante" (0–15 min) — *o lugar e as regras*
-**Incidente incitante (≈ 2:40):** na guarita, Miro confirma: os bombeiros só voltam às seis. Dá o rádio, pilhas, um maço de velas e fósforos. Enquanto falam, **na torre da igreja lá embaixo, uma luz pisca três vezes e apaga.** Marta sabe o que é: o sinal que ela ensinou à irmã quando eram crianças — três piscadas, "tô aqui".
+**Incidente incitante (≈ 2:40):** na guarita, Miro confirma: os bombeiros só voltam às seis. Dá o rádio, duas pilhas, um maço de velas e fósforos. Enquanto falam, **na torre da igreja lá embaixo, uma luz pisca três vezes e apaga.** Marta sabe o que é: o sinal que ela ensinou à irmã quando eram crianças — três piscadas, "tô aqui".
 
 Beats:
 1. **A guarita.** O carro da Lúcia, destrancado (porta-luvas: S3). Miro, a garrafa térmica, o binóculo virado para os telhados.
@@ -124,13 +124,13 @@ Beats:
 3. **Rua Direita:** as bandeirinhas, a tabela da Copa no muro. As **fitas laranja** de marcação que Lúcia amarrou nos postes guiam o jogador. Primeiros sons *em cima*; um poste com a fiação balançando sem vento.
 4. **A venda do Seu Tonho** (assoalho de tábua): a **mochila de Lúcia** — gravador (notas de voz do dia 16), câmera (S1), uma pilha, um bilhete: *"Base. Volto pra dormir."* Primeira nota de voz. **Pegadas de lama no teto. Arranhões compridos no forro.**
 5. **Igreja Matriz:** nave de ladrilho hidráulico, bancos podres, Nossa Senhora de louça sem rosto (o esmalte saiu). Subida da torre pela escada de madeira. Lá em cima: **a lanterna de Lúcia**, desligada, quase sem pilha. Marta bate nela: um clarão fraco. Alguém a ligou e desligou três vezes. Não foi Lúcia.
-6. **Fim do Ato 1 (≈ 14:30):** pela janela leste, a silhueta na cumeeira (Susto 1). Ela se vira para a luz — e vem. Miro, pela primeira vez assustado: "Apaga essa luz, moça. Ela vê a luz. (estática) Sai de debaixo de telhado."
+6. **Fim do Ato 1 (≈ 14:30):** pela janela leste, a silhueta na cumeeira (Susto 1). Ela se vira para a luz — e vem. Miro, pela primeira vez assustado: "Apaga essa luz, moça. Ela vê a luz. (estática) Sai de debaixo de telhado." (Se o jogador já estiver de lanterna apagada, ela só escuta e recua, e Miro ensina a mesma regra com outra fala; ver §8, falas de mecânica.)
 
 ### Ato 2 — "O Fundo" (15–41 min) — *a investigação e a culpa*
 1. **Respiro (15–17):** descida da torre; oratório na praça da igreja. Ela chega à beira de um telhado, vê a vela acesa, recua. Caderno: *"Ela rezava. Ainda reza."* Miro no rádio, humano, envergonhado.
 2. **Casa dos Valadares (17–21)**, na rua de cima (assoalho de tábua). O quarto que Marta dividia com Davi: berço de ferro enferrujado. Na sala, **o mural de Lúcia**: cópias da certidão de óbito do Davi (*"causa: indeterminada — morte súbita"*), de uma página do prontuário do hospital regional, do recorte de jornal de julho de 1994 com a foto de Zilá, da lista de traslados da empresa. Sobre a cama de Marta criança: o **walkman** de Lúcia, as fitas do pai e um bilhete: *"Ma, se você vier: escuta aqui."* **Fita 1** do pai. Caderno: *"Ela matou o Davi. Eu vi."*
 3. **A memória (21–24):** debaixo da cama, um **chocalho de plástico** do Davi. Ao tocá-lo, o jogador **acorda em 1994, paralisado**, no mesmo quarto seco, com luz de abajur. Só a câmera se move, devagar. No berço, **silêncio** — Davi não chora; não há som de bebê nenhum. O peso desce. Uma forma comprida se ajoelha sobre o peito, a contraluz do abajur. Corte antes do rosto (Susto 2).
-4. **Acordar no presente (24–26):** o quarto molhado. No corredor, um casaco no cabide parece alguém (E8). Miro no rádio: *"Tô descendo, moça."* Depois, estática.
+4. **Acordar no presente (24–26):** o quarto molhado. De dentro do forro, acima, um sussurro: *"Martinha… não dorme."* (E11b). No corredor, um casaco no cabide parece alguém (E8). Miro no rádio: *"Tô descendo, moça."* Depois, estática — e, por baixo dela, de cima, a mesma voz: *"Martinha… não dorme."* (E11a). São as duas primeiras vezes que o jogador ouve o sussurro.
 5. **O caminho (26–30):** a **lanterna de cabeça do Miro**, acesa, caída na porta dos fundos da venda, guia o jogador. No caminho, o rádio liga sozinho: *a respiração curta de um homem, "Moça… não consigo mexer… ela tá…"*, e corta. Opcional: o posto de saúde (exploração, uma pilha).
 6. **A venda, de novo (30–32):** no quartinho dos fundos, **Miro**, no catre, de barriga para cima, olhos abertos, a mão no peito. A garrafa térmica derramada, um frasco de remédio de pressão aberto no chão — passou mal e deitou. O caderninho dele no bolso do casaco (S4). Nada ataca.
 7. **Susto 3 (32:30):** ao sair, a porta da frente se fecha — **dedos compridos de unha escura descem pela fresta do forro, empurram a folha e baixam o trinco**, e se recolhem. Primeira perseguição: armário a 4 m (tutorial "Não respira."), janela quebrada para o barro.
@@ -144,6 +144,8 @@ Logo abaixo, um áudio de Lúcia **gravado e nunca enviado**, 17/10, 08:21:
 
 > **LÚCIA (áudio não enviado):** (baixinho, depois de um tempo) …Ô, Ma. (pausa) Tá. Então eu faço sozinha.
 
+Do alçapão, acima, o sussurro pela terceira vez: *"Martinha… não dorme."* (E11c; a 4ª versão é o *"Agora dorme"* do epílogo.)
+
 **A reviravolta recontextualiza tudo:** a narradora mentiu para o jogador desde o início. "*Ela matou o Davi. Eu vi.*" não era convicção: era a frase que Marta repete há dezoito anos para não ouvir a outra. As 31 ligações, os três dias de atraso, o "você sabe por quê" de Lúcia, o "*Martinha… não dorme*" — tudo muda de sentido. No caderno, embaixo da linha antiga, uma única linha nova: *"Eu sabia."*
 
 ### Ato 3 — "A Cheia" (41–54 min) — *a confissão*
@@ -151,7 +153,7 @@ Logo abaixo, um áudio de Lúcia **gravado e nunca enviado**, 17/10, 08:21:
 2. **O sótão (42–44) — Susto 4:** Lúcia, deitada no assoalho, de barriga para cima, viva, respirando curto, olhos abertos e parados. Ela move só os olhos — para cima. **Um braço comprido demais desce das vigas e está apoiado no peito dela.** Relâmpago entre as telhas. Marta dá um tapa leve no rosto dela:
    > **MARTA:** Lu. Olha pra mim. Levanta.
    Lúcia puxa o ar de uma vez e se agarra no braço da irmã. **Fuga** (perseguição roteirizada, sem esconderijo): sótão → escada → janela dos fundos → tábuas → barro.
-3. **No barro, sob a chuva (44–48) — respiro real:** as irmãs caminham pela trilha de tábuas até o oratório de pedra junto ao cemitério. Marta acende a vela. Lúcia se senta ao lado do santo, enrolada no moletom de Marta.
+3. **No barro, sob a chuva (44–48) — respiro real:** longe da trilha de tábuas, as irmãs seguem pelo barro até o oratório de pedra junto ao cemitério. Marta acende a vela. Lúcia se senta ao lado do santo, enrolada no moletom de Marta.
    > **LÚCIA:** Ela deita em mim toda noite, Ma. Pesa… mas não me leva. (pausa) Eu não devo nada pra ela.
    > **MARTA:** Fica aqui. Perto da vela.
    > **LÚCIA:** Ela não quer a gente. Ela quer que você fale.
@@ -250,6 +252,14 @@ Regras: frases curtas, subtexto, mineirês leve e natural, ninguém explica o qu
 **Prontuário (cópia no mural):**
 > *"Lactente, 7m, encontrado sem vida no berço pela manhã. Sem sinais de violência. Família refere visita de benzedeira na terça, durante o dia, por cólica. Na noite do óbito, quarto trancado por dentro. Família insiste em culpar terceiros. Hip. diag.: morte súbita."*
 
+
+**Falas de mecânica (canônicas; a SCARE_DESIGN só as referencia):**
+> **MIRO (rádio, descida da torre, início do Ato 2):** Tem um oratório na praça. Acende a vela.
+> **MIRO (rádio, Susto 1, lanterna acesa):** Apaga essa luz, moça. Ela vê a luz. (estática) Sai de debaixo de telhado.
+> **MIRO (rádio, Susto 1, lanterna já apagada):** Isso, moça, deixa apagada. Ela vê a luz. (estática) Sai de debaixo de telhado.
+> **MARTA (fuga do sótão, se o jogador tentar se esconder):** Não dá pra esconder com você assim. Corre.
+> **MARTA (pensando, em legenda; clímax, 10 s sem entrada):** Fala, Marta. Fala logo.
+
 ---
 
 ## 9. Como tudo se encaixa (checklist de compreensão — cada resposta tem fonte jogável)
@@ -264,7 +274,7 @@ Regras: frases curtas, subtexto, mineirês leve e natural, ninguém explica o qu
 | 6. Por que a criatura queria Marta? | Porque o testemunho dela condenou Zilá, e porque ela sabia a verdade e se calou. | Fita 1; áudio de Marta (reviravolta). |
 | 7. O que Lúcia foi fazer? | Achar Zilá, enterrá-la com o filho e contar a verdade. | Notas de voz; cova marcada "ZILÁ"; diálogo no barro. |
 | 8. Quem piscou a luz da torre? | A criatura, com o sinal de boa-noite que Zilá trocava com a menina. | Fita 2 do pai; lanterna desligada e quase sem pilha na torre. |
-| 9. Por que o Miro morreu e a Lúcia não? | O peso dela só mata quem deve. Miro pregou a porta e deitou sob o teto dela. | Caderninho do Miro (S4); Lúcia: "Eu não devo nada pra ela." |
+| 9. Por que o Miro morreu e a Lúcia não? | O peso dela só mata quem deve. Miro ajudou a pregar a porta (segurou as tábuas) e deitou sob o teto dela. | Caderninho do Miro (S4); Lúcia: "Eu não devo nada pra ela." |
 | 10. Por que a confissão a liberta? | A terra recebe quem é inocentada em voz alta por quem a acusou. | Clímax. |
 | 11. "Não dorme" / "Agora dorme"? | Fica acordada para a verdade / agora você pode descansar. | Sussurros; epílogo. |
 
@@ -277,12 +287,18 @@ O caderno é o único "HUD" de objetivos. Escrito na voz de Marta, letra de mão
 - *22h51 — Três dias. Eu deixei passar três dias.* → Objetivo: **descer até a torre.**
 - *22h53 — Os bombeiros pararam às seis. Três piscadas na torre. Só a Lu sabe esse sinal.*
 - *23h20 — As fitas laranja são dela. A Lu marca tudo. Seguir as fitas.*
-- *23h40 — Pegadas no teto.* (só isso)
+- *23h40 — Pegadas no teto.*
+- *23h41 — Não respira.* (pisca uma vez: tutorial de fôlego, SCARE §3.0)
 - *00h05 — Ela rezava. Ainda reza.*
 - *00h40 — Ela matou o Davi. Eu vi.*
 - *00h52* — ~~*Paralisia do sono. Sei o nome disso desde 2006.*~~
+- *00h55 — Ele não chorou aquela noite. Ele já não chorava.* (aparece só depois da reviravolta, escrita por cima da página de 00h40)
 - *01h30 — O Miro parou de responder. A luz dele tá na venda.*
 - *02h55 — Eu sabia.*
 - *03h10 — A Lu tá viva. Tirar a Lu de debaixo do telhado.*
 - *05h31 — A gente vai subir.*
 - (epílogo) *Dormi.*
+
+**Páginas de captura** (uma por regra, mostradas no retorno ao checkpoint): *Não respira, Marta.* / *Ela vê a luz.* / *Fica no barro.* / *Embaixo ela não enxerga.* / *Acende o santo.*
+
+**Clímax, sem entrada do jogador por 20 s:** *Fala.*

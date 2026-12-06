@@ -17,8 +17,8 @@ Princípios gerais:
 | O que se vê | **Mãos e antebraços** (lanterna, interação, rádio, caderno), reflexo rápido em espelho/vidro, e o corpo inteiro só no epílogo, de longe e de costas. |
 | Silhueta | Média (1,66 m), ombros um pouco curvados de quem passa 12 h em pé. |
 | Mãos | Unhas curtas, cutículas maltratadas de álcool em gel, pele ressecada nos nós dos dedos, marca clara de aliança no anelar esquerdo (divórcio recente), relógio digital barato de plantão (para contar respiração), elástico de cabelo no pulso. Tom de pele: pardo claro, com veias visíveis no dorso. |
-| Roupa | Moletom cinza-chumbo com capuz (algodão, bolinhas de uso nos punhos, punho direito com fio puxado), por baixo a blusa do pijama cirúrgico verde-escuro (ela largou o plantão no meio, às 19h, quando o Miro ligou). Calça jeans escura, tênis branco de plantão que vai ficar marrom de lama até o fim do Ato 1. Crachá do hospital no bolso (aparece ao examinar o inventário). |
-| Desgaste dinâmico | Lama sobe nas mangas conforme o jogo avança (máscara de sujeira com 3 estados); mãos molhadas (roughness menor) depois da chuva. |
+| Roupa | Moletom cinza-chumbo com capuz (algodão, bolinhas de uso nos punhos, punho direito com fio puxado), por baixo a blusa do pijama cirúrgico verde-escuro (ela largou o plantão logo no começo, às 19h, quando o Miro ligou). Calça do pijama cirúrgico verde-escuro (algodão fino, vai encharcar e respingar de lama), tênis branco de plantão que vai ficar marrom de lama até o fim do Ato 1. Crachá do hospital no bolso (aparece ao examinar o inventário). |
+| Desgaste dinâmico | Lama sobe nas mangas conforme o jogo avança (máscara de sujeira com 3 estados); mãos molhadas (roughness menor) depois da chuva. A partir do oratório de pedra (Ato 3, 44–48), Marta deu o moletom a Lúcia: antebraços nus, só a blusa do pijama cirúrgico (manga curta), pele molhada de chuva e barro até o fim — variante prevista no rig das mãos em primeira pessoa. |
 | Paleta | Cinza-chumbo, verde-cirúrgico, branco sujo. |
 | O que comunica | Cansaço profissional, competência, alguém que não dorme direito há anos. |
 | Voz | Média-grave, contida, dicção de plantão, quase sem melodia. Com medo, frases no imperativo e respiração audível entre as palavras. Pouca fala: o jogador ouve mais a respiração dela do que a voz. TTS: voz feminina adulta, distinta da de Lúcia (mais grave e lenta). |
@@ -145,7 +145,7 @@ Silhueta: um corpo humano comprido **sem cabeça na frente**, com uma corcova er
 | **Passo manco** | Dois apoios — um mais pesado — sobre telhas/forro: *tóc… tóc-tóc… tóc*. | Ritmo reconhecível. |
 | **Estalos de junta** | Estalos secos (aipo/madeira verde processados) quando gira a cabeça ou dobra o cotovelo. | Close. |
 | **Sussurro** | "*Martinha… não dorme*" — a voz de Zilá processada (pitch levemente abaixo, reverb de cômodo pequeno, como dita por dentro do forro). Sempre **de cima**. | 3 vezes no jogo + o "*Agora dorme*" do epílogo (SCARE E11). |
-| **Silêncio** | Quando ela caça de verdade, **para de respirar alto**. Os insetos param. | O silêncio é o aviso mais forte. |
+| **Silêncio** | Um instante antes do perigo (antes de decidir descer, ou no fim da janela da Busca), ela **prende a respiração por ~1 s**. Os insetos param. Na Espreita e na Busca, a respiração dela continua audível: é ela que marca a janela de perigo (SCARE §6.4). | O silêncio súbito é o aviso mais forte. |
 
 ### O que a torna perturbadora
 1. É **uma pessoa que o jogador aprendeu a respeitar** (foto, voz na rádio) — e é ela.
@@ -169,7 +169,7 @@ Cinza-azulado de pele afogada, verde-lodo, ocre de barro, preto do lenço, retal
 | Momento | Distância | Luz | O que se vê |
 |---|---|---|---|
 | Fim Ato 1 (torre) | 35 m | Contraluz do luar refletido no barro molhado | Silhueta completa por 1,5–3 s; se olhar para a luz, o borrão pálido do rosto invertido por cima dos ombros (ilegível a essa distância) |
-| Ato 1–2 (E2) | 10–20 m | Lua | Algo pendurado na fiação, balançando; de relance |
+| Ato 2 (E2, depois do Susto 1) | 10–20 m | Lua | Algo pendurado na fiação, balançando; de relance |
 | Ato 2 (memória 1994) | 0,5 m | Abajur quente atrás dela | Ombros, cabelo, um braço longo demais; corte antes da cabeça |
 | Ato 2 (Susto 3, trinco) | 1,5 m | Lanterna | Dedos de unha escura; depois cabelo pendendo do forro e a boca aberta atrás dele — **rosto coberto** |
 | Ato 2 (perseguição 1) | 3–8 m | Lanterna, de relance | Movimento manco, braços, cabelo |

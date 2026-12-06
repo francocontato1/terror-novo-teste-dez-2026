@@ -15,7 +15,7 @@ Jogo de terror psicológico em primeira pessoa, no navegador (desktop e celular)
 
 ## Etapas
 1. ✅ Pesquisa + documentos
-2. Carregamento + tela de título
+2. Carregamento + tela de título (inclui o protótipo comparativo Three × Babylon em sala escura)
 3. Controles + lanterna + colisão
 4. Ambientes + iluminação
 5. Personagens + criatura (protocolo de revisão)
