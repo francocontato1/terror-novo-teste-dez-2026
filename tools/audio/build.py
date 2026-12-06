@@ -65,6 +65,14 @@ def process(sid):
         if len(nz):
             end = min(x.shape[-1], nz[-1] + int(0.05 * SR))
             x = fade(x[..., :end], 0, 0.02)
+    if loop and e.get("rotate", True):
+        # put the loop seam at the quietest 40 ms so codec edge effects at the
+        # file boundary land where there is (almost) nothing to disturb
+        m = x if x.ndim == 1 else x.mean(axis=0)
+        w = int(0.04 * SR)
+        e2 = np.convolve(np.concatenate([m, m[:w]]) ** 2, np.ones(w), "valid")[:len(m)]
+        k = int(np.argmin(e2)) + w // 2
+        x = np.roll(x, -k, axis=-1)
     target = e["lufs"] if e["lufs"] is not None else TARGET[e["kind"]]
     L = loudness(x)
     x = x * 10 ** ((target - L) / 20)
@@ -87,6 +95,12 @@ def process(sid):
                 stereo=x.ndim == 2, secs=round(time.time() - t0, 1), wav=wpath)
 
 
+def _decoded_peak(path):
+    r = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-"], capture_output=True, check=True)
+    x = np.frombuffer(r.stdout, np.float32)
+    return 20 * np.log10(np.max(np.abs(x)) + 1e-12)
+
+
 def encode(info):
     folder = info["folder"]
     sid = info["id"]
@@ -94,10 +108,21 @@ def encode(info):
     stereo = info["stereo"]
     ob, ab = ("96k", "128k") if stereo else ("64k", "80k")
     base = os.path.join(OUT, folder, sid)
-    common = ["ffmpeg", "-y", "-v", "error", "-i", info["wav"], "-map_metadata", "-1"]
-    subprocess.run(common + ["-c:a", "libopus", "-b:a", ob, "-vbr", "on", "-application", "audio",
-                             "-frame_duration", "20", base + ".webm"], check=True)
-    subprocess.run(common + ["-c:a", "aac", "-b:a", ab, "-movflags", "+faststart", base + ".m4a"], check=True)
+    src = info["wav"]
+    for attempt in range(4):
+        common = ["ffmpeg", "-y", "-v", "error", "-i", src, "-map_metadata", "-1"]
+        subprocess.run(common + ["-c:a", "libopus", "-b:a", ob, "-vbr", "on", "-application", "audio",
+                                 "-frame_duration", "20", base + ".webm"], check=True)
+        subprocess.run(common + ["-c:a", "aac", "-b:a", ab, "-movflags", "+faststart", base + ".m4a"], check=True)
+        pk = max(_decoded_peak(base + ".webm"), _decoded_peak(base + ".m4a"))
+        if pk <= -1.05:
+            break
+        # lossy overshoot: scale the master down and re-encode both formats
+        x, sr = sf.read(info["wav"])
+        x *= 10 ** ((-1.25 - pk) / 20)
+        sf.write(info["wav"], x, sr, subtype="FLOAT")
+        info["lufs"] = round(info["lufs"] + (-1.25 - pk), 1)
+        info["peak"] = round(20 * np.log10(np.max(np.abs(x))), 2)
     info["bytes"] = os.path.getsize(base + ".webm") + os.path.getsize(base + ".m4a")
     return info
 
@@ -130,14 +155,31 @@ def main():
     if os.path.exists(mpath):
         manifest = json.load(open(mpath))
     for i in infos:
-        manifest[i["id"]] = {"file": f"{i['folder']}/{i['id']}", "dur": i["dur"], "loop": i["loop"],
-                             "gain_db": i["gain_db"], "lufs": i["lufs"]}
+        manifest[i["id"]] = {"file": f"{i['folder']}/{i['id']}", "dur": round(float(i["dur"]), 3), "loop": bool(i["loop"]),
+                             "gain_db": round(float(i["gain_db"]), 2), "lufs": round(float(i["lufs"]), 1)}
     manifest = {k: manifest[k] for k in sorted(manifest) if k in dsp.REG}
     os.makedirs(OUT, exist_ok=True)
-    with open(mpath, "w") as f:
+    with open(mpath + ".tmp", "w") as f:  # escrita atômica: nunca deixa um manifest pela metade
         json.dump(manifest, f, indent=1, ensure_ascii=False)
         f.write("\n")
+    os.replace(mpath + ".tmp", mpath)
     print(f"manifest: {len(manifest)} entries")
+    write_credits(manifest)
+
+
+def write_credits(manifest):
+    path = os.path.join(ROOT, "docs", "credits", "audio.md")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    lines = ["# Áudio — créditos e licenças", "",
+             "Todos os sons, ambiências, stingers e músicas de `public/audio/` são **síntese procedural feita neste repositório**",
+             "(`tools/audio/`, Python + NumPy/SciPy, sem amostras gravadas, sem vozes de pessoas reais).",
+             "Nenhum asset de terceiros foi usado; portanto não há atribuição externa a fazer.", "",
+             "| id | arquivo | fonte | autor | licença |", "|---|---|---|---|---|"]
+    for k, v in manifest.items():
+        lines.append(f"| `{k}` | `{v['file']}` | procedural (this repo) | VAZANTE (tools/audio) | mesma licença do repositório |")
+    lines += ["", "Regenerar: `python3 tools/audio/build.py` (ver `tools/audio/README.md`).", ""]
+    with open(path, "w") as f:
+        f.write("\n".join(lines))
 
 
 def _init(a):

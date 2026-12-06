@@ -57,7 +57,7 @@ def mus_title(rng):
     S.bed(stereo_drone([38, 45], L, rng, 0.5, bright=0.25, partials=8))
     for t0, ch in [(0, (50, 57)), (24, (46, 53)), (48, (43, 50)), (72, (51, 58))]:
         for i, m in enumerate(ch):
-            S.add(bowed(m, 22, rng, att=5, rel=5, bright=0.3, vib=0.002), t0 + 0.4 * i, -0.35 + 0.7 * i, 0.22)
+            S.add(bowed(m, 25, rng, att=5, rel=5, bright=0.3, vib=0.002), t0 + 0.4 * i, -0.35 + 0.7 * i, 0.22)
     for t0 in (8, 40, 70):
         S.add(bowed_metal(float(mtof(74)), 9, rng, att=4, rel=5, t60=5), t0, rng.uniform(-0.6, 0.6), 0.25)
     mel = [(4, 69), (6.5, 65), (9, 63), (12, 62), (28, 74), (30, 72), (32.5, 69), (35, 70), (38, 69),
@@ -152,6 +152,9 @@ def mus_chase(rng):
     for b0 in (0, 8, 16, 24):
         S.add(bowed_metal(float(mtof(rng.choice([74, 75, 81]))), 3 * bar, rng, att=2, rel=3, t60=4), b0 * bar, rng.uniform(-0.7, 0.7), 0.18)
     return S.hall(2.2, 0.28, 407).out()
+
+
+REG["mus_chase"]["rotate"] = False  # keep bar 1 at the file start (bar-aligned loop)
 
 
 # --------------------------------------------------------------------- memory 1994

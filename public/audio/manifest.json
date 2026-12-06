@@ -1,737 +1,870 @@
 {
+ "amb_car_interior": {
+  "file": "sfx/amb_car_interior",
+  "dur": 20.0,
+  "loop": true,
+  "gain_db": 2.0,
+  "lufs": -28.0
+ },
+ "amb_drips": {
+  "file": "sfx/amb_drips",
+  "dur": 30.0,
+  "loop": true,
+  "gain_db": 0.0,
+  "lufs": -28.0
+ },
+ "amb_frogs_far": {
+  "file": "sfx/amb_frogs_far",
+  "dur": 36.0,
+  "loop": true,
+  "gain_db": 0.0,
+  "lufs": -28.0
+ },
+ "amb_insects": {
+  "file": "sfx/amb_insects",
+  "dur": 32.0,
+  "loop": true,
+  "gain_db": 0.0,
+  "lufs": -28.0
+ },
+ "amb_rain_heavy": {
+  "file": "sfx/amb_rain_heavy",
+  "dur": 30.0,
+  "loop": true,
+  "gain_db": 0.0,
+  "lufs": -28.0
+ },
+ "amb_rain_light": {
+  "file": "sfx/amb_rain_light",
+  "dur": 30.0,
+  "loop": true,
+  "gain_db": 0.0,
+  "lufs": -28.0
+ },
+ "amb_rain_roof": {
+  "file": "sfx/amb_rain_roof",
+  "dur": 30.0,
+  "loop": true,
+  "gain_db": 0.0,
+  "lufs": -28.0
+ },
+ "amb_room": {
+  "file": "sfx/amb_room",
+  "dur": 30.0,
+  "loop": true,
+  "gain_db": -4.0,
+  "lufs": -28.0
+ },
+ "amb_water_lap": {
+  "file": "sfx/amb_water_lap",
+  "dur": 32.0,
+  "loop": true,
+  "gain_db": 0.0,
+  "lufs": -28.0
+ },
+ "amb_wind_gust": {
+  "file": "sfx/amb_wind_gust",
+  "dur": 6.0,
+  "loop": false,
+  "gain_db": -2.0,
+  "lufs": -28.0
+ },
+ "amb_wind_low": {
+  "file": "sfx/amb_wind_low",
+  "dur": 34.0,
+  "loop": true,
+  "gain_db": 0.0,
+  "lufs": -28.0
+ },
  "battery_insert": {
   "file": "sfx/battery_insert",
   "dur": 1.803,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -22.4
  },
  "beam_creak_1": {
   "file": "sfx/beam_creak_1",
-  "dur": 2.696,
+  "dur": 2.687,
   "loop": false,
-  "gain_db": -5,
+  "gain_db": -5.0,
   "lufs": -20.0
  },
  "beam_creak_2": {
   "file": "sfx/beam_creak_2",
-  "dur": 3.366,
+  "dur": 3.454,
   "loop": false,
-  "gain_db": -5,
-  "lufs": -20.1
+  "gain_db": -5.0,
+  "lufs": -20.0
  },
  "beam_creak_3": {
   "file": "sfx/beam_creak_3",
-  "dur": 2.415,
+  "dur": 2.494,
   "loop": false,
-  "gain_db": -5,
-  "lufs": -20.1
+  "gain_db": -5.0,
+  "lufs": -20.0
  },
  "bell_creak": {
   "file": "sfx/bell_creak",
   "dur": 5.457,
   "loop": false,
-  "gain_db": -5,
+  "gain_db": -5.0,
   "lufs": -20.0
  },
  "bell_toll_far": {
   "file": "sfx/bell_toll_far",
   "dur": 12.591,
   "loop": false,
-  "gain_db": -4,
+  "gain_db": -4.0,
   "lufs": -20.1
  },
  "bird_flap": {
   "file": "sfx/bird_flap",
   "dur": 1.442,
   "loop": false,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -20.0
  },
  "boat_creak": {
   "file": "sfx/boat_creak",
-  "dur": 3.793,
+  "dur": 3.784,
   "loop": false,
-  "gain_db": -5,
+  "gain_db": -5.0,
   "lufs": -20.2
  },
  "breath_calm": {
   "file": "sfx/breath_calm",
   "dur": 8.0,
   "loop": true,
-  "gain_db": -12,
+  "gain_db": -12.0,
   "lufs": -20.0
  },
  "breath_fast": {
   "file": "sfx/breath_fast",
   "dur": 6.0,
   "loop": true,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.0
  },
  "breath_inhale_hold": {
   "file": "sfx/breath_inhale_hold",
   "dur": 0.452,
   "loop": false,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -20.0
  },
  "breath_panic": {
   "file": "sfx/breath_panic",
   "dur": 6.0,
   "loop": true,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -20.0
  },
  "breath_release_gasp": {
   "file": "sfx/breath_release_gasp",
   "dur": 2.8,
   "loop": false,
-  "gain_db": -4,
+  "gain_db": -4.0,
   "lufs": -20.0
  },
  "breath_release_soft": {
   "file": "sfx/breath_release_soft",
   "dur": 2.8,
   "loop": false,
-  "gain_db": -10,
+  "gain_db": -10.0,
   "lufs": -20.0
  },
  "camera_shutter": {
   "file": "sfx/camera_shutter",
   "dur": 0.758,
   "loop": false,
-  "gain_db": -7,
-  "lufs": -21.1
+  "gain_db": -7.0,
+  "lufs": -22.7
  },
  "candle_light": {
   "file": "sfx/candle_light",
-  "dur": 1.313,
+  "dur": 1.308,
   "loop": false,
-  "gain_db": -10,
+  "gain_db": -10.0,
   "lufs": -20.0
  },
  "cloth_1": {
   "file": "sfx/cloth_1",
   "dur": 0.55,
   "loop": false,
-  "gain_db": -12,
+  "gain_db": -12.0,
   "lufs": -20.0
  },
  "cloth_2": {
   "file": "sfx/cloth_2",
   "dur": 0.8,
   "loop": false,
-  "gain_db": -12,
+  "gain_db": -12.0,
   "lufs": -20.0
  },
  "cloth_3": {
   "file": "sfx/cloth_3",
   "dur": 0.4,
   "loop": false,
-  "gain_db": -12,
+  "gain_db": -12.0,
   "lufs": -20.0
  },
  "cough_1": {
   "file": "sfx/cough_1",
   "dur": 1.0,
   "loop": false,
-  "gain_db": -4,
-  "lufs": -21.5
+  "gain_db": -4.0,
+  "lufs": -21.8
  },
  "cr_bones_1": {
   "file": "sfx/cr_bones_1",
   "dur": 0.305,
   "loop": false,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -24.3
  },
  "cr_bones_2": {
   "file": "sfx/cr_bones_2",
   "dur": 0.769,
   "loop": false,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -24.4
  },
  "cr_bones_3": {
   "file": "sfx/cr_bones_3",
   "dur": 0.526,
   "loop": false,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -25.8
  },
  "cr_breath": {
   "file": "sfx/cr_breath",
   "dur": 12.0,
   "loop": true,
-  "gain_db": -4,
+  "gain_db": -4.0,
   "lufs": -20.0
  },
  "cr_breath_hitch": {
   "file": "sfx/cr_breath_hitch",
   "dur": 1.033,
   "loop": false,
-  "gain_db": -4,
+  "gain_db": -4.0,
   "lufs": -20.1
  },
  "cr_drop": {
   "file": "sfx/cr_drop",
   "dur": 2.262,
   "loop": false,
-  "gain_db": 0,
+  "gain_db": 0.0,
   "lufs": -21.0
  },
  "cr_hair": {
   "file": "sfx/cr_hair",
   "dur": 2.364,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.0
  },
  "cr_nails_1": {
   "file": "sfx/cr_nails_1",
   "dur": 1.874,
   "loop": false,
-  "gain_db": -4,
+  "gain_db": -4.0,
   "lufs": -20.0
  },
  "cr_nails_2": {
   "file": "sfx/cr_nails_2",
   "dur": 1.767,
   "loop": false,
-  "gain_db": -4,
+  "gain_db": -4.0,
   "lufs": -20.0
  },
  "cr_nails_3": {
   "file": "sfx/cr_nails_3",
   "dur": 1.735,
   "loop": false,
-  "gain_db": -4,
+  "gain_db": -4.0,
   "lufs": -20.0
  },
  "cr_step_ceiling_1": {
   "file": "sfx/cr_step_ceiling_1",
   "dur": 2.007,
   "loop": false,
-  "gain_db": -3,
-  "lufs": -21.1
+  "gain_db": -3.0,
+  "lufs": -22.1
  },
  "cr_step_ceiling_2": {
   "file": "sfx/cr_step_ceiling_2",
   "dur": 2.347,
   "loop": false,
-  "gain_db": -3,
+  "gain_db": -3.0,
   "lufs": -21.8
  },
  "cr_step_ceiling_3": {
   "file": "sfx/cr_step_ceiling_3",
   "dur": 1.761,
   "loop": false,
-  "gain_db": -3,
-  "lufs": -22.3
+  "gain_db": -3.0,
+  "lufs": -22.7
  },
  "cr_step_ceiling_4": {
   "file": "sfx/cr_step_ceiling_4",
   "dur": 2.444,
   "loop": false,
-  "gain_db": -3,
+  "gain_db": -3.0,
   "lufs": -22.0
  },
  "cr_step_roof_1": {
   "file": "sfx/cr_step_roof_1",
   "dur": 1.365,
   "loop": false,
-  "gain_db": -3,
+  "gain_db": -3.0,
   "lufs": -22.2
  },
  "cr_step_roof_2": {
   "file": "sfx/cr_step_roof_2",
   "dur": 1.599,
   "loop": false,
-  "gain_db": -3,
+  "gain_db": -3.0,
   "lufs": -21.9
  },
  "cr_step_roof_3": {
   "file": "sfx/cr_step_roof_3",
   "dur": 1.468,
   "loop": false,
-  "gain_db": -3,
+  "gain_db": -3.0,
   "lufs": -21.5
  },
  "cr_step_roof_4": {
   "file": "sfx/cr_step_roof_4",
   "dur": 1.476,
   "loop": false,
-  "gain_db": -3,
-  "lufs": -21.4
+  "gain_db": -3.0,
+  "lufs": -21.6
  },
  "cr_terco": {
   "file": "sfx/cr_terco",
-  "dur": 2.215,
+  "dur": 2.313,
   "loop": false,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -24.7
  },
  "cr_wire": {
   "file": "sfx/cr_wire",
-  "dur": 5.065,
+  "dur": 4.605,
   "loop": false,
-  "gain_db": -3,
-  "lufs": -20.4
+  "gain_db": -3.0,
+  "lufs": -20.3
  },
  "crib_creak": {
   "file": "sfx/crib_creak",
-  "dur": 1.809,
+  "dur": 1.814,
   "loop": false,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -20.0
  },
  "crowbar_drop": {
   "file": "sfx/crowbar_drop",
   "dur": 1.007,
   "loop": false,
-  "gain_db": -2,
-  "lufs": -20.0
+  "gain_db": -2.0,
+  "lufs": -23.2
  },
  "dog_far_1": {
   "file": "sfx/dog_far_1",
   "dur": 2.856,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.3
  },
  "dog_far_2": {
   "file": "sfx/dog_far_2",
   "dur": 3.833,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.0
  },
  "door_close": {
   "file": "sfx/door_close",
   "dur": 1.111,
   "loop": false,
-  "gain_db": -3,
-  "lufs": -21.9
+  "gain_db": -3.0,
+  "lufs": -21.7
  },
  "door_locked": {
   "file": "sfx/door_locked",
   "dur": 1.412,
   "loop": false,
-  "gain_db": -2,
+  "gain_db": -2.0,
   "lufs": -21.2
  },
  "door_open": {
   "file": "sfx/door_open",
-  "dur": 2.924,
+  "dur": 3.006,
   "loop": false,
-  "gain_db": -3,
+  "gain_db": -3.0,
   "lufs": -20.0
  },
  "door_slam": {
   "file": "sfx/door_slam",
   "dur": 1.86,
   "loop": false,
-  "gain_db": 2,
+  "gain_db": 2.0,
   "lufs": -22.1
  },
  "flash_flicker": {
   "file": "sfx/flash_flicker",
   "dur": 1.0,
   "loop": false,
-  "gain_db": -10,
+  "gain_db": -10.0,
   "lufs": -21.5
  },
  "flash_off": {
   "file": "sfx/flash_off",
   "dur": 0.148,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -22.4
  },
  "flash_on": {
   "file": "sfx/flash_on",
   "dur": 0.159,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -21.1
  },
  "flash_tap": {
   "file": "sfx/flash_tap",
   "dur": 0.325,
   "loop": false,
-  "gain_db": -5,
+  "gain_db": -5.0,
   "lufs": -20.8
  },
  "floor_creak_1": {
   "file": "sfx/floor_creak_1",
-  "dur": 1.129,
+  "dur": 1.126,
   "loop": false,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -20.0
  },
  "floor_creak_2": {
   "file": "sfx/floor_creak_2",
-  "dur": 1.479,
+  "dur": 1.467,
   "loop": false,
-  "gain_db": -6,
-  "lufs": -20.4
+  "gain_db": -6.0,
+  "lufs": -20.1
  },
  "floor_creak_3": {
   "file": "sfx/floor_creak_3",
-  "dur": 0.997,
+  "dur": 1.025,
   "loop": false,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -20.0
  },
  "floor_creak_4": {
   "file": "sfx/floor_creak_4",
-  "dur": 1.909,
+  "dur": 1.872,
   "loop": false,
-  "gain_db": -6,
-  "lufs": -20.2
+  "gain_db": -6.0,
+  "lufs": -20.4
  },
  "glass_break_far": {
   "file": "sfx/glass_break_far",
   "dur": 1.346,
   "loop": false,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -20.0
  },
  "heartbeat": {
   "file": "sfx/heartbeat",
   "dur": 4.0,
   "loop": true,
-  "gain_db": -6,
-  "lufs": -21.8
+  "gain_db": -6.0,
+  "lufs": -21.7
  },
  "item_pickup": {
   "file": "sfx/item_pickup",
   "dur": 0.4,
   "loop": false,
-  "gain_db": -10,
+  "gain_db": -10.0,
   "lufs": -20.1
  },
  "latch": {
   "file": "sfx/latch",
   "dur": 0.63,
   "loop": false,
-  "gain_db": -4,
+  "gain_db": -4.0,
   "lufs": -20.2
  },
  "match_strike": {
   "file": "sfx/match_strike",
   "dur": 1.6,
   "loop": false,
-  "gain_db": -6,
-  "lufs": -22.2
+  "gain_db": -6.0,
+  "lufs": -23.1
  },
  "metal_clank_far": {
   "file": "sfx/metal_clank_far",
   "dur": 2.418,
   "loop": false,
-  "gain_db": -6,
+  "gain_db": -6.0,
   "lufs": -20.0
+ },
+ "mus_aurora": {
+  "file": "music/mus_aurora",
+  "dur": 64.0,
+  "loop": true,
+  "gain_db": -1.0,
+  "lufs": -23.0
+ },
+ "mus_chase": {
+  "file": "music/mus_chase",
+  "dur": 73.846,
+  "loop": true,
+  "gain_db": 0.0,
+  "lufs": -23.0
+ },
+ "mus_climax": {
+  "file": "music/mus_climax",
+  "dur": 92.236,
+  "loop": false,
+  "gain_db": 1.0,
+  "lufs": -23.0
+ },
+ "mus_epilogue": {
+  "file": "music/mus_epilogue",
+  "dur": 40.0,
+  "loop": true,
+  "gain_db": -2.0,
+  "lufs": -27.0
+ },
+ "mus_explore": {
+  "file": "music/mus_explore",
+  "dur": 120.0,
+  "loop": true,
+  "gain_db": 0.0,
+  "lufs": -27.0
+ },
+ "mus_memory": {
+  "file": "music/mus_memory",
+  "dur": 80.0,
+  "loop": true,
+  "gain_db": -2.0,
+  "lufs": -23.0
+ },
+ "mus_tension": {
+  "file": "music/mus_tension",
+  "dur": 96.0,
+  "loop": true,
+  "gain_db": -2.0,
+  "lufs": -23.0
+ },
+ "mus_title": {
+  "file": "music/mus_title",
+  "dur": 96.0,
+  "loop": true,
+  "gain_db": 0.0,
+  "lufs": -23.0
  },
  "owl_far": {
   "file": "sfx/owl_far",
   "dur": 2.773,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.0
  },
  "paper_1": {
   "file": "sfx/paper_1",
   "dur": 0.9,
   "loop": false,
-  "gain_db": -10,
+  "gain_db": -10.0,
   "lufs": -20.0
  },
  "paper_2": {
   "file": "sfx/paper_2",
   "dur": 0.6,
   "loop": false,
-  "gain_db": -10,
+  "gain_db": -10.0,
   "lufs": -20.0
  },
  "phone_vibrate": {
   "file": "sfx/phone_vibrate",
   "dur": 1.312,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.0
  },
  "pole_creak": {
   "file": "sfx/pole_creak",
   "dur": 4.5,
   "loop": false,
-  "gain_db": -5,
+  "gain_db": -5.0,
   "lufs": -20.1
  },
  "radio_click": {
   "file": "sfx/radio_click",
   "dur": 0.135,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.0
  },
  "radio_squelch": {
   "file": "sfx/radio_squelch",
   "dur": 0.299,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.0
  },
  "radio_static": {
   "file": "sfx/radio_static",
   "dur": 8.0,
   "loop": true,
-  "gain_db": -12,
+  "gain_db": -12.0,
   "lufs": -20.0
  },
  "step_gravel_1": {
   "file": "sfx/step_gravel_1",
   "dur": 0.321,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.0
  },
  "step_gravel_2": {
   "file": "sfx/step_gravel_2",
   "dur": 0.333,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.1
  },
  "step_gravel_3": {
   "file": "sfx/step_gravel_3",
   "dur": 0.418,
   "loop": false,
-  "gain_db": -8,
-  "lufs": -20.0
+  "gain_db": -8.0,
+  "lufs": -21.1
  },
  "step_gravel_4": {
   "file": "sfx/step_gravel_4",
   "dur": 0.324,
   "loop": false,
-  "gain_db": -8,
-  "lufs": -20.0
+  "gain_db": -8.0,
+  "lufs": -22.7
  },
  "step_land_1": {
   "file": "sfx/step_land_1",
-  "dur": 0.757,
+  "dur": 0.735,
   "loop": false,
-  "gain_db": -3,
-  "lufs": -21.9
+  "gain_db": -3.0,
+  "lufs": -23.0
  },
  "step_mud_1": {
   "file": "sfx/step_mud_1",
-  "dur": 0.658,
+  "dur": 0.632,
   "loop": false,
-  "gain_db": -8,
-  "lufs": -21.8
+  "gain_db": -8.0,
+  "lufs": -26.4
  },
  "step_mud_2": {
   "file": "sfx/step_mud_2",
-  "dur": 0.75,
+  "dur": 0.736,
   "loop": false,
-  "gain_db": -8,
-  "lufs": -22.4
+  "gain_db": -8.0,
+  "lufs": -26.9
  },
  "step_mud_3": {
   "file": "sfx/step_mud_3",
-  "dur": 0.728,
+  "dur": 0.702,
   "loop": false,
-  "gain_db": -8,
-  "lufs": -22.5
+  "gain_db": -8.0,
+  "lufs": -26.6
  },
  "step_mud_4": {
   "file": "sfx/step_mud_4",
-  "dur": 0.712,
+  "dur": 0.709,
   "loop": false,
-  "gain_db": -8,
-  "lufs": -22.7
+  "gain_db": -8.0,
+  "lufs": -26.1
  },
  "step_mud_5": {
   "file": "sfx/step_mud_5",
-  "dur": 0.735,
+  "dur": 0.71,
   "loop": false,
-  "gain_db": -8,
-  "lufs": -22.7
+  "gain_db": -8.0,
+  "lufs": -26.9
  },
  "step_tile_1": {
   "file": "sfx/step_tile_1",
   "dur": 0.236,
   "loop": false,
-  "gain_db": -8,
-  "lufs": -20.2
+  "gain_db": -8.0,
+  "lufs": -20.7
  },
  "step_tile_2": {
   "file": "sfx/step_tile_2",
   "dur": 0.208,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.0
  },
  "step_tile_3": {
   "file": "sfx/step_tile_3",
   "dur": 0.203,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.0
  },
  "step_tile_4": {
   "file": "sfx/step_tile_4",
   "dur": 0.231,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.0
  },
  "step_tile_5": {
   "file": "sfx/step_tile_5",
   "dur": 0.234,
   "loop": false,
-  "gain_db": -8,
+  "gain_db": -8.0,
   "lufs": -20.2
  },
  "step_water_1": {
   "file": "sfx/step_water_1",
   "dur": 0.667,
   "loop": false,
-  "gain_db": -8,
-  "lufs": -21.3
+  "gain_db": -8.0,
+  "lufs": -24.6
  },
  "step_water_2": {
   "file": "sfx/step_water_2",
   "dur": 0.684,
   "loop": false,
-  "gain_db": -8,
-  "lufs": -21.2
+  "gain_db": -8.0,
+  "lufs": -23.5
  },
  "step_water_3": {
   "file": "sfx/step_water_3",
   "dur": 0.683,
   "loop": false,
-  "gain_db": -8,
-  "lufs": -21.3
+  "gain_db": -8.0,
+  "lufs": -22.8
  },
  "step_wood_1": {
   "file": "sfx/step_wood_1",
-  "dur": 0.46,
+  "dur": 0.419,
   "loop": false,
-  "gain_db": -7,
-  "lufs": -20.3
+  "gain_db": -7.0,
+  "lufs": -22.4
  },
  "step_wood_2": {
   "file": "sfx/step_wood_2",
-  "dur": 0.264,
+  "dur": 0.229,
   "loop": false,
-  "gain_db": -7,
-  "lufs": -20.0
+  "gain_db": -7.0,
+  "lufs": -21.4
  },
  "step_wood_3": {
   "file": "sfx/step_wood_3",
-  "dur": 0.358,
+  "dur": 0.361,
   "loop": false,
-  "gain_db": -7,
-  "lufs": -20.2
+  "gain_db": -7.0,
+  "lufs": -22.0
  },
  "step_wood_4": {
   "file": "sfx/step_wood_4",
   "dur": 0.233,
   "loop": false,
-  "gain_db": -7,
-  "lufs": -20.0
+  "gain_db": -7.0,
+  "lufs": -21.4
  },
  "step_wood_5": {
   "file": "sfx/step_wood_5",
   "dur": 0.407,
   "loop": false,
-  "gain_db": -7,
-  "lufs": -20.3
+  "gain_db": -7.0,
+  "lufs": -22.2
  },
  "sting_1": {
   "file": "sfx/sting_1",
   "dur": 4.801,
   "loop": false,
-  "gain_db": -2,
+  "gain_db": -2.0,
   "lufs": -21.0
  },
  "sting_2": {
   "file": "sfx/sting_2",
   "dur": 4.0,
   "loop": false,
-  "gain_db": -2,
+  "gain_db": -2.0,
   "lufs": -21.0
  },
  "sting_3": {
   "file": "sfx/sting_3",
   "dur": 5.328,
   "loop": false,
-  "gain_db": -3,
+  "gain_db": -3.0,
   "lufs": -21.0
  },
  "sting_memory": {
   "file": "sfx/sting_memory",
   "dur": 4.481,
   "loop": false,
-  "gain_db": -4,
+  "gain_db": -4.0,
   "lufs": -21.0
  },
  "tape_hiss": {
   "file": "sfx/tape_hiss",
   "dur": 10.0,
   "loop": true,
-  "gain_db": -16,
+  "gain_db": -10.0,
   "lufs": -28.0
  },
  "thunder_1": {
   "file": "sfx/thunder_1",
   "dur": 10.758,
   "loop": false,
-  "gain_db": -4,
+  "gain_db": -4.0,
   "lufs": -22.0
  },
  "thunder_2": {
   "file": "sfx/thunder_2",
   "dur": 9.781,
   "loop": false,
-  "gain_db": -1,
+  "gain_db": -1.0,
   "lufs": -21.9
  },
  "thunder_3": {
   "file": "sfx/thunder_3",
   "dur": 9.507,
   "loop": false,
-  "gain_db": 1,
+  "gain_db": 1.0,
   "lufs": -22.0
  },
  "tile_slide": {
   "file": "sfx/tile_slide",
   "dur": 2.418,
   "loop": false,
-  "gain_db": -2,
+  "gain_db": -2.0,
   "lufs": -22.3
  },
  "walkman_btn": {
   "file": "sfx/walkman_btn",
   "dur": 0.797,
   "loop": false,
-  "gain_db": -9,
+  "gain_db": -9.0,
   "lufs": -23.8
  },
  "wardrobe_close": {
   "file": "sfx/wardrobe_close",
   "dur": 0.894,
   "loop": false,
-  "gain_db": -5,
-  "lufs": -21.0
+  "gain_db": -5.0,
+  "lufs": -20.9
  },
  "wardrobe_open": {
   "file": "sfx/wardrobe_open",
-  "dur": 1.582,
+  "dur": 1.601,
   "loop": false,
-  "gain_db": -5,
+  "gain_db": -5.0,
   "lufs": -20.0
  }
 }

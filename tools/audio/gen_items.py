@@ -197,7 +197,7 @@ def walkman_btn(rng):
     return y
 
 
-@sound("tape_hiss", "sfx", loop=True, stereo=True, gain_db=-16, lufs=-28)
+@sound("tape_hiss", "sfx", loop=True, stereo=True, gain_db=-10, lufs=-28)
 def tape_hiss(rng):
     L = ns(10.0)
     t = tt(L)
@@ -291,7 +291,7 @@ def camera_shutter(rng):
     whir = (np.sin(ph) + 0.6 * np.sin(2 * ph) + 0.4 * np.sin(3 * ph)) * 0.1
     gear = bp(np.sign(np.sin(ph * 11)) * 1.0, 1200, 4000) * 0.06
     whir += gear + bp(white(m, rng), 2500, 7000) * 0.02
-    place(y, whir * sp, 0.11)
+    place(y, whir * sp * 0.6, 0.11)
     place(y, mech_click(rng, (1500, 2600, 4000), 0.015, 0.85) * 0.5, 0.66)
     return y
 

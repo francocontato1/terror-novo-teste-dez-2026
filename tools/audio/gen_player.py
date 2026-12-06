@@ -48,7 +48,7 @@ def step_mud(rng, v):
     fc = np.linspace(rng.uniform(250, 350), rng.uniform(900, 1300), m)
     suck = lp(tv_bp(white(m, rng), fc, 6), 2500) * np.sin(np.pi * np.arange(m) / m) ** 2
     place(y, suck, t1, 0.35)
-    place(y, bubble(ns(0.08), rng.uniform(250, 420), 0.035, 0.12), t1 + 0.24, 0.4)  # final pop
+    place(y, bubble(ns(0.08), rng.uniform(250, 420), 0.035, 0.12), t1 + 0.24, 0.15)  # final pop
     for _ in range(rng.integers(2, 6)):
         place(y, bubble(ns(0.04), rng.uniform(500, 1400), 0.012, 0.08), t1 + rng.uniform(0.05, 0.3), rng.uniform(0.05, 0.2))
     return y
