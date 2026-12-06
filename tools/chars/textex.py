@@ -98,10 +98,41 @@ def resize(a, size):
     return np.asarray(Image.fromarray(a.astype(np.float32), 'F').resize(size, Image.LANCZOS))
 
 
+def fill_masked(rgb, m, radii=(2, 4, 8, 16, 32, 64)):
+    """push-pull style fill of pixels where m>0.5 from their surroundings"""
+    keep = (m < 0.5).astype(np.float32); out = rgb.copy()
+    for r in radii:
+        bc = blur(out * keep[..., None], r); bk = blur(keep, r)
+        fill = bc / (bk[..., None] + 1e-6)
+        sel = (keep < 0.5) & (bk > 0.02)
+        out[sel] = fill[sel]; keep = np.maximum(keep, sel.astype(np.float32))
+    return out
+
+
+def remove_painted_hair(a, seed=1):
+    """MakeHuman 'old' skins have a short afro painted on the scalp: replace it with scalp skin."""
+    H, W = a.shape[:2]
+    L = lum(a)
+    m = (blur(L, W / 170.0) < 0.14).astype(np.float32)
+    m[:, :int(0.6 * W)] = 0
+    m = np.clip(blur(m, W / 512.0) * 2.0, 0, 1)  # dilation over the fringe
+    yy, xx = np.mgrid[0:H, 0:W]
+    face = ((xx / W - 0.875) / 0.075) ** 2 + ((yy / H - 0.5) / 0.15) ** 2
+    m *= np.clip(face - 0.6, 0, 1)  # keep eyes / brows / nose / mouth untouched
+    src_bad = np.maximum((m > 0.2).astype(np.float32), (L < 0.12).astype(np.float32))
+    f = fill_masked(a, src_bad, radii=(4, 8, 16, 32, 64, 128))
+    n = fbm((H, W), 40, 4, seed + 11)[..., None]
+    f = f * (0.93 + 0.14 * n)
+    return a * (1 - m[..., None]) + f * m[..., None]
+
+
 def grade_skin(src, dst_prefix, sat=0.75, val=1.0, hue_shift=0.0, tint=(1, 1, 1), size=2048, detail=1.0, nstrength=2.5,
-               pallor=0.0, pallor_col=(0.42, 0.45, 0.47), mud=None, marble=0.0, seed=1, gamma=1.0, base_rough=0.6):
+               pallor=0.0, pallor_col=(0.42, 0.45, 0.47), mud=None, marble=0.0, seed=1, gamma=1.0, base_rough=0.6,
+               dehair=False, freckles=0.0, stubble=0.0):
     a = load(src)[..., :3]
     a = resize(a, (size, size)) if a.shape[0] != size else a
+    if dehair:
+        a = remove_painted_hair(a, seed)
     hsv = rgb2hsv(a)
     hsv[..., 0] = (hsv[..., 0] + hue_shift) % 1.0
     hsv[..., 1] *= sat
@@ -175,11 +206,53 @@ def hair_strand_atlas(dst, color, size=(1024, 1024), cols=8, seed=0, curl=0.0, w
     print('[tex]', dst)
 
 
+def recolor(src, dst, sat=1.0, val=1.0, tint=(1, 1, 1), lift=0.0, size=None, alpha_mul=1.0, keep_alpha=True, gamma=1.0):
+    a = load(src)
+    if size:
+        a = resize(a, (size, size))
+    hsv = rgb2hsv(a[..., :3]); hsv[..., 1] *= sat; hsv[..., 2] = np.clip(hsv[..., 2] * val, 0, 1) ** gamma
+    c = hsv2rgb(hsv) * np.array(tint) + lift
+    out = np.concatenate([np.clip(c, 0, 1), np.clip(a[..., 3:4] * alpha_mul, 0, 1)], -1)
+    Image.fromarray((out * 255 + 0.5).astype(np.uint8), 'RGBA' if keep_alpha else 'RGBA').save(dst)
+    print('[tex]', dst)
+
+
+def eye_texture(src, dst, milky=0.0, iris_tint=(1, 1, 1), sclera=(0.92, 0.88, 0.82), size=512, seed=4,
+                cloud=(0.52, 0.56, 0.58)):
+    """MakeHuman eye texture -> graded. milky>0: cloudy corneas (drowned) - pale grey-blue haze over iris and pupil."""
+    a = load(src)[..., :3]
+    a = resize(a, (size, size))
+    H, W = a.shape[:2]
+    yy, xx = np.mgrid[0:H, 0:W] / H
+    c = a.copy()
+    # iris centres in MH eye atlas (u,v): (0.735,0.29) and (0.29,0.71) in image coords, radius ~0.115
+    for cx, cy in ((0.705, 0.297), (0.289, 0.707)):
+        r = np.sqrt((xx - cx) ** 2 + (yy - cy) ** 2)
+        iris = np.clip((0.125 - r) / 0.02, 0, 1)
+        c = c * (1 - iris[..., None]) + c * np.array(iris_tint) * iris[..., None]
+        if milky:
+            haze = fbm((H, W), 6, 4, seed) * 0.25 + 0.75
+            cloud_c = np.array(cloud) * haze[..., None]
+            m = np.clip((0.15 - r) / 0.04, 0, 1)[..., None] * milky
+            c = c * (1 - m) + cloud_c * m
+    # sclera tint (outside irises): yellowed / greyed
+    L = lum(c)
+    scl = np.clip((L - 0.45) / 0.25, 0, 1)[..., None] * 0.7
+    c = c * (1 - scl) + c * np.array(sclera) * scl
+    save(c, dst)
+
+
 if __name__ == '__main__':
     job = sys.argv[1]
     if job == 'grade':
         kw = json.loads(sys.argv[4]) if len(sys.argv) > 4 else {}
         grade_skin(sys.argv[2], sys.argv[3], **kw)
+    elif job == 'recolor':
+        kw = json.loads(sys.argv[4]) if len(sys.argv) > 4 else {}
+        recolor(sys.argv[2], sys.argv[3], **kw)
+    elif job == 'eye':
+        kw = json.loads(sys.argv[4]) if len(sys.argv) > 4 else {}
+        eye_texture(sys.argv[2], sys.argv[3], **kw)
     elif job == 'hair':
         kw = json.loads(sys.argv[3]) if len(sys.argv) > 3 else {}
         hair_strand_atlas(sys.argv[2], **kw)

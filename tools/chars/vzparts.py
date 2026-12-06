@@ -250,13 +250,66 @@ def uv_repack(o, scale_groups=None, margin=0.004, name='pack'):
             for p in faces:
                 for li in p.loop_indices:
                     uvs[li].uv = c + (uvs[li].uv - c) * s
-    bpy.context.view_layer.objects.active = o
-    bpy.ops.object.mode_set(mode='EDIT')
-    bpy.ops.mesh.select_all(action='SELECT')
-    bpy.ops.uv.select_all(action='SELECT')
-    bpy.ops.uv.pack_islands(udim_source='CLOSEST_UDIM', rotate=False, scale=True, merge_overlap=False, margin_method='FRACTION', margin=margin, shape_method='CONCAVE')
-    bpy.ops.object.mode_set(mode='OBJECT')
+    shelf_pack(o, dst.name, margin)
     return src.name, dst.name
+
+
+def uv_islands(o, uvname):
+    """Group faces into UV islands (connected through shared UV coords on shared verts)."""
+    me = o.data; uv = me.uv_layers[uvname].data
+    key = {}
+    parent = list(range(len(me.polygons)))
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]; x = parent[x]
+        return x
+    for p in me.polygons:
+        for li in p.loop_indices:
+            k = (me.loops[li].vertex_index, round(uv[li].uv.x, 5), round(uv[li].uv.y, 5))
+            if k in key:
+                a, b = find(key[k]), find(p.index)
+                if a != b:
+                    parent[a] = b
+            else:
+                key[k] = p.index
+    isl = {}
+    for p in me.polygons:
+        isl.setdefault(find(p.index), []).append(p.index)
+    return list(isl.values())
+
+
+def shelf_pack(o, uvname, margin=0.004):
+    me = o.data; uv = me.uv_layers[uvname].data
+    isl = uv_islands(o, uvname)
+    boxes = []
+    for faces in isl:
+        lis = [li for f in faces for li in me.polygons[f].loop_indices]
+        xs = [uv[li].uv.x for li in lis]; ys = [uv[li].uv.y for li in lis]
+        boxes.append((min(xs), min(ys), max(xs) - min(xs), max(ys) - min(ys), lis))
+    order = sorted(range(len(boxes)), key=lambda i: -boxes[i][3])
+
+    def place(s):
+        x = y = 0.0; shelf = 0.0; pos = {}
+        for i in order:
+            w, h = boxes[i][2] * s + margin, boxes[i][3] * s + margin
+            if x + w > 1.0:
+                x = 0.0; y += shelf; shelf = 0.0
+            pos[i] = (x, y); x += w; shelf = max(shelf, h)
+        return pos, y + shelf
+    lo, hi = 0.1, 10.0
+    for _ in range(40):
+        mid = (lo + hi) / 2
+        if place(mid)[1] <= 1.0:
+            lo = mid
+        else:
+            hi = mid
+    pos, _ = place(lo)
+    for i, (x0, y0, w, h, lis) in enumerate(boxes):
+        px, py = pos[i]
+        for li in lis:
+            u = uv[li].uv
+            uv[li].uv = (px + margin / 2 + (u.x - x0) * lo, py + margin / 2 + (u.y - y0) * lo)
+    print('[uv] packed', len(boxes), 'islands, scale %.3f' % lo)
 
 
 def new_image(name, size, alpha=False, noncolor=False, color=(0, 0, 0, 1)):
@@ -295,6 +348,10 @@ def bake_emit(objs, build_fn, out_path, size=1024, uv_out='pack', noncolor=False
         o.data.materials.clear(); o.data.materials.append(mat)
         for p in o.data.polygons:
             p.material_index = 0
+        if uv_out in o.data.uv_layers:
+            for l in o.data.uv_layers:
+                l.active_render = (l.name == uv_out)
+            o.data.uv_layers.active = o.data.uv_layers[uv_out]
         o.select_set(True)
         bpy.context.view_layer.objects.active = o
     bpy.ops.object.bake(type='EMIT')
@@ -329,11 +386,14 @@ def node(nt, kind, **inputs):
 
 def mix(nt, a, b, fac, mode='MIX'):
     m = nt.nodes.new('ShaderNodeMix'); m.data_type = 'RGBA'; m.blend_type = mode
-    for s, v in ((m.inputs[6], a), (m.inputs[7], b), (m.inputs[0], fac)):
+    for idx, v in ((6, a), (7, b), (0, fac)):
+        s = m.inputs[idx]
         if isinstance(v, bpy.types.NodeSocket):
             nt.links.new(v, s)
-        else:
+        elif idx == 0:
             s.default_value = v
+        else:
+            s.default_value = (v, v, v, 1) if isinstance(v, (int, float)) else v
     return m.outputs[2]
 
 
@@ -577,3 +637,42 @@ def shell_from_faces(src, face_pred, name, offset, thickness=0.0):
     if thickness:
         s = o.modifiers.new('solid', 'SOLIDIFY'); s.thickness = thickness; s.offset = 1
     return o
+
+
+def bake_normal_hilo(hi, lo, out_path, size=1024, lo_uv='pack', hi_normal_tex=None, hi_uv=None, extrusion=0.012, ray=0.03):
+    """Tangent-space normal bake high -> low (shading normal of `hi`, including its detail normal map)."""
+    sc = bpy.context.scene
+    sc.render.engine = 'CYCLES'; sc.cycles.samples = 1
+    bk = sc.render.bake
+    bk.use_selected_to_active = True; bk.cage_extrusion = extrusion; bk.max_ray_distance = ray
+    bk.margin = 8; bk.target = 'IMAGE_TEXTURES'; bk.normal_space = 'TANGENT'
+    img = new_image(os.path.basename(out_path), size, noncolor=True, color=(0.5, 0.5, 1, 1))
+    # hi material
+    mh = bpy.data.materials.new('bake_hi'); mh.use_nodes = True
+    nt = mh.node_tree; p = nt.nodes['Principled BSDF']
+    if hi_normal_tex:
+        t = tex_node(nt, hi_normal_tex, hi_uv, noncolor=True)
+        nm = nt.nodes.new('ShaderNodeNormalMap'); nm.uv_map = hi_uv
+        nt.links.new(t.outputs['Color'], nm.inputs['Color']); nt.links.new(nm.outputs[0], p.inputs['Normal'])
+    saved_hi = list(hi.data.materials); hi.data.materials.clear(); hi.data.materials.append(mh)
+    for f in hi.data.polygons:
+        f.material_index = 0
+    ml = bpy.data.materials.new('bake_lo'); ml.use_nodes = True
+    t = ml.node_tree.nodes.new('ShaderNodeTexImage'); t.image = img
+    u = ml.node_tree.nodes.new('ShaderNodeUVMap'); u.uv_map = lo_uv
+    ml.node_tree.links.new(u.outputs[0], t.inputs[0]); ml.node_tree.nodes.active = t
+    saved_lo = list(lo.data.materials); lo.data.materials.clear(); lo.data.materials.append(ml)
+    for f in lo.data.polygons:
+        f.material_index = 0
+    for l in lo.data.uv_layers:
+        l.active_render = (l.name == lo_uv)
+    lo.data.uv_layers.active = lo.data.uv_layers[lo_uv]
+    bpy.ops.object.select_all(action='DESELECT')
+    hi.hide_render = False; hi.hide_set(False)
+    hi.select_set(True); lo.select_set(True); bpy.context.view_layer.objects.active = lo
+    bpy.ops.object.bake(type='NORMAL')
+    img.filepath_raw = out_path; img.file_format = 'PNG'; img.save()
+    bk.use_selected_to_active = False
+    lo.data.materials.clear(); [lo.data.materials.append(m) for m in saved_lo]
+    hi.data.materials.clear(); [hi.data.materials.append(m) for m in saved_hi]
+    print('[bake] normal', out_path)

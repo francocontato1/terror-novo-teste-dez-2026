@@ -224,7 +224,11 @@ def pbr_material(name, base=None, normal=None, rough=None, rough_value=0.6, colo
         t = N.new('ShaderNodeTexImage'); t.image = load_image(base); t.location = (-500, 300)
         L.new(t.outputs['Color'], p.inputs['Base Color'])
         if alpha_from_base:
-            L.new(t.outputs['Alpha'], p.inputs['Alpha'])
+            if blend == 'CLIP':
+                rn = N.new('ShaderNodeMath'); rn.operation = 'ROUND'; rn.location = (-200, 150)
+                L.new(t.outputs['Alpha'], rn.inputs[0]); L.new(rn.outputs[0], p.inputs['Alpha'])
+            else:
+                L.new(t.outputs['Alpha'], p.inputs['Alpha'])
     if rough:
         r = N.new('ShaderNodeTexImage'); r.image = load_image(rough, 'Non-Color'); r.location = (-500, 0)
         sep = N.new('ShaderNodeSeparateColor'); sep.location = (-250, 0)
@@ -234,7 +238,6 @@ def pbr_material(name, base=None, normal=None, rough=None, rough_value=0.6, colo
         nm = N.new('ShaderNodeNormalMap'); nm.location = (-250, -300); nm.inputs['Strength'].default_value = normal_strength
         L.new(n.outputs['Color'], nm.inputs['Color']); L.new(nm.outputs['Normal'], p.inputs['Normal'])
     if blend == 'CLIP':
-        mat.blend_method = 'CLIP' if hasattr(mat, 'blend_method') else None
         mat.surface_render_method = 'DITHERED'
     elif blend == 'BLEND':
         mat.surface_render_method = 'BLENDED'
