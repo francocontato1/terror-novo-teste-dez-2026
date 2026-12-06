@@ -1,0 +1,48 @@
+{
+  "model": "hands.glb",
+  "space": "camera space: origin = eye, -Z forward (beam), +Y up, +X right",
+  "rest_height_m": null,
+  "forward": "-Z",
+  "grip_diameter_m": 0.038,
+  "variants": {
+    "arms_bare": [
+      "hands_bare",
+      "forearms_bare",
+      "wrist_bare"
+    ],
+    "arms_sweater": [
+      "hands_sweater",
+      "sleeves",
+      "wrist_sweater"
+    ]
+  },
+  "socket": "flashlight_socket (child of bone hand_r; its -Z = beam direction, origin = barrel axis at the grip)",
+  "bones": {
+    "root": "arms_root",
+    "forearm_l": "lowerarm_l",
+    "forearm_r": "lowerarm_r",
+    "hand_l": "hand_l",
+    "hand_r": "hand_r",
+    "thumb_l": "thumb_01_l",
+    "index_l": "index_01_l",
+    "middle_l": "middle_01_l",
+    "ring_l": "ring_01_l",
+    "pinky_l": "pinky_01_l",
+    "thumb_r": "thumb_01_r",
+    "index_r": "index_01_r",
+    "middle_r": "middle_01_r",
+    "ring_r": "ring_01_r",
+    "pinky_r": "pinky_01_r"
+  },
+  "not_present": [
+    "hips",
+    "spine",
+    "chest",
+    "neck",
+    "head",
+    "shoulder_l/r",
+    "upperarm_l/r",
+    "thigh/shin/foot"
+  ],
+  "notes": "Bind pose == held pose (right fist closed on a 38 mm barrel, left hand relaxed). Watch on the left wrist (both variants), black hair tie on the right wrist. Fingers: rotate phalanges about local X to open/close."
+}

@@ -279,7 +279,7 @@ for o in [body, gown, teeth, eyes, nails, brows, lashes, scarf, hair, rosary]:
 U = V.MPFB_USER
 if FROM <= 3:
     tex('grade', os.path.join(U, 'skins/old_african_female/old_darkskinned_female_diffuse.png'), os.path.join(TEX, 'skin_src'),
-        json.dumps(dict(sat=0.6, val=1.0, pallor=0.66, pallor_col=[0.96, 1.0, 1.04], pallor_lift=0.6, marble=0.3, detail=1.6,
+        json.dumps(dict(sat=0.55, val=0.9, pallor=0.5, pallor_col=[0.95, 1.0, 1.05], pallor_lift=0.62, marble=0.35, detail=1.6,
                         base_rough=0.62, dehair=True)))
     tex('eye', os.path.join(U, 'eyes/materials/brown_eye.png'), os.path.join(TEX, 'eyes.png'),
         json.dumps(dict(milky=0.68, sclera=[0.62, 0.60, 0.52], cloud=[0.55, 0.58, 0.59], size=256)))
@@ -291,8 +291,8 @@ if FROM <= 3:
         json.dumps(dict(sat=0.0, val=0.0, lift=0.2, alpha_mul=0.45, size=256)))
     tex('recolor', os.path.join(U, 'clothes/mindfront_nails_03_long/Nails_03.png'), os.path.join(TEX, 'nails.png'),
         json.dumps(dict(sat=0.25, val=0.22, tint=[0.85, 0.8, 0.7], size=256)))
-    tex('hair2', os.path.join(TEX, 'hair.png'), json.dumps(dict(color=[0.70, 0.69, 0.64], size=[512, 1024], cols=8, seed=5,
-                                                                  wet=1, root_dark=0.15, mud=[0.33, 0.31, 0.2], mud_cols=2)))
+    tex('hair2', os.path.join(TEX, 'hair.png'), json.dumps(dict(color=[0.60, 0.59, 0.555], size=[512, 1024], cols=8, seed=5,
+                                                                  wet=1, root_dark=0.3, mud=[0.30, 0.28, 0.18], mud_cols=3)))
 
     body_uv = body.data.uv_layers[0].name
     V.make_vgroup_from_bones(body, 'faceuv', ['head'], 0.95)
@@ -308,7 +308,7 @@ if FROM <= 3:
         lowz = P.math_node(nt, 'SUBTRACT', 1.0, P.math_node(nt, 'MULTIPLY', z, 1.4), clamp=True)
         crust = P.math_node(nt, 'ADD', P.math_node(nt, 'MULTIPLY', lowz, 0.55), P.math_node(nt, 'MULTIPLY', n1, 0.65))
         crust = P.ramp(nt, crust, [(0.6, (0, 0, 0)), (0.78, (0.85, 0.85, 0.85))])
-        c1 = P.mix(nt, t.outputs['Color'], (0.24, 0.21, 0.17, 1), crust)
+        c1 = P.mix(nt, t.outputs['Color'], (0.11, 0.095, 0.075, 1), P.math_node(nt, 'MULTIPLY', crust, 0.8))
         slime = P.ramp(nt, n2, [(0.64, (0, 0, 0)), (0.74, (1, 1, 1))])
         flood = P.ramp(nt, z, [(1.25, (1, 1, 1)), (1.45, (0.25, 0.25, 0.25))])
         sl = P.mix(nt, slime, flood, 1.0, 'MULTIPLY')
@@ -342,12 +342,12 @@ if FROM <= 3:
         pos = P.position(nt); z = P.sep_z(nt, pos)
         weave = P.noise(nt, 900.0, 2, 0.4, coord=pos)
         n1 = P.noise(nt, 3.5, 6, 0.65, coord=pos); n2 = P.noise(nt, 11.0, 5, 0.6, coord=pos)
-        base = P.mix(nt, (0.30, 0.29, 0.235, 1), (0.25, 0.24, 0.19, 1), weave)
+        base = P.mix(nt, (0.21, 0.20, 0.165, 1), (0.17, 0.165, 0.135, 1), weave)
         olive = P.ramp(nt, P.math_node(nt, 'ADD', n1, P.math_node(nt, 'MULTIPLY', z, -0.12)), [(0.05, (0, 0, 0)), (0.42, (1, 1, 1))])
-        c = P.mix(nt, base, (0.10, 0.11, 0.055, 1), P.math_node(nt, 'MULTIPLY', olive, 0.95))
+        c = P.mix(nt, base, (0.055, 0.065, 0.035, 1), P.math_node(nt, 'MULTIPLY', olive, 0.95))
         mud = P.ramp(nt, P.math_node(nt, 'ADD', P.math_node(nt, 'MULTIPLY', z, -1.1), P.math_node(nt, 'MULTIPLY', n2, 0.6)),
                      [(-0.95, (0, 0, 0)), (-0.45, (1, 1, 1))])
-        c = P.mix(nt, c, (0.25, 0.17, 0.09, 1), mud)
+        c = P.mix(nt, c, (0.13, 0.09, 0.05, 1), mud)
         grime = P.ramp(nt, n2, [(0.3, (0.75, 0.75, 0.75)), (0.7, (1, 1, 1))])
         return P.mix(nt, c, grime, 1.0, 'MULTIPLY')
 

@@ -1,0 +1,76 @@
+{
+  "model": "creature.glb",
+  "up": "+Y",
+  "forward": "+Z",
+  "rest_pose": "A-pose upright (bind pose); the file's default node pose is stand_fold",
+  "rest_height_m": 1.965,
+  "default_pose_height_m": 1.741,
+  "bones": {
+    "root": "Root",
+    "hips": "pelvis",
+    "spine": "spine_01",
+    "spine2": "spine_02",
+    "chest": "spine_03",
+    "neck": "neck_01",
+    "neck2": "neck_02",
+    "neck3": "neck_03",
+    "head": "head",
+    "shoulder_l": "clavicle_l",
+    "shoulder_r": "clavicle_r",
+    "upperarm_l": "upperarm_l",
+    "upperarm_r": "upperarm_r",
+    "forearm_l": "lowerarm_l",
+    "forearm_r": "lowerarm_r",
+    "hand_l": "hand_l",
+    "hand_r": "hand_r",
+    "thigh_l": "thigh_l",
+    "thigh_r": "thigh_r",
+    "shin_l": "calf_l",
+    "shin_r": "calf_r",
+    "foot_l": "foot_l",
+    "foot_r": "foot_r",
+    "toe_l": "ball_l",
+    "toe_r": "ball_r",
+    "thumb_l": "thumb_01_l",
+    "index_l": "index_01_l",
+    "middle_l": "middle_01_l",
+    "ring_l": "ring_01_l",
+    "pinky_l": "pinky_01_l",
+    "thumb_r": "thumb_01_r",
+    "index_r": "index_01_r",
+    "middle_r": "middle_01_r",
+    "ring_r": "ring_01_r",
+    "pinky_r": "pinky_01_r"
+  },
+  "extra_bones": {
+    "hair_chains": [
+      "hair_l_01..03",
+      "hair_r_01..03",
+      "hair_b_01..03"
+    ],
+    "rosary": "rosary"
+  },
+  "fold": {
+    "bones": [
+      "neck_01",
+      "neck_02",
+      "neck_03",
+      "head"
+    ],
+    "degrees_about_lateral_axis": [
+      -52.0,
+      -50.0,
+      -48.0,
+      -22.0
+    ],
+    "note": "Backward fold = rotation about the bone-local X axis (lateral). Unfold = identity rotations."
+  },
+  "clips": {
+    "stand_fold": "single-key posture",
+    "ceiling": "single-key posture",
+    "roof": "single-key posture",
+    "floor": "single-key posture",
+    "bridge": "single-key posture"
+  },
+  "notes": "Left leg 2.5% shorter (limp). Hair chains are modelled hanging from the folded head: drive them with a gravity/pendulum solver at runtime in other postures."
+}
