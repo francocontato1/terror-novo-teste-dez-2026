@@ -184,7 +184,8 @@ export function openCredits(ui: HTMLElement, onClose?: () => void): void {
   <div class="actions"><button data-a="close">Voltar</button></div></div>`;
   ui.appendChild(p);
   p.querySelector('[data-a=close]')!.addEventListener('click', () => { p.remove(); onClose?.(); });
-  (p.querySelector('[data-a=close]') as HTMLButtonElement).focus();
+  // foco no Voltar sem rolar: o texto abre do começo
+  (p.querySelector('[data-a=close]') as HTMLButtonElement).focus({ preventScroll: true });
 }
 
 export function maybeInstallHint(ui: HTMLElement): void {

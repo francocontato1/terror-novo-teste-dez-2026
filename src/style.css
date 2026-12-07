@@ -144,3 +144,15 @@ button:focus-visible, [tabindex]:focus-visible { outline: 1px solid var(--accent
 @media (prefers-reduced-motion: reduce) {
   #title, #objective, #card, #fade { transition-duration: .01s; }
 }
+
+/* celular deitado (altura ~340–430 px): o título, a frase e o menu em coluna passavam da altura da tela e, alinhados
+   por baixo, empurravam "VAZANTE" e a frase para fora do topo. Aqui tudo encolhe e o menu vira duas linhas. */
+@media (max-height: 500px) and (orientation: landscape) {
+  #title { padding-top: calc(3vh + var(--safe-t)); padding-bottom: calc(4vh + var(--safe-b)); overflow-y: auto; }
+  #title h1 { font-size: clamp(1.6rem, 10vh, 2.6rem); margin-bottom: .2em; }
+  #title .tag { margin-bottom: 1rem; font-size: .8rem; line-height: 1.4; }
+  #title nav { flex-direction: row; flex-wrap: wrap; column-gap: 1.6rem; row-gap: 0; max-width: 34em; }
+  #title nav button { font-size: .95rem; padding: .3rem 0; }
+  #title .warn { margin-top: .8rem; font-size: .7rem; max-width: 30em; }
+  #title .foot { font-size: .6rem; }
+}

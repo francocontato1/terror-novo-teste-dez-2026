@@ -1403,6 +1403,7 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
     pt(s.id, H.p(-0.8, 3.4).setY(gy(H.p(-0.8, 3.4).x, H.p(-0.8, 3.4).z)));
   }
 
+  let puddleMat: THREE.MeshStandardMaterial | null = null;
   // =====================================================================================================
   // 9. LEITO: tábuas da Lúcia, Brasília, barcos, paliteiro, poças, peixes
   // =====================================================================================================
@@ -1507,7 +1508,10 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
     const nrm = new Float32Array(pg.length); for (let i = 1; i < nrm.length; i += 3) nrm[i] = 1;
     geo.setAttribute('normal', new THREE.BufferAttribute(nrm, 3));
     geo.setIndex(pi);
-    const pm = new THREE.MeshStandardMaterial({ color: 0x0c1218, roughness: 0.05, metalness: 0.35, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    // sem mapa de ambiente, um espelho liso só devolve o brilho especular da lua: as poças viravam buracos pretos no
+    // chão. O emissivo faz as vezes do reflexo do céu e acompanha a cor do fundo (noite, tempestade, aurora, dia) no update
+    const pm = new THREE.MeshStandardMaterial({ color: 0x0c1218, roughness: 0.05, metalness: 0.35, emissive: 0x000000, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
+    puddleMat = pm;
     const puddles = new THREE.Mesh(geo, pm);
     puddles.receiveShadow = true;
     puddles.name = 'puddles';
@@ -1686,6 +1690,13 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
   let bellT = 0;
   const update = (dt: number, t: number, player: V3): void => {
     playerP.copy(player);
+    // poças: reflexo do céu. O fundo (linear) é bem mais escuro que a cúpula com estrelas: à noite ×4; nos céus claros
+    // (aurora, dia) o ganho cai para o reflexo não brilhar mais que o próprio céu
+    const bg = ctx.scene.background;
+    if (puddleMat && bg instanceof THREE.Color) {
+      const lum = Math.max(1e-4, 0.2126 * bg.r + 0.7152 * bg.g + 0.0722 * bg.b);
+      puddleMat.emissive.copy(bg).multiplyScalar(Math.min(4, Math.max(1, 0.045 / lum)));
+    }
     assignT -= dt;
     if (assignT <= 0) { assign(); assignT = 0.25; }
     for (const p of pool) {
