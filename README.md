@@ -19,6 +19,13 @@ prender a respiração e decidir quando acender a lanterna. A história é origi
 num cenário inspirado nas cidades reais que foram inundadas por represas. A criatura é uma releitura da Pisadeira do
 folclore brasileiro.
 
+| | |
+|---|---|
+| ![A Rua Direita à noite, com as casas manchadas pela água](docs/img/game/02_rua_direita.webp) | ![O oratório da praça com a vela acesa](docs/img/game/03_oratorio_praca.webp) |
+| ![A cova vazia marcada com fita laranja no cemitério velho](docs/img/game/04_cemiterio_cova.webp) | ![No celular: controles de toque e legenda](docs/img/game/09_mobile.webp) |
+
+Mais capturas (com spoilers) em [`docs/img/game/`](docs/img/game/) e na lista do [`QA_CHECKLIST.md`](docs/QA_CHECKLIST.md#6-capturas-de-vitrine-docsimggame).
+
 **Aviso de conteúdo:** tensão constante, sustos e sons fortes, morte (sem violência explícita), afogamento,
 paralisia do sono, linchamento (mencionado) e o tema da morte de um bebê. Há relâmpagos e luz piscando, e as duas
 coisas podem ser suavizadas nas Configurações.
@@ -119,6 +126,9 @@ e não tenta parecer, um jogo AAA nativo. Os limites são estes:
   correta, mas não chega à de um ator de verdade: a entonação às vezes sai plana, e há pequenos artefatos.
 - **Som procedural.** Todos os efeitos e a música foram sintetizados por código, sem gravações de campo nem
   bibliotecas profissionais.
+- **WebGPU ainda não confirmado numa GPU real.** No ambiente de testes o caminho WebGPU perdeu o dispositivo; se isso
+  acontecer com você, o jogo grava "WebGL2" nas Configurações e recarrega sozinho. O caminho WebGL2 foi o testado de
+  ponta a ponta.
 - **QA sem GPU real.** Os testes automáticos rodam em Chromium headless com SwiftShader (renderização por software).
   Isso encontra erros e confere as cenas, mas não mede o desempenho real.
 - **Ainda não testado em aparelhos físicos.** Ainda não houve testes em iPhone, Android ou PCs variados. Os alvos de

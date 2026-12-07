@@ -6,6 +6,16 @@ Data da pesquisa: **5 de dezembro de 2026**. Versões conferidas direto nos regi
 
 ## 1. Decisões de stack
 
+> **Nota de implementação (versão 1.0, dezembro de 2026).** Esta tabela é o plano da Etapa 1. O jogo entregue
+> diverge em alguns pontos, e a fonte da verdade sobre o que vai no build é o [`CREDITS.md`](../CREDITS.md):
+> - **`three-mesh-bvh` e `recast-navigation` não são usados.** A interação e a linha de visão usam o raycast
+>   da física do Rapier; a criatura anda só pelo grafo de superfícies elevadas (sem navmesh), e a oclusão do som dela
+>   é uma regra por tipo de superfície (telhado, forro, sótão), não raycast. `three-mesh-bvh` continua no
+>   `package.json`, mas nenhum arquivo de `src/` o importa.
+> - **Texturas em WebP**, não KTX2 (ver `tools/tex/`).
+> - **Fontes de ativos realmente usadas:** só ambientCG (texturas), MakeHuman/MPFB2 e Quaternius via OpenGameArt
+>   (personagens), todos CC0. Poly Haven e Freesound não entraram: todos os sons são procedurais. Não há nenhum ativo CC-BY.
+
 | Área | Escolha | Versão | Por quê | Descartado (e por quê) |
 |---|---|---|---|---|
 | Renderização | **Three.js `WebGPURenderer`** + **TSL** | `three@0.187.0` (r187, 30/10/2026) | Um só código para WebGPU e WebGL2 (fallback automático; `forceWebGL` disponível). Pós-processamento nativo em TSL com MRT via `THREE.RenderPipeline` (o nome antigo `PostProcessing` está depreciado desde o r183). Nós conferidos no r187: `GTAONode`, `BloomNode`, `FilmNode`, `ChromaticAberrationNode`, `Lut3DNode`, `SMAANode`, `TRAANode`. Ecossistema: `three-mesh-bvh`, `recast-navigation`, `gltf-transform`. Bundle tree-shakeable — essencial para < 5–8 MB até o título. | **Babylon.js 9.38** (ver §1.1). **`WebGLRenderer` + `postprocessing` (pmndrs) 6.39** — muito estável, mas só WebGL; fica como **plano B** documentado. |

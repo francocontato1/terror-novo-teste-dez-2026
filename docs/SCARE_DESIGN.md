@@ -165,6 +165,9 @@ Lodo sobre piso conta como o piso de baixo. O paliteiro do meio do leito fica a 
 
 - **Grafo de superfícies elevadas** feito à mão: nós em cumeeiras, beirais, vigas, forros, alçapões, topos de poste, mourões e galhos; arestas tipadas (`roof`, `ceiling`, `wall_descend`, `hatch`, `wire`, `fence`, `tree`). As fileiras geminadas da Rua Direita formam telhados contínuos; a rua é atravessada pela fiação entre postes (E2 mostra isso ao jogador); a casa de Zilá liga-se à vila por uma cerca de mourão e pela mangueira morta.
 - **Navmesh de pisos permitidos** (Recast) para quando ela desce. Pontos de descida ligam grafo e navmesh.
+- *Nota de implementação (v1.0):* o jogo entregue não usa Recast nem `three-mesh-bvh`. Ela anda só pelo grafo (os pisos
+  permitidos viram nós do próprio grafo), e a atenuação do som através de telhado/forro é uma regra por tipo de
+  superfície em `src/game/creature.ts` (`occlusion()`), não um raycast.
 - Ela **não atravessa paredes**. Fechar uma porta atrás de você a obriga a subir ao forro ou dar a volta (≈ 3–6 s ganhos).
 - **Teste automático (QA):** a criatura percorre todas as arestas do grafo e todo o navmesh permitido sem ficar presa; todo interior jogável com piso permitido é alcançável.
 

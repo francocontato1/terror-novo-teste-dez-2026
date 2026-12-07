@@ -132,6 +132,12 @@ async function main(): Promise<void> {
     running = 'game';
     title.dispose();
     document.body.classList.add('playing');
+    // aviso de girar o celular (só aparece em pé, via CSS em body.playing #rotate)
+    const rot = document.createElement('div');
+    rot.id = 'rotate';
+    rot.setAttribute('role', 'alert');
+    rot.textContent = 'Vire o celular de lado para jogar.';
+    ui.appendChild(rot);
     if (!cont) clearSave();
     await mod.startGame({
       rc, audio, ui, canvas, base: BASE,

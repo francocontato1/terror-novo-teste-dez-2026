@@ -107,8 +107,11 @@ export function makeMoonSprite(size: number): THREE.Sprite {
   g.fillStyle = '#e9ecf4'; g.fillRect(0, 0, 256, 256);
   g.fillStyle = 'rgba(120,125,140,0.35)';
   for (const [x, y, r] of [[120, 118, 7], [136, 134, 5], [118, 140, 4], [140, 116, 3]]) { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); }
-  g.fillStyle = 'rgba(5,7,12,0.85)';
-  g.beginPath(); g.ellipse(100, 128, 12, 30, 0, 0, Math.PI * 2); g.fill();
+  // a parte apagada: borda borrada (terminador), senão a lua parecia ter um dente preto na beira
+  g.filter = 'blur(3px)'; // sem suporte (Safari antigo) fica a borda dura de antes
+  g.fillStyle = 'rgba(5,7,12,0.8)';
+  g.beginPath(); g.ellipse(98, 128, 13, 32, 0, 0, Math.PI * 2); g.fill();
+  g.filter = 'none';
   g.restore();
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;

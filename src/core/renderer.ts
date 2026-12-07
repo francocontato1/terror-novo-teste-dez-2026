@@ -6,7 +6,7 @@ import {
   time, rand, clamp, luminance, Fn, max,
 } from 'three/tsl';
 import { bloom } from 'three/addons/tsl/display/BloomNode.js';
-import { settings, isIOS, type Quality } from './settings';
+import { settings, updateSettings, isIOS, type Quality } from './settings';
 
 export interface PostParams {
   vignette: { value: number };
@@ -43,6 +43,23 @@ export async function createRenderer(canvas: HTMLCanvasElement): Promise<RenderC
   const renderer = new THREE.WebGPURenderer({ canvas, antialias: false, forceWebGL, powerPreference: 'high-performance' });
   await renderer.init();
   const backend: 'webgpu' | 'webgl' = (renderer.backend as unknown as { isWebGPUBackend?: boolean }).isWebGPUBackend ? 'webgpu' : 'webgl';
+  // rede de segurança: se o dispositivo WebGPU se perder (driver, falta de memória, adaptador por software), a tela
+  // ficaria preta para sempre — o WebGPURenderer só cai para WebGL2 quando a inicialização falha. Grava WebGL2 nas
+  // configurações e recarrega (o progresso está no último checkpoint salvo). Na QA, o adaptador SwiftShader perde o
+  // dispositivo logo no título; um aparelho com GPU de verdade deve seguir em WebGPU.
+  const dev = (renderer.backend as unknown as { device?: GPUDevice }).device;
+  if (backend === 'webgpu' && dev?.lost) {
+    // ao sair/recarregar a página o navegador também destrói o dispositivo: isso não pode gravar WebGL2
+    let leaving = false;
+    addEventListener('pagehide', () => { leaving = true; });
+    addEventListener('beforeunload', () => { leaving = true; });
+    void dev.lost.then((info) => {
+      if (leaving) return;
+      console.warn(`[renderer] dispositivo WebGPU perdido (${info.reason}: ${info.message}); trocando para WebGL2`);
+      updateSettings({ backend: 'webgl' });
+      setTimeout(() => location.reload(), 300);
+    });
+  }
   renderer.setPixelRatio(pixelRatioFor(s.quality));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
   renderer.toneMapping = THREE.AgXToneMapping;

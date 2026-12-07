@@ -525,6 +525,8 @@ export class Game {
     this.rc.resize();
     this.player.camera.aspect = window.innerWidth / window.innerHeight;
     this.player.camera.updateProjectionMatrix();
+    // celular virado em pé: o aviso #rotate (CSS) cobre a tela; pausa para a criatura não andar enquanto isso
+    if (isTouch() && this.started && !this.paused && window.innerHeight > window.innerWidth && window.innerWidth <= 820) this.pause();
   };
 
   // ------------------------------------------------------------------ captura
@@ -808,7 +810,7 @@ export class Game {
     this.input.exitLock();
     this.input.touch?.show(false);
     const c = el('div', { id: 'endcredits', class: 'panel' });
-    c.innerHTML = `<h1>VAZANTE</h1><p>Obrigado por jogar.</p><p class="small">Todos os recursos são livres (CC0 / CC-BY / OFL / MIT). Lista completa em CREDITS.md.</p><button data-a="t">Voltar ao título</button>`;
+    c.innerHTML = `<h1>VAZANTE</h1><p>Obrigado por jogar.</p><p class="small">Feito só com recursos livres e gratuitos: bibliotecas MIT / Apache-2.0, fontes OFL e texturas, modelos e animações CC0. Lista completa em CREDITS.md.</p><button data-a="t">Voltar ao título</button>`;
     this.ui.appendChild(c);
     c.querySelector('button')!.addEventListener('click', () => { this.destroy(); this.opts.onQuitToTitle(); });
   }

@@ -42,11 +42,13 @@ As medições de CI rodam em Chromium sem GPU (SwiftShader), que é **muito** ma
 
 | Medição | Valor | Como |
 |---|---|---|
-| Tamanho do download inicial (título) | ver tabela de QA | `npm run build` → `dist/` |
-| Tempo até o título | ver tabela de QA | `tools/qa/shot.mjs` |
-| Tempo até o jogo | ver tabela de QA | idem |
+| Download até o título (gzip, v1.0) | 0,38 MB em 12 pedidos; 2,1 MB com o pré-carregamento; ≈ 10,5 MB até o primeiro quadro jogável | rede do Playwright sobre `vite preview` |
+| Tempo até o título (v1.0) | 1,5–1,6 s (desktop) · 0,9 s (emulação de celular) | `tools/qa/shot.mjs` |
+| Tempo até o jogo, depois do clique (v1.0) | 5,7–6,1 s (desktop) · 4,0 s (emulação de celular) | idem |
+| Chamadas de desenho / triângulos (v1.0) | Alta: 116–312 / 275k–381k · Baixa (celular): 51–211 / 134k–155k | `renderer.info` nas capturas |
 
-Os números atualizados de cada versão ficam em `docs/QA_CHECKLIST.md`.
+As chamadas de desenho passam do orçamento em algumas vistas abertas: Alta até 312 (orçamento 250) e Baixa até 211
+(orçamento 150). Os números completos de cada versão, inclusive quadros por segundo no SwiftShader, ficam em [`QA_CHECKLIST.md`](QA_CHECKLIST.md) §2–3.
 
 ## 5. Ligar o medidor de quadros
 

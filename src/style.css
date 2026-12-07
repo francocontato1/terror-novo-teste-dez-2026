@@ -56,6 +56,22 @@ button:focus-visible, [tabindex]:focus-visible { outline: 1px solid var(--accent
 .panel .actions { display: flex; flex-wrap: wrap; gap: 1.2rem; margin-top: 1.6rem; }
 .panel .actions button { letter-spacing: .16em; text-transform: uppercase; color: var(--ink-dim); padding: .5rem 0; min-height: 44px; }
 .panel .actions button:hover, .panel .actions button:focus-visible { color: var(--ink); }
+/* pausa: o painel não tinha layout próprio e herdava o flex em linha do .panel (título e botões lado a lado,
+   passando por baixo dos botões de toque no celular deitado) */
+#pause { flex-direction: column; gap: .2rem; background: rgba(4,5,7,.94); }
+#pause h2 { margin-bottom: .6rem; }
+#pause .pgoal { color: var(--ink-dim); font-size: .85rem; line-height: 1.5; text-align: center; max-width: 30em; margin-bottom: .8rem; }
+#pause .pgoal:empty { display: none; }
+#pause .pgoal b { color: var(--ink); font-weight: 400; }
+#pause button { letter-spacing: .14em; text-transform: uppercase; color: var(--ink-dim); font-size: .95rem; padding: .45rem 1rem; min-height: 44px; }
+#pause button:hover, #pause button:focus-visible { color: var(--ink); }
+/* painel aberto por cima de outro (confirmação sobre a pausa): fundo quase opaco para o texto de baixo não vazar */
+.panel ~ .panel { background: rgba(4,5,7,.97); }
+@media (max-height: 500px) {
+  #pause { flex-direction: row; flex-wrap: wrap; align-content: center; column-gap: 1rem; }
+  #pause h2, #pause .pgoal { flex-basis: 100%; max-width: none; text-align: center; margin-bottom: .3rem; }
+  #pause button { font-size: .8rem; padding: .3rem .6rem; }
+}
 .panel .credits h3 { color: var(--ink); font-weight: 400; font-size: .95rem; letter-spacing: .1em; margin: 1.4rem 0 .4rem; }
 .panel .credits p, .panel .credits li { font-size: .82rem; }
 .panel a { color: var(--accent); }
