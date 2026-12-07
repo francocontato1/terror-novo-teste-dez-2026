@@ -117,9 +117,9 @@ if FROM <= 1:
     cap = H.curly_bob(body, C, bottom, naz=40, nrows=9, volume=0.022, flare=0.16, name='hair', lump=(0.013, 0.004),
                       uv_tiles=(4.0, 1.0))
     cap.name = 'hair_cap'; cap.data.name = 'hair_cap'
-    def no_fringe(p):         # keep the eyes clear: no loose curls rooted low on the forehead
-        az, el = H.head_dir(C, p)
-        return not (math.cos(az) > 0.55 and el < 30)
+    def no_fringe(p):         # keep the eyes clear: no curls rooted below the hairline (review 2026-12: roots from el 15
+        az, el = H.head_dir(C, p)   # instead of 30, so a few curls fall over the hard shell edge on the forehead)
+        return not (math.cos(az) > 0.55 and el < 15)
     hair = H.fuzz_cards(cap, body, C, keep=no_fringe, n=330, length=(0.04, 0.075), width=(0.014, 0.02), segs=3, name='hair', edge_every=1,
                         edge_len=(0.045, 0.085))
     P.skin_rigid(cap, rig, 'head'); P.skin_rigid(hair, rig, 'head')
@@ -146,9 +146,9 @@ if FROM <= 2:
           os.path.join(U, 'skins/toigo_light_skin_female_freckles/young_lightskinned_female_diffuse_freckles.png'),
           os.path.join(U, 'skins/young_african_female/young_darkskinned_female_diffuse.png'), '0.42')
     H.tex('grade', os.path.join(TEX, 'skin_mix.png'), os.path.join(TEX, 'skin_src'),
-          json.dumps(dict(sat=0.8, val=0.97, detail=2.0, nstrength=2.6, base_rough=0.5, dehair=True)))
+          json.dumps(dict(sat=0.8, val=0.95, detail=2.0, nstrength=2.6, base_rough=0.64, dehair=True)))   # review 2026-12: less plastic sheen
     H.tex('eye', os.path.join(U, 'eyes/materials/brown_eye.png'), os.path.join(TEX, 'eyes.png'),
-          json.dumps(dict(iris_tint=[0.55, 0.42, 0.32], sclera=[0.97, 0.86, 0.82], size=512)))
+          json.dumps(dict(iris_tint=[0.40, 0.33, 0.27], sclera=[0.93, 0.86, 0.82], size=512)))   # review: iris read maroon
     H.tex('recolor', os.path.join(U, 'teeth/teeth_base/teeth.png'), os.path.join(TEX, 'teeth.png'),
           json.dumps(dict(sat=0.6, val=0.9, tint=[1.0, 0.97, 0.9], size=256)))
     H.tex('recolor', os.path.join(U, 'eyebrows/eyebrow010/eyebrow010.png'), os.path.join(TEX, 'brows.png'),
@@ -161,7 +161,7 @@ if FROM <= 2:
                                                                     thick=[0.8, 1.3], len_range=[0.7, 1.0], shade=[0.6, 1.1])))
     H.tex('curly', os.path.join(TEX, 'curly.png'), json.dumps(dict(color=[0.05, 0.036, 0.027], n=700, edge_alpha=0.16)))
     H.tex('suit', os.path.join(U, 'clothes/male_casualsuit05/male_casualsuit05_diffuse.png'), os.path.join(TEX, 'suit_src.png'),
-          json.dumps(dict(jacket=[0.115, 0.135, 0.075], shirt=[0.028, 0.028, 0.03], pants=[0.42, 0.36, 0.26], size=1024)))
+          json.dumps(dict(jacket=[0.115, 0.135, 0.075], shirt=[0.028, 0.028, 0.03], pants=[0.25, 0.225, 0.17], size=1024)))   # review: beige read as bare skin under the flashlight
     H.tex('recolor', os.path.join(U, 'clothes/toigo_ankle_boots_female/BootsAnkle.png'), os.path.join(TEX, 'boots_src.png'),
           json.dumps(dict(sat=0.6, val=0.55, tint=[1.0, 0.82, 0.62], size=512)))
 
@@ -254,9 +254,10 @@ if FROM <= 2:
     V.assign_material(teeth, V.pbr_material('lucia_teeth', base=os.path.join(TEX, 'teeth.png'), rough_value=0.3))
     V.assign_material(O['brows'], V.pbr_material('lucia_brows', base=os.path.join(TEX, 'brows.png'), alpha_from_base=True, blend='CLIP', rough_value=0.7))
     V.assign_material(O['lashes'], V.pbr_material('lucia_lashes', base=os.path.join(TEX, 'lashes.png'), alpha_from_base=True, blend='CLIP', rough_value=0.7))
-    V.assign_material(O['hair'], V.pbr_material('lucia_hair', base=os.path.join(TEX, 'hair.png'), alpha_from_base=True, blend='CLIP', rough_value=0.55, spec=0.35))
-    V.assign_material(O['hair_cap'], V.pbr_material('lucia_hair_cap', base=os.path.join(TEX, 'curly.png'), normal=os.path.join(TEX, 'curly_normal.png'), rough_value=0.62, spec=0.3,
-                                                    alpha_from_base=True, blend='CLIP'))
+    V.assign_material(O['hair'], V.pbr_material('lucia_hair', base=os.path.join(TEX, 'hair.png'), alpha_from_base=True, blend='CLIP', rough_value=0.62, spec=0.3))
+    V.assign_material(O['hair_cap'], V.pbr_material('lucia_hair_cap', base=os.path.join(TEX, 'curly.png'), normal=os.path.join(TEX, 'curly_normal.png'), rough_value=0.62, spec=0.3))
+    # review 2026-12: the shell is opaque now (its alpha holes showed bare scalp and a grey patch on the hairline);
+    # the curl cards on top still break the silhouette
     O['hair_cap'].data.materials[0].use_backface_culling = False
     V.assign_material(O['tape'], V.pbr_material('lucia_tape', color=(0.85, 0.22, 0.02, 1), rough_value=0.45))
     V.assign_material(O['ribbon'], V.pbr_material('lucia_ribbon', color=(0.55, 0.62, 0.70, 1), rough_value=0.7))

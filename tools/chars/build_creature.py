@@ -279,7 +279,8 @@ for o in [body, gown, teeth, eyes, nails, brows, lashes, scarf, hair, rosary]:
 U = V.MPFB_USER
 if FROM <= 3:
     tex('grade', os.path.join(U, 'skins/old_african_female/old_darkskinned_female_diffuse.png'), os.path.join(TEX, 'skin_src'),
-        json.dumps(dict(sat=0.55, val=0.9, pallor=0.5, pallor_col=[1.0, 0.99, 0.95], hue_shift=0.02, tint=[1.0, 0.97, 0.9], pallor_lift=0.62, marble=0.35, detail=1.6,
+        # review 2026-12: the first pass read as healthy warm brown skin; CHARACTERS.md asks for drowned, ashen black skin
+        json.dumps(dict(sat=0.42, val=0.86, pallor=0.66, pallor_col=[0.93, 0.98, 1.03], hue_shift=0.02, tint=[0.95, 0.97, 0.98], pallor_lift=0.6, marble=0.45, detail=1.6,
                         base_rough=0.62, dehair=True)))
     tex('eye', os.path.join(U, 'eyes/materials/brown_eye.png'), os.path.join(TEX, 'eyes.png'),
         json.dumps(dict(milky=0.68, sclera=[0.62, 0.60, 0.52], cloud=[0.55, 0.58, 0.59], size=256)))
@@ -291,8 +292,9 @@ if FROM <= 3:
         json.dumps(dict(sat=0.0, val=0.0, lift=0.2, alpha_mul=0.45, size=256)))
     tex('recolor', os.path.join(U, 'clothes/mindfront_nails_03_long/Nails_03.png'), os.path.join(TEX, 'nails.png'),
         json.dumps(dict(sat=0.25, val=0.22, tint=[0.85, 0.8, 0.7], size=256)))
-    tex('hair2', os.path.join(TEX, 'hair.png'), json.dumps(dict(color=[0.60, 0.59, 0.555], size=[512, 1024], cols=8, seed=5,
-                                                                  wet=1, root_dark=0.3, mud=[0.30, 0.28, 0.18], mud_cols=3)))
+    # review 2026-12: near-white + glossy cards read as straw/plastic ribbons; dirty wet grey-white with silt instead
+    tex('hair2', os.path.join(TEX, 'hair.png'), json.dumps(dict(color=[0.40, 0.395, 0.36], size=[512, 1024], cols=8, seed=5,
+                                                                  wet=1, root_dark=0.45, mud=[0.16, 0.16, 0.10], mud_cols=4)))
 
     body_uv = body.data.uv_layers[0].name
     V.make_vgroup_from_bones(body, 'faceuv', ['head'], 0.95)
@@ -399,7 +401,7 @@ for a_, m_, o_ in zip(*[iter(sys.argv[1:])]*3):
     V.assign_material(brows, V.pbr_material('creature_brows', base=os.path.join(TEX, 'brows.png'), alpha_from_base=True, blend='CLIP', rough_value=0.7))
     V.assign_material(lashes, V.pbr_material('creature_lashes', base=os.path.join(TEX, 'lashes.png'), alpha_from_base=True, blend='CLIP', rough_value=0.7))
     V.assign_material(scarf, V.pbr_material('creature_scarf', base=os.path.join(TEX, 'scarf_base.png'), alpha_from_base=True, blend='CLIP', rough_value=0.85))
-    V.assign_material(hair, V.pbr_material('creature_hair', base=os.path.join(TEX, 'hair.png'), alpha_from_base=True, blend='CLIP', rough_value=0.3, spec=0.6))
+    V.assign_material(hair, V.pbr_material('creature_hair', base=os.path.join(TEX, 'hair.png'), alpha_from_base=True, blend='CLIP', rough_value=0.48, spec=0.45))
     V.assign_material(rosary, V.pbr_material('creature_rosary', color=(0.17, 0.12, 0.10, 1), rough_value=0.4))
     for o in (scarf, hair, gown, brows, lashes):
         o.data.materials[0].use_backface_culling = False

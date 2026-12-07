@@ -9,7 +9,8 @@ review protocol and scores are in `docs/CHARACTER_REVIEW.md`.
 | `creature.glb` + `creature.rig.json` | `build_creature.py` (+ `creature_poses.py`, `zila_common.py`) | body+clothes ≤12k, hair ≤6k tris, ≤3 MB | Zilá's creature: 1.86 m, permanent neck/head fold, rotten nightgown, rotten black scarf, seed rosary, wet white hair cards, long dark nails, left leg shorter. Actions `stand_fold` (default), `ceiling`, `roof`, `floor`, `bridge`. |
 | `lucia.glb` + `lucia.rig.json` | `build_lucia.py` (+ `retarget.py`) | ≤15k tris, ≤3 MB | Lúcia, 39 y: clips `idle`, `walk`, `run` (UAL1 CC0, retargeted), plus `sit_ground` and `lie_back` (procedural). |
 | `miro.glb` + `miro.rig.json` | `build_miro.py` | ≤10k tris, ≤2 MB | Miro's corpse: the bind pose is the corpse pose (eyes open, hand on chest). Also has a static `cot` node. |
-| `hands.glb` + `hands.rig.json` | `build_hands.py` | ≤6k tris, ≤1 MB | First-person arms. Nodes `arms_sweater` and `arms_bare`; the right hand grips a Ø38 mm flashlight, and the empty `flashlight_socket` points its -Z along the beam. |
+| `miro_seated.glb` + `miro_seated.rig.json` | `VZ_MIRO=seated build_miro.py` | ≤10k tris, ≤2 MB | Miro alive (Act 1): the bind pose is seated on the guard-hut chair (seat top 0.47 m), head down and turned away, faded navy cap. The game adds breathing and slow head turns. |
+| `hands.glb` + `hands.rig.json` | `build_hands.py` | ≤6k tris, ≤1 MB | First-person arms. Nodes `arms_sweater` and `arms_bare`; the right hand grips a Ø38 mm flashlight. The socket empty is pruned by the compressor, so `hands.rig.json` carries `grip_cam`/`beam_cam` (camera space) and the game fits them onto its own flashlight. The game shows only the right hand. |
 | `zila_photo.webp` | `build_zila_photo.py` + `halftone.py` | 512×640 | Halftone newspaper clipping from July 1994 showing Zilá alive. |
 
 ## Requirements
@@ -37,6 +38,7 @@ cd tools/chars
 $BL -b -P build_creature.py                  # VZ_FROM=2|3|4 resumes from .build/creature_stage<N-1>.blend
 $BL -b -P build_lucia.py                     # VZ_FROM=2|3 likewise
 $BL -b -P build_miro.py
+VZ_MIRO=seated $BL -b -P build_miro.py      # miro_seated (alive, Act 1)
 $BL -b -P build_hands.py
 $BL -b -P build_zila_photo.py                # writes public/models/zila_photo.webp directly (VZ_SAMPLES=64)
 
@@ -44,6 +46,7 @@ $BL -b -P build_zila_photo.py                # writes public/models/zila_photo.w
 ./compress.sh .build/creature_raw.glb ../../public/models/creature.glb 1024
 ./compress.sh .build/lucia_raw.glb    ../../public/models/lucia.glb 1024
 ./compress.sh .build/miro_raw.glb     ../../public/models/miro.glb 1024
+./compress.sh .build/miro_seated_raw.glb ../../public/models/miro_seated.glb 1024
 ./compress.sh .build/hands_raw.glb    ../../public/models/hands.glb 1024
 ```
 
@@ -58,12 +61,16 @@ Render the `*_raw.glb` files. Blender's importer cannot read meshopt.
 $BL -b --factory-startup -P render_review.py -- .build/creature_raw.glb creature .build/creature_views.json stand_fold 1 32
 $BL -b --factory-startup -P render_review.py -- .build/lucia_raw.glb lucia .build/lucia_views.json idle 1 32
 $BL -b --factory-startup -P render_review.py -- .build/miro_raw.glb miro .build/miro_views.json - 1 32
+$BL -b --factory-startup -P render_review.py -- .build/miro_seated_raw.glb miro_seated .build/miro_seated_views.json - 1 32
 $BL -b --factory-startup -P render_hands.py  -- .build/hands_raw.glb 16
 $BL -b --factory-startup -P render_clips.py  -- .build/lucia_raw.glb lucia idle,walk,run,sit_ground,lie_back 4
 $BL -b -P creature_silhouettes.py            # 4 postures in silhouette + read-at-distance strip
 ```
 
 `render_review.py` writes `<name>_{front,side,back,face,hands}_{neutral,game}.png` at 1024 px plus `<name>_sheet.png`.
+Only the sheets, the silhouettes and the in-game captures are kept in the repository (see `docs/CHARACTER_REVIEW.md`);
+delete the single shots after a render. In-game captures: `node tools/qa/chars.mjs <url> <outdir> <poses.json>`
+(each pose is a JS snippet; `__qa.aim(object, {dist, az, ty, eye})` frames a character).
 "neutral" is a 3-point studio light on a grey floor. "game" is a near-black night with a cold moon rim and a warm
 flashlight cone from the camera on dark wet ground. `VZ_ONLY=<tag>` renders a single shot.
 

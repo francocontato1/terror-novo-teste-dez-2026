@@ -6,6 +6,11 @@ forehead/eye wrinkles (old male skin), three-day white stubble, nicotine-yellowe
 sclera, red capillaries on the nose; short grey hair; light-blue short-sleeved work shirt (polo, recoloured), brown
 trousers, cracked leather boots.  Skinned on the MPFB game_engine skeleton with the corpse pose AS the bind pose
 (so it renders correctly with or without the skeleton); the cot is a separate static node 'cot'.
+
+VZ_MIRO=seated builds public/models/miro_seated.glb instead: the same man ALIVE in Act 1, seated on the guard-hut chair
+(seat top 0.47 m), slumped, head a little down and turned away (he never holds Marta's gaze), forearms on the thighs,
+faded cap (boné) on, mouth closed, no pallor, wet eyes.  Bind pose = seated pose (no cot).  The runtime adds breathing and
+slow head turns (src/game/actors.ts).
 """
 import bpy, bmesh, sys, os, math, random, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,7 +18,9 @@ import vzlib as V, vzparts as P, vzhuman as H
 from mathutils import Vector, Matrix, Quaternion
 
 B = V.BUILD
-TEX = os.path.join(B, 'miro'); os.makedirs(TEX, exist_ok=True)
+SEATED = os.environ.get('VZ_MIRO', '') == 'seated'
+NAME = 'miro_seated' if SEATED else 'miro'
+TEX = os.path.join(B, NAME); os.makedirs(TEX, exist_ok=True)
 OUT = os.path.join(V.REPO, 'public', 'models')
 U = V.MPFB_USER
 
@@ -22,7 +29,7 @@ SPEC = dict(name='miro', height=1.72,
                        "race": {"african": 0.42, "caucasian": 0.53, "asian": 0.05}},
             targets=[("stomach-pregnant-incr", 0.55), ("l-eye-bag-incr", 0.6), ("r-eye-bag-incr", 0.6), ("nose-scale-horiz-incr", 0.35),
                      ("nose-point-width-incr", 0.4), ("nose-flaring-incr", 0.3), ("l-cheek-trans-down", 0.3), ("r-cheek-trans-down", 0.3),
-                     ("mouth-angles-down", 0.3), ("neck-scale-horiz-incr", 0.2), (V.unit_target('mouth-open'), 0.22)],
+                     ("mouth-angles-down", 0.3), ("neck-scale-horiz-incr", 0.2), (V.unit_target('mouth-open'), 0.03 if SEATED else 0.22)],
             eyes="high-poly/high-poly.mhclo", eyebrows="eyebrow001/eyebrow001.mhclo", eyelashes="eyelashes01/eyelashes01.mhclo",
             teeth="teeth_base/teeth_base.mhclo",
             clothes=['namuhekam_male_polo_shirt/namuhekam_male_polo_shirt.mhclo', 'toigo_wool_pants/toigo_wool_pants.mhclo',
@@ -72,23 +79,23 @@ P.skin_rigid(hair, rig, 'head')
 H.tex('blend', os.path.join(TEX, 'skin_mix.png'), os.path.join(U, 'skins/old_caucasian_male/old_lightskinned_male_diffuse.png'),
       os.path.join(U, 'skins/middleage_african_male/middleage_darkskinned_male_diffuse.png'), '0.45')
 H.tex('grade', os.path.join(TEX, 'skin_mix.png'), os.path.join(TEX, 'skin_src'),
-      json.dumps(dict(sat=0.78, val=0.95, hue_shift=0.005, detail=2.6, nstrength=3.4, base_rough=0.55, dehair=True,
-                      pallor=0.22, pallor_col=[0.95, 1.0, 1.04], pallor_lift=0.95)))
+      json.dumps(dict(sat=0.78 if not SEATED else 0.86, val=0.95, hue_shift=0.005, detail=2.6, nstrength=3.4, base_rough=0.55, dehair=True,
+                      pallor=0.03 if SEATED else 0.22, pallor_col=[0.95, 1.0, 1.04], pallor_lift=0.95)))
 H.tex('eye', os.path.join(U, 'eyes/materials/brown_eye.png'), os.path.join(TEX, 'eyes.png'),
       json.dumps(dict(iris_tint=[0.6, 0.45, 0.32], sclera=[0.93, 0.85, 0.66], size=512)))
 H.tex('recolor', os.path.join(U, 'teeth/teeth_base/teeth.png'), os.path.join(TEX, 'teeth.png'),
       json.dumps(dict(sat=0.7, val=0.75, tint=[1.0, 0.9, 0.72], size=256)))
 H.tex('recolor', os.path.join(U, 'eyebrows/eyebrow001/eyebrow001.png'), os.path.join(TEX, 'brows.png'),
-      json.dumps(dict(sat=0.0, val=0.0, lift=0.55, size=256)))
+      json.dumps(dict(sat=0.0, val=0.0, lift=0.36, size=256)))
 H.tex('recolor', os.path.join(U, 'eyelashes/eyelashes01/eyelashes01.png'), os.path.join(TEX, 'lashes.png'),
       json.dumps(dict(sat=0.0, val=0.3, lift=0.15, alpha_mul=0.7, size=256)))
 H.tex('curly', os.path.join(TEX, 'hair.png'), json.dumps(dict(color=[0.42, 0.41, 0.39], n=900, amp=[0.5, 1.5], wl=[30, 60],
                                                               length=[25, 60], per=[3, 6], spread=0.25, var=[0.5, 1.4],
                                                               normal_strength=2.5)))
 H.tex('recolor', os.path.join(U, 'clothes/namuhekam_male_polo_shirt/Polo_Base_Color.png'), os.path.join(TEX, 'shirt_src.png'),
-      json.dumps(dict(sat=0.0, val=1.0, tint=[0.62, 0.74, 0.86], size=1024)))
+      json.dumps(dict(sat=0.0, val=0.84, tint=[0.62, 0.74, 0.86], size=1024)))   # review: read white under the lamp
 H.tex('recolor', os.path.join(U, 'clothes/toigo_wool_pants/Pants_wool.png'), os.path.join(TEX, 'pants_src.png'),
-      json.dumps(dict(sat=0.0, val=1.0, tint=[0.55, 0.40, 0.27], gamma=0.8, size=512)))
+      json.dumps(dict(sat=0.0, val=0.58, tint=[0.55, 0.40, 0.27], gamma=0.8, size=512)))   # review: read as bare skin under the flashlight
 H.tex('recolor', os.path.join(U, 'clothes/toigo_ankle_boots_male/BootsAnkleM.png'), os.path.join(TEX, 'boots_src.png'),
       json.dumps(dict(sat=0.5, val=0.5, tint=[1.0, 0.8, 0.6], size=512)))
 
@@ -133,9 +140,9 @@ def skin_color(nt, o):
     st = H.attr(nt, 'm_stub'); mo = H.attr(nt, 'm_mous'); no = H.attr(nt, 'm_nose'); lp = H.attr(nt, 'm_lips'); ol = H.attr(nt, 'm_olheira')
     c = P.mix(nt, t.outputs['Color'], (0.24, 0.10, 0.09, 1), P.math_node(nt, 'MULTIPLY', no, 0.35))       # capillaries
     c = P.mix(nt, c, (0.12, 0.08, 0.08, 1), P.math_node(nt, 'MULTIPLY', ol, 0.35))
-    c = P.mix(nt, c, (0.30, 0.22, 0.23, 1), P.math_node(nt, 'MULTIPLY', lp, 0.55))                        # bloodless lips
+    c = P.mix(nt, c, (0.36, 0.20, 0.18, 1) if SEATED else (0.30, 0.22, 0.23, 1), P.math_node(nt, 'MULTIPLY', lp, 0.45 if SEATED else 0.55))   # lips (bloodless when dead)
     hairs = P.ramp(nt, P.noise(nt, 2600, 2, 0.5, coord=pos), [(0.56, (0, 0, 0)), (0.64, (1, 1, 1))])
-    c = P.mix(nt, c, (0.42, 0.41, 0.39, 1), P.math_node(nt, 'MULTIPLY', P.math_node(nt, 'MULTIPLY', st, hairs), 0.6))
+    c = P.mix(nt, c, (0.36, 0.35, 0.33, 1), P.math_node(nt, 'MULTIPLY', P.math_node(nt, 'MULTIPLY', st, hairs), 0.38))
     c = P.mix(nt, c, (0.12, 0.11, 0.10, 1), P.math_node(nt, 'MULTIPLY', st, 0.18))                        # shadow of stubble
     mh = P.ramp(nt, P.noise(nt, 1800, 2, 0.5, coord=pos), [(0.38, (0, 0, 0)), (0.5, (1, 1, 1))])
     c = P.mix(nt, c, (0.50, 0.45, 0.33, 1), P.math_node(nt, 'MULTIPLY', P.math_node(nt, 'MULTIPLY', mo, mh), 0.95))   # nicotine moustache
@@ -189,8 +196,9 @@ V.assign_material(shirt, V.pbr_material('miro_shirt', base=os.path.join(TEX, 'sh
 V.assign_material(pants, V.pbr_material('miro_pants', base=os.path.join(TEX, 'pants_base.png'), rough_value=0.8, spec=0.35))
 V.assign_material(boots, V.pbr_material('miro_boots', base=os.path.join(TEX, 'boots_base.png'), rough_value=0.55))
 m_eye = H.glossy_eye_material('miro_eyes', os.path.join(TEX, 'eyes.png'))
-m_eye.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value = 0.35     # dead: drying, duller
-m_eye.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value = 0.15
+if not SEATED:
+    m_eye.node_tree.nodes['Principled BSDF'].inputs['Coat Weight'].default_value = 0.35     # dead: drying, duller
+    m_eye.node_tree.nodes['Principled BSDF'].inputs['Coat Roughness'].default_value = 0.15
 V.assign_material(eyes, m_eye)
 V.assign_material(teeth, V.pbr_material('miro_teeth', base=os.path.join(TEX, 'teeth.png'), rough_value=0.35))
 V.assign_material(brows, V.pbr_material('miro_brows', base=os.path.join(TEX, 'brows.png'), alpha_from_base=True, blend='CLIP', rough_value=0.7))
@@ -201,6 +209,128 @@ for o in (brows, lashes):
 for o in (body, eyes, teeth, shirt, pants, boots, hair):
     for f in o.data.polygons:
         f.use_smooth = True
+
+# ---------------------------------------------------------------- ALIVE variant (Act 1): seated, cap, no cot
+if SEATED:
+    # faded cotton cap (boné): a dome shell fitted to the skull + a curved brim; rigid on 'head'
+    def cap_bottom(az):
+        c = math.cos(az)
+        return 4.0 + 16.0 * max(0.0, c) ** 1.5 - 6.0 * max(0.0, -c)
+    cap = H.curly_bob(body, C, cap_bottom, naz=32, nrows=7, volume=0.0075, flare=0.0, name='cap', lump=(0.0, 0.0),
+                      uv_tiles=(1.0, 1.0))
+    cap.name = 'cap'; cap.data.name = 'cap'
+    bm_ = bmesh.new(); bm_.from_mesh(cap.data); bm_.verts.ensure_lookup_table()
+    uvl = bm_.loops.layers.uv.verify()
+    rim = sorted([v for v in bm_.verts if v.is_boundary], key=lambda v: math.atan2(v.co.x - C.x, -(v.co.y - C.y)))
+    front = [v for v in rim if math.cos(math.atan2(v.co.x - C.x, -(v.co.y - C.y))) > 0.62]
+    outer = []
+    for v in front:
+        az = math.atan2(v.co.x - C.x, -(v.co.y - C.y))
+        k = max(0.0, (math.cos(az) - 0.62) / 0.38) ** 0.5
+        h = (Vector((v.co.x - C.x, v.co.y - C.y, 0)).normalized() * 0.5 + Vector((0, -1, 0)) * 0.5).normalized()
+        o = v.co + h * (0.004 + 0.07 * k) + Vector((0, 0, -0.018 * k))
+        outer.append(bm_.verts.new(o))
+    for i in range(len(front) - 1):
+        f = bm_.faces.new((front[i], front[i + 1], outer[i + 1], outer[i]))
+        for lp in f.loops:
+            lp[uvl].uv = (0.5, 0.05)
+    # crown seams/button stay out: the texture carries the wear
+    bm_.to_mesh(cap.data); bm_.free()
+    for p_ in cap.data.polygons:
+        p_.use_smooth = True
+    P.skin_rigid(cap, rig, 'head')
+
+    def cap_color(nt, o):
+        pos = P.position(nt)
+        base = P.mix(nt, (0.035, 0.045, 0.062, 1), (0.075, 0.08, 0.085, 1), P.noise(nt, 18, 4, 0.6, coord=pos))   # sun-faded navy
+        sweat = P.ramp(nt, P.noise(nt, 5, 3, 0.6, coord=pos), [(0.5, (1, 1, 1)), (0.75, (0.72, 0.66, 0.58))])
+        weave = P.ramp(nt, P.noise(nt, 900, 1, 0.5, coord=pos), [(0.4, (0.9, 0.9, 0.9)), (0.6, (1, 1, 1))])
+        return P.mix(nt, P.mix(nt, base, sweat, 1.0, 'MULTIPLY'), weave, 1.0, 'MULTIPLY')
+    P.bake_emit([cap], cap_color, os.path.join(TEX, 'cap.png'), 256, uv_out='UVMap')
+    V.assign_material(cap, V.pbr_material('miro_cap', base=os.path.join(TEX, 'cap.png'), rough_value=0.9, spec=0.25))
+    cap.data.materials[0].use_backface_culling = False
+
+    # seated pose (chair seat top 0.47 m above the floor; feet flat on the floor; character faces -Y in Blender)
+    SEAT = 0.47
+    P.reset_pose(rig)
+    rootb = rig.pose.bones['Root']
+
+    def move_root(dz=0.0, dy=0.0):
+        rootb.location = rootb.location + rig.data.bones['Root'].matrix_local.to_3x3().inverted() @ Vector((0, dy, dz)); P.upd()
+
+    H.bend(rig, 'pelvis', -3)                      # pelvis rolled back a little (slouch)
+    H.bend(rig, 'spine_01', 4); H.bend(rig, 'spine_02', 6); H.bend(rig, 'spine_03', 6)
+    H.bend(rig, 'neck_01', 6); H.bend(rig, 'head', 13)                       # head down: tired, not facing anyone
+    P.rot_world(rig, 'head', Vector((0, 0, 1)), -14)                          # turned a little to his right (towards the dark)
+    P.rot_world(rig, 'neck_01', Vector((0, 0, 1)), -6)
+
+    def pose_legs():
+        for s, sx in (('l', 1), ('r', -1)):
+            hip = P.world_matrix(rig, 'thigh_' + s).translation
+            ankle = Vector((hip.x + sx * 0.05, hip.y - 0.47, 0.085))
+            H.two_bone(rig, 'thigh_' + s, 'calf_' + s, ankle, (sx * 0.15, -1.0, 0.6))
+            P.aim(rig, 'foot_' + s, (sx * 0.1, -1.0, -0.42))
+            P.aim(rig, 'ball_' + s, (sx * 0.1, -1.0, -0.03))
+
+    for it in range(7):
+        pose_legs()
+        # seat contact: lowest point of the trousers behind the knees
+        dg = bpy.context.evaluated_depsgraph_get(); e = pants.evaluated_get(dg); m = e.to_mesh()
+        knee_y = P.world_matrix(rig, 'calf_l').translation.y
+        zs = [(e.matrix_world @ v.co).z for v in m.vertices if (e.matrix_world @ v.co).y > knee_y + 0.12]
+        e.to_mesh_clear()
+        dz = SEAT - min(zs)
+        print('[miro seated] iter', it, 'seat contact', min(zs), 'dz', dz)
+        move_root(dz=dz)
+    pose_legs()
+    # forearms resting on the thighs, hands loose over the knees
+    for s, sx in (('l', 1), ('r', -1)):
+        hip = P.world_matrix(rig, 'thigh_' + s).translation
+        knee = P.world_matrix(rig, 'calf_' + s).translation
+        tgt = hip.lerp(knee, 0.78) + Vector((-sx * 0.035, 0, 0.085))
+        for it in range(3):
+            H.two_bone(rig, 'upperarm_' + s, 'lowerarm_' + s, tgt, (sx * 0.6, 0.8, -0.2))
+        P.aim(rig, 'hand_' + s, (-sx * 0.25, -1.0, -0.55), up=(sx * 0.2, 0, -1), up_axis=2)
+        H.curl(rig, s, (22, 30, 22), (8, 10, 10))
+    meshes = [body, shirt, pants, boots, eyes, teeth, brows, lashes, hair, cap]
+    P.apply_pose_to_meshes_and_rest(rig)
+    lo, hi = P.bbox_eval(meshes)
+    print('[miro seated] bbox', lo, hi)
+    EYE_MID = sum(H.eye_centres(eyes), Vector()) / 2
+    HAND_R = P.world_matrix(rig, 'middle_01_r').translation
+    for o in meshes:
+        for g in list(o.vertex_groups):
+            if g.name not in rig.data.bones:
+                o.vertex_groups.remove(g)
+        V.limit_weights(o, 4)
+        for an in ('sharp_edge', 'sharp_face'):
+            if an in o.data.attributes:
+                o.data.attributes.remove(o.data.attributes[an])
+    skinned = V.join([body, eyes, teeth, brows, lashes, hair], 'miro_body')
+    clothes = V.join([shirt, pants, boots, cap], 'miro_clothes')
+    tri = {o.name: H.tris(o) for o in (skinned, clothes)}
+    print('[miro seated] final tris', tri, sum(tri.values()))
+    json.dump(dict(face=dict(target=list(EYE_MID + Vector((0.0, -0.03, 0.0))), dir=[-0.35, -1.0, 0.1], dist=0.6),
+                   hands=[dict(target=list(HAND_R), dir=[-0.3, -1.0, 0.5], dist=0.5)], turntable_yaw0=0),
+              open(os.path.join(B, 'miro_seated_views.json'), 'w'))
+    V.save_blend('miro_seated_final')
+    raw = os.path.join(B, 'miro_seated_raw.glb')
+    bpy.ops.object.select_all(action='DESELECT')
+    for o in (skinned, clothes, rig):
+        o.select_set(True)
+    bpy.ops.export_scene.gltf(filepath=raw, export_format='GLB', use_selection=True, export_yup=True, export_apply=False,
+                              export_skins=True, export_animations=False, export_def_bones=False, export_morph=False,
+                              export_texcoords=True, export_normals=True, export_tangents=False, export_materials='EXPORT',
+                              export_image_format='AUTO', export_extras=False, export_rest_position_armature=True)
+    print('[miro seated] raw', os.path.getsize(raw))
+    rm = H.rigmap('miro_seated.glb', rig, 1.72, extra=dict(
+        rest_pose='SEATED POSE is the bind pose: on a chair whose seat top is 0.47 m above the floor (origin = floor under '
+                  'the pelvis), forearms on the thighs, head down and turned to his right, cap on, eyes open, mouth closed',
+        triangles=tri, nodes={'miro_body': 'skin, eyes, teeth, brows, lashes, hair', 'miro_clothes': 'shirt, trousers, boots, cap'},
+        notes='Alive Miro (Act 1, guard hut). No clips: the runtime adds breathing and slow head turns on neck_01/head.'))
+    json.dump(rm, open(os.path.join(OUT, 'miro_seated.rig.json'), 'w'), indent=2, ensure_ascii=False)
+    print('[miro seated] done')
+    sys.exit(0)
 
 # ---------------------------------------------------------------- corpse pose
 P.reset_pose(rig)

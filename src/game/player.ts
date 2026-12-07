@@ -17,6 +17,8 @@ export class Player {
   flashlight: THREE.SpotLight;
   flashTarget = new THREE.Object3D();
   flashModel: THREE.Group;
+  /** mãos em primeira pessoa (hands.glb, carregadas depois); null = só a lanterna */
+  handsModel: { root: THREE.Object3D; setBare(b: boolean): void } | null = null;
   lookYaw = 0;
   lookPitch = 0;
   private ph: Physics;
@@ -93,6 +95,14 @@ export class Player {
     this.flashlight.map = makeCookie();
     this.camera.add(this.flashlight, this.flashTarget);
     this.lastSafePos.set(x, y, z);
+  }
+
+  /** ponto do eixo do cabo da lanterna onde a mão direita fecha (espaço do grupo `hands`) */
+  get gripPoint(): THREE.Vector3 { return this.flashModel.position.clone().add(new THREE.Vector3(0, 0, -0.025)); } // no recartilhado do corpo
+  setHandsModel(h: { root: THREE.Object3D; setBare(b: boolean): void }): void {
+    if (this.handsModel) this.hands.remove(this.handsModel.root);
+    this.handsModel = h;
+    this.hands.add(h.root);
   }
 
   setShadowRes(n: number): void { this.flashlight.shadow.mapSize.set(n, n); }

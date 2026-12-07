@@ -12,7 +12,7 @@ import * as THREE from 'three/webgpu';
 import type { Game } from './Game';
 import { Cancelled } from './types';
 import { isTouch } from '../core/settings';
-import { loadActor, type Actor } from './actors';
+import { loadActor, mountCorpse, type Actor } from './actors';
 import type { CreatureState } from './creature';
 import type { Handle } from '../core/audio';
 import type { NotebookEntry } from '../ui/hud';
@@ -263,10 +263,13 @@ export class Story {
 
   private async loadActors(): Promise<void> {
     const base = this.g.opts.base;
-    const [lu, mi] = await Promise.all([loadActor('lucia', base), loadActor('miro', base)]);
+    const [lu, mi, md] = await Promise.all([loadActor('lucia', base), loadActor('miro', base), loadActor('miro_dead', base)]);
     this.lucia = lu; this.miro = mi;
     this.g.level.props.lucia?.add(lu.root);
     this.g.level.props.miro?.add(mi.root);
+    // o corpo do Miro (GLB) substitui o boneco procedural no catre do quartinho
+    const P = this.g.level.points;
+    if (!md.isFallback && this.deadMiro && P.miro_body) mountCorpse(md, this.deadMiro, P.miro_body, P.miro_body_head);
     this.applyActors();
   }
 
@@ -290,7 +293,7 @@ export class Story {
       if (resumed) r.bg(async () => {
         await r.wait(2.5);
         const ot = g.flags.objT, og = g.flags.objG;
-        if (typeof ot === 'string' && typeof og === 'string') g.objective(ot, og);
+        if (typeof ot === 'string' && ot && typeof og === 'string') g.objective(ot, og);
       });
       r.hintLoop();
       for (; i < ORDER.length; i++) {
@@ -403,7 +406,10 @@ export class Story {
     const g = this.g, b = this.base;
     const fog = g.scene.fog as THREE.FogExp2;
     const bg = g.scene.background as THREE.Color;
-    g.sky.visible = kind !== 'day';
+    // a cúpula (estrelas e o disco da lua) cobre todo o fundo: só a noite limpa a mostra. Na tempestade ("nuvens fecham a
+    // lua", STORY §6 Ato 3) e na aurora de chuva fina vale a cor de fundo abaixo — antes as estrelas e a lua cheia
+    // continuavam no céu durante a chuva toda
+    g.sky.visible = kind === 'night';
     if (kind === 'night') {
       bg.copy(b.bg); fog.color.copy(b.fog); fog.density = b.dens;
       g.moon.color.copy(b.moon); g.moonSkyI = b.moonI;
@@ -439,6 +445,10 @@ export class Story {
     const ms = g.level.props.miro;
     if (ms) ms.visible = !f.miro_gone;
     if (this.deadMiro) this.deadMiro.visible = !!f.miro_gone;
+    // a partir do oratório de pedra Marta deu o moletom à Lu: antebraços nus (CHARACTERS.md §1)
+    g.player.handsModel?.setBare(!!f.lu_rest);
+    // Lúcia: deitada (paralisia) no sótão; sentada abraçando os joelhos no oratório
+    this.lucia?.play(f.lu_rest && !f.up ? 'sit_ground' : 'lie_back', 0.4);
     const ls = g.level.props.lucia;
     if (ls && this.luciaHome) {
       if (f.lu_rest && !f.up) {
@@ -901,7 +911,7 @@ class Run {
     // casa de Zilá, por fora
     this.act('notice', this.P('zila_door').add(V(0, 1.4, 0)), 'Ler o aviso', () => this.read(DOC.notice), { reach: 2.6 });
     this.act('crowbar', this.propPos('crowbar', 'zila_crowbar', 0.05), 'Olhar o pé de cabra', () => {
-      this.think('Um pé de cabra no barro. As tábuas da janela arrancadas de dentro pra fora não. De fora pra dentro. A Lu.', 5);
+      this.think('Um pé de cabra no barro. As tábuas da janela não foram arrancadas de dentro pra fora. Foi de fora pra dentro. A Lu.', 5);
     }, { reach: 2.0 });
     this.act('jb', this.P('joao_batista').add(V(0, 0.8, 0)), 'Ler a lápide', () => this.read(DOC.jb), { reach: 2.4 });
     this.act('lu_flash', this.propPos('lucia_flashlight', 'tower_flashlight', 0.08), () => (this.f('lu_flash') ? null : 'Pegar a lanterna da Lu'), () => this.luciaFlashlight(), { reach: 2.0 });
@@ -2087,7 +2097,9 @@ class Run {
       if (indoorStage && still > 3.6) this.scriptedCatch('Fica no barro.');
       if (s < sMax - 2.0 && c.pos.distanceTo(p.headPos) < 2.6) this.scriptedCatch('Fica no barro.');
       if (!indoorStage) {
-        if (hdist(pp, eave) < 2.3) linger += dt; else linger = 0;
+        // (no retorno ao checkpoint da janela ela nasce a 1,5 m da beira, com a tela ainda saindo do preto: sem a
+        // carência, ficar 2,5 s ali já era captura — antes de a jogadora conseguir ver onde está)
+        if (hdist(pp, eave) < 2.3 && g.t - t0 > 1.8) linger += dt; else linger = 0;
         if (linger > 2.5 || (still > 5 && hdist(pp, eave) < 6)) this.scriptedCatch('Fica no barro.');
       }
     }
@@ -2301,6 +2313,8 @@ class Run {
   private async aurora(res: boolean): Promise<void> {
     const g = this.g, p = g.player;
     this.set('dawn');
+    // o objetivo salvo é o do clímax ("A cova do lado do menino"): sem limpar, o retorno o mostrava sobre o fade da aurora
+    this.set('objT', ''); this.set('objG', '');
     this.s.setSky('dawn');
     g.setRain(0.22);
     g.lightningAuto = false;
@@ -2352,6 +2366,8 @@ class Run {
   // ------------------------------------------------------------------ EPÍLOGO
   private async epilogue(_res: boolean): Promise<void> {
     const g = this.g, p = g.player, s = this.s;
+    // sem objetivo no epílogo (o retorno mostrava "Subir a estrada velha" sobre os cartões de fevereiro de 2025)
+    this.set('objT', ''); this.set('objG', '');
     g.rc.post.black.value = 1;
     g.setRain(0);
     g.lightningAuto = false;

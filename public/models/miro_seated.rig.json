@@ -1,0 +1,52 @@
+{
+  "model": "miro_seated.glb",
+  "up": "+Y",
+  "forward": "+Z",
+  "rest_height_m": 1.72,
+  "skeleton": "MPFB2 game_engine",
+  "bones": {
+    "root": "Root",
+    "hips": "pelvis",
+    "spine": "spine_01",
+    "spine2": "spine_02",
+    "chest": "spine_03",
+    "neck": "neck_01",
+    "head": "head",
+    "shoulder_l": "clavicle_l",
+    "shoulder_r": "clavicle_r",
+    "upperarm_l": "upperarm_l",
+    "upperarm_r": "upperarm_r",
+    "forearm_l": "lowerarm_l",
+    "forearm_r": "lowerarm_r",
+    "hand_l": "hand_l",
+    "hand_r": "hand_r",
+    "thigh_l": "thigh_l",
+    "thigh_r": "thigh_r",
+    "shin_l": "calf_l",
+    "shin_r": "calf_r",
+    "foot_l": "foot_l",
+    "foot_r": "foot_r",
+    "toe_l": "ball_l",
+    "toe_r": "ball_r",
+    "thumb_l": "thumb_01_l",
+    "index_l": "index_01_l",
+    "middle_l": "middle_01_l",
+    "ring_l": "ring_01_l",
+    "pinky_l": "pinky_01_l",
+    "thumb_r": "thumb_01_r",
+    "index_r": "index_01_r",
+    "middle_r": "middle_01_r",
+    "ring_r": "ring_01_r",
+    "pinky_r": "pinky_01_r"
+  },
+  "rest_pose": "SEATED POSE is the bind pose: on a chair whose seat top is 0.47 m above the floor (origin = floor under the pelvis), forearms on the thighs, head down and turned to his right, cap on, eyes open, mouth closed",
+  "triangles": {
+    "miro_body": 6564,
+    "miro_clothes": 3111
+  },
+  "nodes": {
+    "miro_body": "skin, eyes, teeth, brows, lashes, hair",
+    "miro_clothes": "shirt, trousers, boots, cap"
+  },
+  "notes": "Alive Miro (Act 1, guard hut). No clips: the runtime adds breathing and slow head turns on neck_01/head."
+}

@@ -15,6 +15,7 @@ import { WATER_Y, WORLD } from '../world/terrain';
 import { buildLevel } from '../world/level';
 import { Creature } from './creature';
 import { Story } from './story';
+import { loadHands } from './actors';
 import { Cancelled, type HideSpot, type LevelData } from './types';
 import linesJson from '../content/lines.json';
 
@@ -172,6 +173,8 @@ export class Game {
     this.player.onFlashlightEmpty = () => { this.hud.showBattery(0, this.player.spareCells); };
     this.creature = new Creature(this);
     await this.creature.load();
+    const hands = await loadHands(this.opts.base, this.player.gripPoint);
+    if (hands) this.player.setHandsModel(hands);
     progress(0.9);
     this.story = new Story(this);
     this.rc.setScene(this.scene, this.player.camera);

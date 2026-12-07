@@ -27,7 +27,7 @@ export function buildTitle(ui: HTMLElement, cb: TitleCallbacks): { root: HTMLEle
       <button data-a="credits">Créditos</button>
     </nav>
     <p class="warn">Melhor com fones de ouvido, no escuro. Contém tensão constante, sustos, morte (sem violência explícita) e o tema da morte de um bebê.</p>
-    <div class="foot">versão 1.0 · 2026<br>software livre · assets CC0 / CC-BY</div>`;
+    <div class="foot">versão 1.0 · 2026<br>software livre · recursos CC0 / OFL</div>`;
   ui.appendChild(root);
   const btnC = root.querySelector('[data-a=continue]') as HTMLButtonElement;
   const refresh = () => { btnC.disabled = !cb.hasSave(); btnC.classList.toggle('hidden', !cb.hasSave()); };
@@ -163,15 +163,24 @@ export function openCredits(ui: HTMLElement, onClose?: () => void): void {
   const p = el('div', { class: 'panel', role: 'dialog', 'aria-modal': 'true' });
   p.innerHTML = `<div class="box credits"><h2>Créditos</h2>
   <p><i>Vazante</i> — um jogo original. Personagens, história e lugares são ficção. Desterro não existe; as cidades que a água engoliu, sim.</p>
-  <h3>Software livre</h3>
-  <p>three.js (MIT) · Rapier (Apache-2.0) · three-mesh-bvh (MIT) · Vite (MIT) · Workbox (MIT) · Blender (GPL) · MPFB2 / MakeHuman (GPL-3, assets CC0) · gltf-transform (MIT)</p>
-  <h3>Texturas</h3>
-  <p>ambientCG — CC0 (Ground054, Ground109, Plaster007, RoofingTiles006, Planks037A, Planks040, Rust009, Metal064, Tiles139, Bricks113A, Concrete034, Fabric087).</p>
+  <p>Feito só com software livre e recursos gratuitos: nenhum serviço pago, nenhum teste grátis, nenhuma API paga.</p>
+  <h3>Bibliotecas</h3>
+  <p>three.js (MIT) · meshoptimizer (MIT, Arseny Kapoulkine) · Rapier (Apache-2.0, Dimforge) · Workbox (MIT) · Vite e vite-plugin-pwa (MIT)</p>
   <h3>Fontes tipográficas</h3>
-  <p>Spectral, IBM Plex Mono, Caveat — SIL Open Font License.</p>
-  <h3>Vozes e sons</h3>
-  <p>Vozes sintetizadas offline com modelos abertos (ver CREDITS.md no repositório). Nenhuma voz de pessoa real foi clonada. Efeitos e trilha: síntese procedural própria e gravações CC0 listadas em CREDITS.md.</p>
-  <p>Lista completa de fontes e licenças: <a href="https://github.com/francocontato1/terror-novo-teste-dez-2026/blob/claude/zen-allen-2dzrzi/CREDITS.md" target="_blank" rel="noopener">CREDITS.md</a></p>
+  <p>Spectral (Production Type) · IBM Plex Mono (IBM, Mike Abbink e Bold Monday) · Caveat (Pablo Impallari) — SIL Open Font License 1.1.</p>
+  <h3>Texturas</h3>
+  <p>ambientCG (Lennart Demes) — CC0: Ground054, Ground109, Plaster007, RoofingTiles006, Planks037A, Planks040, Rust009, Metal064, Tiles139, Bricks113A, Concrete034, Fabric087.</p>
+  <h3>Personagens</h3>
+  <p>Modelados por script no Blender (GPL) com MPFB2 / MakeHuman. Ativos CC0 de MakeHuman team, Margaret Toigo, Namuhekam e Mindfront. Animações: Universal Animation Library, Quaternius (CC0). Nenhum rosto ou corpo de pessoa real.</p>
+  <h3>Vozes</h3>
+  <p>100% sintéticas, geradas offline com Chatterbox (Resemble AI, MIT) e Kokoro-82M (hexgrad, Apache-2.0); legendas conferidas com faster-whisper (MIT). Nenhuma voz de pessoa real foi gravada ou clonada.</p>
+  <h3>Sons e música</h3>
+  <p>Síntese procedural feita para este jogo (Python, NumPy, SciPy). Nenhuma gravação ou amostra de terceiros.</p>
+  <h3>Ferramentas</h3>
+  <p>Blender (GPL) · MPFB2 (GPL-3, ativos CC0) · glTF-Transform (MIT) · FFmpeg (LGPL) · Python — usadas só na produção, não fazem parte do jogo.</p>
+  <h3>Licença</h3>
+  <p>Código original: MIT. História, textos, arte, sons e vozes originais: CC BY 4.0. Os itens de terceiros mantêm as licenças acima.</p>
+  <p>Lista completa de fontes, versões e licenças: <a href="https://github.com/francocontato1/terror-novo-teste-dez-2026/blob/HEAD/CREDITS.md" target="_blank" rel="noopener">CREDITS.md</a></p>
   <div class="actions"><button data-a="close">Voltar</button></div></div>`;
   ui.appendChild(p);
   p.querySelector('[data-a=close]')!.addEventListener('click', () => { p.remove(); onClose?.(); });

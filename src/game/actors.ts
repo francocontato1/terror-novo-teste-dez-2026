@@ -5,7 +5,9 @@ import * as THREE from 'three/webgpu';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 
-export type ActorName = 'lucia' | 'miro' | 'creature';
+/** 'miro' = vivo, sentado na guarita (Ato 1, miro_seated.glb); 'miro_dead' = o corpo no catre (Ato 2, miro.glb) */
+export type ActorName = 'lucia' | 'miro' | 'miro_dead' | 'creature';
+const FILE: Record<ActorName, string> = { lucia: 'lucia', miro: 'miro_seated', miro_dead: 'miro', creature: 'creature' };
 
 export interface Actor {
   root: THREE.Object3D;
@@ -850,8 +852,8 @@ loader.setMeshoptDecoder(MeshoptDecoder);
 export async function loadActor(name: ActorName, base: string): Promise<Actor> {
   try {
     const [gltf, rigJson] = await Promise.all([
-      loader.loadAsync(`${base}models/${name}.glb`),
-      fetch(`${base}models/${name}.rig.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null) as Promise<unknown>,
+      loader.loadAsync(`${base}models/${FILE[name]}.glb`),
+      fetch(`${base}models/${FILE[name]}.rig.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null) as Promise<unknown>,
     ]);
     const root = new THREE.Group();
     root.name = name;
@@ -883,11 +885,15 @@ export async function loadActor(name: ActorName, base: string): Promise<Actor> {
       m.material = Array.isArray(m.material) ? m.material.map(fix) : fix(m.material);
     });
     if (!meshes) throw new Error('GLB sem malhas');
-    // escala de sanidade (metros)
+    // escala de sanidade (metros) — só para arquivos sem rig.json: os nossos declaram a altura em metros, e a caixa de
+    // um corpo deitado/sentado (0,6–1,4 m) não é altura de gente (antes o Miro deitado virava um gigante de 2,8×)
     root.updateMatrixWorld(true);
-    const box = new THREE.Box3().setFromObject(root);
-    const hgt = box.max.y - box.min.y;
-    if (hgt > 0.01 && (hgt < 0.9 || hgt > 3.2)) root.scale.setScalar((name === 'creature' ? 2.0 : 1.7) / hgt);
+    const declared = rigJson && typeof (rigJson as { rest_height_m?: unknown }).rest_height_m === 'number';
+    if (!declared) {
+      const box = new THREE.Box3().setFromObject(root);
+      const hgt = box.max.y - box.min.y;
+      if (hgt > 0.01 && (hgt < 0.9 || hgt > 3.2)) root.scale.setScalar((name === 'creature' ? 2.0 : 1.7) / hgt);
+    }
     root.updateMatrixWorld(true);
     let map: Record<string, string> | null = null;
     if (rigJson && typeof rigJson === 'object') {
@@ -901,17 +907,139 @@ export async function loadActor(name: ActorName, base: string): Promise<Actor> {
       if (!actor.rig) throw new Error('esqueleto da criatura não reconhecido');
       return actor;
     }
+    // a pose de repouso (bind) dos nossos GLB já é a pose de cena: Miro sentado (vivo) e Miro no catre (morto)
+    const restPose = String((rigJson as { rest_pose?: unknown } | null)?.rest_pose ?? '');
+    if (name === 'miro_dead') {
+      if (!/^CORPSE/.test(restPose)) throw new Error('miro.glb sem a pose de cadáver');
+      const cot = root.getObjectByName('cot');
+      if (cot) cot.visible = false; // o quartinho já tem o catre do cenário
+      return actor;
+    }
+    if (name === 'miro' && /^SEATED/.test(restPose)) {
+      addSeatedIdle(actor);
+      return actor;
+    }
     const clipNames = Object.keys(actor.clips);
     if (clipNames.length) {
-      const want = name === 'miro' ? /sit|seat|idle/ : /ly|sleep|idle|blanket/;
+      // Lúcia: deitada no sótão por padrão (o roteiro troca para sit_ground no oratório)
+      const want = name === 'miro' ? /sit|seat|idle/ : /lie|ly|sleep|blanket|idle/;
       actor.play(clipNames.find((c) => want.test(c)) ?? clipNames[0], 0);
     } else if (actor.rig) {
       applyStaticPose(actor, name === 'miro' ? 'seated' : 'supine');
     } else throw new Error('sem clipes nem esqueleto reconhecido');
-    if (name === 'miro' && !root.getObjectByName('chair')) root.add(buildChair());
     return actor;
   } catch (e) {
     console.info(`[actors] ${name}: usando substituto procedural (${(e as Error)?.message ?? e})`);
     return name === 'creature' ? buildCreatureFallback() : name === 'lucia' ? buildLuciaFallback() : buildMiroFallback();
+  }
+}
+
+/**
+ * Miro vivo, sentado: sem clipes; respiração (peito/ombros) e a cabeça que vai devagar dos telhados para o chão — ele
+ * nunca sustenta o olhar (CHARACTERS.md §3). Rotações pequenas sobre a pose de repouso, no espaço local de cada osso.
+ */
+function addSeatedIdle(a: Actor): void {
+  const pick = (...n: string[]): THREE.Bone | undefined => n.map((k) => a.bones[k]).find(Boolean);
+  const chest = pick('spine_03', 'chest'), neck = pick('neck_01', 'neck1'), head = pick('head');
+  const clavL = pick('clavicle_l', 'clavL'), clavR = pick('clavicle_r', 'clavR');
+  const rest = new Map<THREE.Bone, THREE.Quaternion>();
+  for (const b of [chest, neck, head, clavL, clavR]) if (b) rest.set(b, b.quaternion.clone());
+  const q = new THREE.Quaternion(), e = new THREE.Euler();
+  let t = Math.random() * 10, yaw = 0, yawGoal = 0, pitch = 0, pitchGoal = 0, next = 2;
+  const set = (b: THREE.Bone | undefined, x: number, y: number, z = 0): void => {
+    if (!b) return;
+    b.quaternion.copy(rest.get(b)!).multiply(q.setFromEuler(e.set(x, y, z)));
+  };
+  const base = a.update.bind(a);
+  a.update = (dt: number): void => {
+    base(dt);
+    t += dt;
+    next -= dt;
+    if (next <= 0) {
+      // olha para o escuro dos telhados (vira para a esquerda dele e levanta um pouco) ou volta para o chão
+      const look = Math.random() < 0.45;
+      yawGoal = look ? 0.28 + Math.random() * 0.18 : -0.08 + Math.random() * 0.12;
+      pitchGoal = look ? -0.16 : 0.03 + Math.random() * 0.05;
+      next = look ? 2.5 + Math.random() * 2.5 : 4 + Math.random() * 5;
+    }
+    const k = 1 - Math.exp(-dt * 1.1);
+    yaw += (yawGoal - yaw) * k;
+    pitch += (pitchGoal - pitch) * k;
+    const br = Math.sin((t / 4.6) * Math.PI * 2); // ~13 respirações por minuto
+    set(chest, -0.018 * br, 0);
+    set(clavL, 0, 0, 0.012 * br);
+    set(clavR, 0, 0, -0.012 * br);
+    set(neck, pitch * 0.4 + 0.006 * br, yaw * 0.4);
+    set(head, pitch * 0.6, yaw * 0.6);
+  };
+}
+
+/**
+ * Corpo do Miro no catre do cenário: centraliza o corpo do GLB (pela lona do catre dele, escondida) sobre `body`,
+ * com a cabeça voltada para `head`. `holder` é o grupo que o roteiro liga/desliga (substitui o boneco procedural).
+ */
+export function mountCorpse(a: Actor, holder: THREE.Object3D, body: THREE.Vector3, head?: THREE.Vector3): void {
+  const cot = a.root.getObjectByName('cot');
+  a.root.updateMatrixWorld(true);
+  const c = new THREE.Vector3(0, 0.44, -0.93);
+  if (cot) { const bb = new THREE.Box3().setFromObject(cot); bb.getCenter(c); c.y = bb.max.y; }
+  for (const ch of [...holder.children]) holder.remove(ch);
+  const dir = head ? head.clone().sub(body).setY(0) : new THREE.Vector3(0, 0, -1);
+  if (dir.lengthSq() < 1e-6) dir.set(0, 0, -1);
+  const yaw = Math.atan2(-dir.x, -dir.z); // o -Z do GLB (cabeça) aponta para `dir`
+  const pivot = new THREE.Group();
+  pivot.name = 'miro_dead_glb';
+  pivot.rotation.y = yaw;
+  // `body` marca o colchão (~0,46 m); a lona do GLB fica em c.y: o corpo encosta 1 cm acima do colchão do cenário
+  a.root.position.set(-c.x, -c.y + 0.01, -c.z);
+  pivot.add(a.root);
+  holder.add(pivot);
+  holder.position.copy(body);
+}
+
+/**
+ * Mãos em primeira pessoa (hands.glb): só a direita (a da lanterna) — a esquerda, sem nada para fazer, flutuaria
+ * parada no quadro; o antebraço esquerdo é colapsado (escala 0). O punho é encaixado no cabo da lanterna do jogador:
+ * `grip` = ponto do eixo do cabo onde a mão fecha, eixo do facho = -Z (espaço do grupo das mãos da câmera).
+ * Devolve null se o arquivo faltar (o jogo segue só com a lanterna).
+ */
+export async function loadHands(base: string, grip: THREE.Vector3): Promise<{ root: THREE.Object3D; setBare(b: boolean): void } | null> {
+  try {
+    const [gltf, rig] = await Promise.all([
+      loader.loadAsync(`${base}models/hands.glb`),
+      fetch(`${base}models/hands.rig.json`).then((r) => (r.ok ? r.json() : null)).catch(() => null) as Promise<{ grip_cam?: number[]; beam_cam?: number[] } | null>,
+    ]);
+    const scene = gltf.scene as unknown as THREE.Object3D;
+    // ponto de pegada e eixo do facho no espaço da câmera do arquivo (build_hands.py → hands.rig.json)
+    const g0 = new THREE.Vector3().fromArray(rig?.grip_cam ?? [0.16, -0.125, -0.36]);
+    const a0 = new THREE.Vector3().fromArray(rig?.beam_cam ?? [-0.0994, 0.0497, -0.9938]).normalize();
+    const q = new THREE.Quaternion().setFromUnitVectors(a0, new THREE.Vector3(0, 0, -1));
+    const wrap = new THREE.Group();
+    wrap.name = 'fp_hands';
+    wrap.quaternion.copy(q);
+    wrap.position.copy(grip).sub(g0.clone().applyQuaternion(q));
+    wrap.add(scene);
+    scene.traverse((o) => {
+      const m = o as THREE.Mesh;
+      if (!m.isMesh) return;
+      m.castShadow = false; m.receiveShadow = false;
+      m.frustumCulled = false;
+      const mt = m.material as THREE.MeshStandardMaterial;
+      if (!mt?.isMeshStandardMaterial) return;
+      mt.envMapIntensity = 0;
+      // a mão fica atrás da lente (fora do facho) e recebe só o céu: o albedo claro do retrato de estúdio "acendia"
+      // a mão no escuro. Pele parda mais escura e menos brilhante, como pede a ficha (pardo claro, pele ressecada).
+      if (/skin/.test(mt.name)) { mt.color.setRGB(0.66, 0.55, 0.47); mt.roughness = Math.max(mt.roughness, 0.75); }
+      if (/hoodie|sleeve/.test(mt.name)) mt.color.setRGB(0.8, 0.8, 0.82);
+    });
+    const la = scene.getObjectByName('lowerarm_l');
+    if (la) la.scale.setScalar(0.0001);
+    const bare = scene.getObjectByName('arms_bare'), sweater = scene.getObjectByName('arms_sweater');
+    const setBare = (b: boolean): void => { if (bare) bare.visible = b; if (sweater) sweater.visible = !b; };
+    setBare(false);
+    return { root: wrap, setBare };
+  } catch (e) {
+    console.info(`[actors] hands: sem mãos em primeira pessoa (${(e as Error)?.message ?? e})`);
+    return null;
   }
 }

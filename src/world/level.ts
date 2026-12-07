@@ -52,6 +52,7 @@
 //  venda_back_out         lado de fora da porta dos fundos [2]
 //  miro_headlamp          lanterna de cabeça do Miro, caída na porta dos fundos [2]
 //  miro_body              catre do quartinho, onde o Miro está deitado (alto: colchão) [2]
+//  miro_body_head         cabeceira do catre (para onde vai a cabeça do corpo) [2]
 //  miro_notebook          caderninho do Miro (S4), no bolso do casaco [2]
 //  e14_glass / e14_glass_floor   E14: copo na beirada da prateleira / onde ele aparece no chão [2]
 //  e7_drip_venda          E7: goteira em cima da lanterna (venda) [1–3]
@@ -615,6 +616,7 @@ export async function buildLevel(ctx: LevelCtx): Promise<LevelData> {
     // quartinho do Miro: catre, garrafa térmica derramada, remédio, mesinha
     { const q = H.p(3.95, -2.75); catre(b, q.x, y, q.z, H.r(0)); }
     pt('miro_body', H.p(3.95, -2.75, 0.47));
+    pt('miro_body_head', H.p(3.95, -3.45, 0.47)); // cabeceira do catre (o rosto fica no fundo do quartinho)
     addProp('miro_thermos', thermosGroup(true), H.p(2.9, -2.1), H.r(0.7));
     { const q = H.p(3.2, -1.7); b.cyl('glass', q.x, y + 0.035, q.z, 0.03, 0.03, 0.08, 8, { color: 0x6a4a20, rx: Math.PI / 2 }); }
     { const q = H.p(1.3, -3.9); table(b, q.x, y, q.z, H.r(0), 0.6, 0.45, 0.65, 0x4a3b2e); }
