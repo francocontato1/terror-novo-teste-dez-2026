@@ -404,6 +404,9 @@ export class Game {
     this.player.setFrozen(true);
     this.player.body.teleport(h.pos.x, h.pos.y, h.pos.z);
     this.player.lookYaw = h.yaw; this.player.lookPitch = -0.05;
+    // olhos na altura do esconderijo (debaixo da cama 0,24 m; atrás do balcão 0,95 m) — sem isto a câmera ficava a 1,62 m,
+    // atravessando o colchão / por cima do balcão
+    this.player.eyeOverride = h.eye;
     this.player.setLight(false);
     this.player.emitNoise(1.5, 'hide', h.pos);
     this.hud.setPrompt('Sair', isTouch() ? '' : 'E');
@@ -414,6 +417,7 @@ export class Game {
     this.hidden = null;
     this.hideCooldown = 0.6;
     this.sfx('wardrobe_close', h.pos, 0.6);
+    this.player.eyeOverride = null;
     this.player.body.teleport(h.exit.x, h.exit.y, h.exit.z);
     this.player.setFrozen(false);
     this.player.emitNoise(2, 'hide', h.pos);
@@ -449,6 +453,7 @@ export class Game {
     for (const [id, i] of this.interactables) if (i.owner === 'story') this.interactables.delete(id);
     this.triggers = this.triggers.filter((t) => t.owner === 'level');
     if (this.hidden) { this.hidden = null; this.player.setFrozen(false); }
+    this.player.eyeOverride = null;
     if (this.snapshot) {
       this.flags = { ...this.snapshot.flags };
       this.inventory = new Set(this.snapshot.inv);
@@ -462,12 +467,23 @@ export class Game {
     this.player.moveScale = 1; this.player.canRun = true;
     this.input.resetToggles();
     this.creature.reset();
+    this.player.resetAudio();
+    this.restoreAmbs();
     this.fearTarget = 0;
     this.hud.clearSub();
     this.hud.bars(false);
     this.rc.post.blur.value = 0;
     void this.story.run(this.checkpointName, true);
   }
+
+  /** Volta a ambiência-base ao normal depois de uma captura (os laços continuam vivos; só os ganhos mudam). */
+  private restoreAmbs(): void {
+    this.zoneDirty = true; // insetos, vento e sala são reaplicados pela zona no próximo quadro
+    this.ambs.frogs?.setGain(0.3, 2);
+    this.ambs.rain?.setGain(0.6, 2);
+    this.ambs.room?.setGain(0.4, 2);
+  }
+  private zoneDirty = false;
 
   // ------------------------------------------------------------------ pausa
   pause(): void {
@@ -518,14 +534,23 @@ export class Game {
     for (const w of this.waiters) w.rej(new Cancelled());
     this.waiters = [];
     this.player.setFrozen(true);
+    // a ambiência-base (insetos, sapos, vento, água, chuva, sala) só silencia: se fosse parada, as referências em
+    // this.ambs ficariam mortas e a noite seguiria muda até o fim da sessão
+    const keep = new Set<Handle>(Object.values(this.ambs));
+    const silence = (): void => {
+      // laços locais do roteiro (batimento, estática, respiração no forro, motor do carro...) morrem aqui; o
+      // checkpoint recria o que precisar. Vale também para "Recomeçar do último ponto", que antes os deixava tocando.
+      this.audio.stopAll(0.8, (h) => h !== this.music && !keep.has(h));
+      for (const h of keep) h.setGain(0, 0.6);
+    };
     if (kind !== 'restart') {
       this.vibrate([80, 40, 200], 1);
       this.sfx('cr_drop', this.player.headPos.add(new THREE.Vector3(0, 1.2, 0)), 1);
       this.rc.post.black.value = 0.85;
       await new Promise((r) => setTimeout(r, 450));
-      this.audio.stopAll(0.8, (h) => h !== this.music);
+      silence();
       this.hud.sub('…', '', 2);
-    }
+    } else silence();
     await this.hud.fade(1, 0.9);
     this.rc.post.black.value = 0;
     await new Promise((r) => setTimeout(r, 1400));
@@ -562,6 +587,7 @@ export class Game {
     this.last = performance.now();
     this.opts.rc.renderer.setAnimationLoop(this.frame);
   }
+  private overlayPrev = false;
   private onCanvasClick = (): void => { if (!this.paused && !this.hud.overlayOpen && !this.input.locked) this.input.requestLock(); };
 
   private frame = (): void => {
@@ -570,7 +596,15 @@ export class Game {
     this.last = now;
     if (dt > 0.1) dt = 0.1;
     this.input.poll();
-    if (this.input.wasPressed('pause') && !this.hud.overlayOpen) { if (this.paused) this.resume(); else this.pause(); }
+    // a tecla que fechou o leitor/caderno (E, J, Tab, Esc, Enter) já foi usada: não pode também interagir, reabrir o
+    // caderno ou pausar neste quadro (antes J/Tab fechava e reabria o caderno, e E reabria a foto da família)
+    const ov = this.hud.overlayOpen;
+    if (this.overlayPrev && !ov) this.input.clearPressed();
+    this.overlayPrev = ov;
+    if (this.input.wasPressed('pause') && !ov) {
+      // com Configurações/Controles/confirmação abertos sobre a pausa, a tecla não retoma por baixo deles
+      if (this.paused) { if (!this.ui.querySelector('.panel[role="dialog"]')) this.resume(); } else this.pause();
+    }
     if (!this.paused) this.tick(dt);
     this.input.endFrame();
     this.rc.render();
@@ -616,7 +650,8 @@ export class Game {
     const pos = p.pos;
     const z = this.level.world.zoneAt(tmpV.set(pos.x, pos.y + 0.9, pos.z));
     const zid = z?.id ?? '';
-    if (zid !== this.zoneId) {
+    if (zid !== this.zoneId || this.zoneDirty) {
+      this.zoneDirty = false;
       this.zoneId = zid;
       this.zoneKind = z?.kind ?? '';
       this.indoor = !!z && z.kind !== 'area' && !!z.roofed;
@@ -646,8 +681,9 @@ export class Game {
     }
     // interação
     this.updateInteract(dt);
-    // criatura, mundo
-    this.creature.update(dt);
+    // criatura, mundo — com um documento ou o caderno aberto ela espera: a jogadora não pode reagir (entrada travada)
+    // e seria pega lendo
+    if (!overlay) this.creature.update(dt);
     this.level.update(dt, this.t, pos);
     // esperas do roteiro
     if (this.waiters.length) {

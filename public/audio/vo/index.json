@@ -18,5 +18,685 @@
     "text": "Você sabe por quê."
    }
   ]
+ },
+ "g_miro_1": {
+  "dur": 2.11,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.11,
+    "text": "A senhora é a irmã."
+   }
+  ]
+ },
+ "g_marta_1": {
+  "dur": 0.65,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 0.65,
+    "text": "Sou."
+   }
+  ]
+ },
+ "g_miro_2": {
+  "dur": 6.35,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 6.35,
+    "text": "Os bombeiro parou quando escureceu.\nDisseram que de noite a lama engole."
+   }
+  ]
+ },
+ "g_marta_2": {
+  "dur": 0.97,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 0.91,
+    "text": "E o senhor?"
+   }
+  ]
+ },
+ "g_miro_3": {
+  "dur": 1.67,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 1.67,
+    "text": "Eu fico aqui em cima."
+   }
+  ]
+ },
+ "g_marta_3": {
+  "dur": 1.3,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 1.3,
+    "text": "Me empresta isso."
+   }
+  ]
+ },
+ "g_miro_4": {
+  "dur": 6.56,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 6.56,
+    "text": "Canal três. Leva isso também.\nPra santo, se achar algum."
+   }
+  ]
+ },
+ "g_marta_4": {
+  "dur": 2.11,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.11,
+    "text": "Ela deu sinal. Lá na torre."
+   }
+  ]
+ },
+ "g_miro_5": {
+  "dur": 6.15,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 6.15,
+    "text": "Eu ligo pros bombeiro.\nAntes das seis eles não vêm, moça."
+   }
+  ]
+ },
+ "g_miro_6": {
+  "dur": 6.91,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 6.73,
+    "text": "Moça. Se ouvir alguém andando em cima,\nnão olha pra cima. Sai de debaixo."
+   }
+  ]
+ },
+ "r1_miro_1": {
+  "dur": 2.23,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.23,
+    "text": "…tá me ouvindo? Câmbio."
+   }
+  ]
+ },
+ "r1_marta_1": {
+  "dur": 0.81,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 0.57,
+    "text": "Tô."
+   }
+  ]
+ },
+ "r1_miro_2": {
+  "dur": 6.13,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 6.13,
+    "text": "Fica no barro. No barro ela não vem.\nNem em chão de terra."
+   }
+  ]
+ },
+ "r1_marta_2": {
+  "dur": 0.73,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 0.73,
+    "text": "Ela quem?"
+   }
+  ]
+ },
+ "s1_miro_lit": {
+  "dur": 7.33,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 4.97,
+    "text": "Apaga essa luz, moça. Ela vê a luz."
+   },
+   {
+    "t0": 5.57,
+    "t1": 7.33,
+    "text": "Sai de debaixo de telhado."
+   }
+  ]
+ },
+ "s1_miro_dark": {
+  "dur": 7.06,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 4.27,
+    "text": "Isso, moça, deixa apagada. Ela vê a luz."
+   },
+   {
+    "t0": 4.91,
+    "t1": 7.06,
+    "text": "Sai de debaixo de telhado."
+   }
+  ]
+ },
+ "a2_miro_oratorio": {
+  "dur": 5.25,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 5.25,
+    "text": "Tem um oratório na praça. Acende a vela."
+   }
+  ]
+ },
+ "a2_miro_shame": {
+  "dur": 9.37,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 5.92,
+    "text": "Moça. Eu devia ter descido\ncom ela. Com a sua irmã."
+   },
+   {
+    "t0": 7.39,
+    "t1": 9.15,
+    "text": "Eu fiquei aqui em cima."
+   }
+  ]
+ },
+ "a2_miro_descendo": {
+  "dur": 1.97,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 1.97,
+    "text": "Tô descendo, moça."
+   }
+  ]
+ },
+ "a2_miro_last": {
+  "dur": 6.94,
+  "cues": [
+   {
+    "t0": 1.21,
+    "t1": 6.94,
+    "text": "Moça… não consigo mexer… ela tá…"
+   }
+  ]
+ },
+ "a2_marta_miro": {
+  "dur": 2.8,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.8,
+    "text": "Miro? Miro, câmbio."
+   }
+  ]
+ },
+ "tape1": {
+  "dur": 31.12,
+  "cues": [
+   {
+    "t0": 0.57,
+    "t1": 6.75,
+    "text": "Hoje é dia… sei lá.\nA enfermeira falou que é terça."
+   },
+   {
+    "t0": 7.71,
+    "t1": 15.53,
+    "text": "Martinha. Eu fiz as tábuas. Cortei,\nlevei. O Miro segurou, o Zé pregou."
+   },
+   {
+    "t0": 15.57,
+    "t1": 20.19,
+    "text": "Ela pediu pra gente não fazer.\nPediu com educação."
+   },
+   {
+    "t0": 21.83,
+    "t1": 26.47,
+    "text": "Sua mãe nunca acreditou.\nFoi por isso que ela foi embora."
+   },
+   {
+    "t0": 27.11,
+    "t1": 31.12,
+    "text": "Você jurou que viu.\nE eu queria tanto que fosse alguém."
+   }
+  ]
+ },
+ "tape2": {
+  "dur": 31.71,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 1.8,
+    "text": "Lembra da lanterna?"
+   },
+   {
+    "t0": 1.91,
+    "t1": 8.03,
+    "text": "Você piscava três vezes da janela pra mim,\nquando eu tava no turno da noite,"
+   },
+   {
+    "t0": 8.21,
+    "t1": 13.67,
+    "text": "lá na obra. E alguém respondia\nlá de baixo, da beira do rio."
+   },
+   {
+    "t0": 13.67,
+    "t1": 20.41,
+    "text": "Você achava que era eu. Não era eu,\nfilha. Eu nem via sua janela de lá."
+   },
+   {
+    "t0": 21.05,
+    "t1": 24.09,
+    "text": "Era ela. A lamparina da Zilá."
+   },
+   {
+    "t0": 24.09,
+    "t1": 30.27,
+    "text": "Ela me falou uma vez, na porta da venda:\nSua menina me dá boa-noite, Ademar."
+   },
+   {
+    "t0": 30.61,
+    "t1": 31.71,
+    "text": "Eu respondo."
+   }
+  ]
+ },
+ "rec_1632": {
+  "dur": 15.31,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 4.16,
+    "text": "A Pisadeira, pra quem não é de Minas,\né uma velha comprida que mora no telhado."
+   },
+   {
+    "t0": 4.19,
+    "t1": 7.87,
+    "text": "Quando alguém dorme de barriga pra cima,\nela desce e senta no peito."
+   },
+   {
+    "t0": 8.17,
+    "t1": 11.37,
+    "text": "Você acorda e não consegue mexer,\nnão consegue gritar."
+   },
+   {
+    "t0": 12.41,
+    "t1": 15.07,
+    "text": "Em Desterro, ela tinha nome e endereço."
+   }
+  ]
+ },
+ "rec_1750": {
+  "dur": 15.9,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.72,
+    "text": "A casa dela tá de pé, Ma. Pregada."
+   },
+   {
+    "t0": 2.75,
+    "t1": 6.51,
+    "text": "Os pregos ainda tão lá, enferrujados,\ndá pra ver a marca do martelo."
+   },
+   {
+    "t0": 6.73,
+    "t1": 9.16,
+    "text": "Ninguém achou o corpo. Ninguém procurou."
+   },
+   {
+    "t0": 9.65,
+    "t1": 11.63,
+    "text": "Eu vou entrar amanhã cedo. Hoje não."
+   },
+   {
+    "t0": 11.79,
+    "t1": 15.67,
+    "text": "Hoje tem uma coisa andando no telhado\nda venda e eu tô fingindo que é gato."
+   }
+  ]
+ },
+ "rec_1840": {
+  "dur": 10.99,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.77,
+    "text": "Passei no posto.\nA mãe contava da bicicleta, lembra?"
+   },
+   {
+    "t0": 2.81,
+    "t1": 6.11,
+    "text": "Que eu caí na rua de cima e você\nme carregou no colo até aqui."
+   },
+   {
+    "t0": 7.01,
+    "t1": 10.79,
+    "text": "Eu ainda tenho a marca.\nVocê tinha nove anos e já era enfermeira."
+   }
+  ]
+ },
+ "s3_reporter_1": {
+  "dur": 2.31,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.31,
+    "text": "A senhora não tem medo da água, Dona Zilá?"
+   }
+  ]
+ },
+ "s3_zila_1": {
+  "dur": 3.44,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 3.44,
+    "text": "Medo eu tenho de gente.\nÁgua não tem maldade."
+   }
+  ]
+ },
+ "s3_reporter_2": {
+  "dur": 2.07,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.07,
+    "text": "E a casa nova que a empresa ofereceu?"
+   }
+  ]
+ },
+ "s3_zila_2": {
+  "dur": 7.16,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 6.09,
+    "text": "O meu menino ficou ali, ó. A firma levou\nos morto de quem pagou. O meu ficou."
+   },
+   {
+    "t0": 6.09,
+    "t1": 7.16,
+    "text": "Eu fico com ele."
+   }
+  ]
+ },
+ "whisper_1": {
+  "dur": 3.17,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 3.17,
+    "text": "Martinha… não dorme."
+   }
+  ]
+ },
+ "whisper_end": {
+  "dur": 1.84,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 1.84,
+    "text": "Agora dorme, Martinha."
+   }
+  ]
+ },
+ "ph_marta_audio": {
+  "dur": 13.4,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 6.21,
+    "text": "Lu. Para com isso.\nEla não fez nada, tá? Eu sei."
+   },
+   {
+    "t0": 7.71,
+    "t1": 13.4,
+    "text": "Eu sei faz tempo. Deixa isso\nlá no fundo. Por favor. Sobe."
+   }
+  ]
+ },
+ "ph_lucia_unsent": {
+  "dur": 3.76,
+  "cues": [
+   {
+    "t0": 0.01,
+    "t1": 3.76,
+    "text": "…Ô, Ma. Tá. Então eu faço sozinha."
+   }
+  ]
+ },
+ "a3_marta_levanta": {
+  "dur": 3.88,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 3.88,
+    "text": "Lu. Olha pra mim. Levanta."
+   }
+  ]
+ },
+ "a3_marta_corre": {
+  "dur": 2.73,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.73,
+    "text": "Não dá pra esconder com você assim. Corre."
+   }
+  ]
+ },
+ "a3_lucia_1": {
+  "dur": 5.79,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 3.73,
+    "text": "Ela deita em mim toda noite,\nMa. Pesa… mas não me leva."
+   },
+   {
+    "t0": 4.31,
+    "t1": 5.79,
+    "text": "Eu não devo nada pra ela."
+   }
+  ]
+ },
+ "a3_marta_1": {
+  "dur": 2.69,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.45,
+    "text": "Fica aqui. Perto da vela."
+   }
+  ]
+ },
+ "a3_lucia_2": {
+  "dur": 2.08,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.08,
+    "text": "Ela não quer a gente.\nEla quer que você fale."
+   }
+  ]
+ },
+ "a3_marta_2": {
+  "dur": 0.89,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 0.89,
+    "text": "Falar o quê?"
+   }
+  ]
+ },
+ "a3_lucia_3": {
+  "dur": 8.29,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 4.44,
+    "text": "Você sabe o quê. A cova do lado\ndo menino. Eu marquei pra ela."
+   },
+   {
+    "t0": 4.95,
+    "t1": 7.99,
+    "text": "Ela não pisa na terra, Ma.\nEla só desce pra quem deita."
+   }
+  ]
+ },
+ "cl_1": {
+  "dur": 0.66,
+  "cues": [
+   {
+    "t0": 0.19,
+    "t1": 0.66,
+    "text": "Fui eu."
+   }
+  ]
+ },
+ "cl_2": {
+  "dur": 1.33,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 1.31,
+    "text": "Eu falei seu nome."
+   }
+  ]
+ },
+ "cl_3": {
+  "dur": 4.51,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 4.51,
+    "text": "Eu tinha nove anos, eu tava\ncom medo, e eu falei seu nome."
+   }
+  ]
+ },
+ "cl_4": {
+  "dur": 1.6,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 1.6,
+    "text": "A senhora não fez nada."
+   }
+  ]
+ },
+ "cl_5": {
+  "dur": 3.3,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 3.3,
+    "text": "Ninguém fez nada. O Davi morreu sozinho."
+   }
+  ]
+ },
+ "cl_6": {
+  "dur": 0.96,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 0.96,
+    "text": "E eu sabia."
+   }
+  ]
+ },
+ "cl_7": {
+  "dur": 2.46,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.46,
+    "text": "Desculpa. Desculpa, Dona Zilá."
+   }
+  ]
+ },
+ "cl_s3": {
+  "dur": 4.11,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 4.11,
+    "text": "O João Batista ficou.\nAgora a senhora fica com ele."
+   }
+  ]
+ },
+ "cl_think": {
+  "dur": 2.08,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.08,
+    "text": "Fala, Marta. Fala logo."
+   }
+  ]
+ },
+ "au_lucia": {
+  "dur": 0.98,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 0.98,
+    "text": "Você falou pra ela?"
+   }
+  ]
+ },
+ "au_marta": {
+  "dur": 0.67,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 0.67,
+    "text": "Falei."
+   }
+  ]
+ },
+ "bark_breath": {
+  "dur": 2.63,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 2.63,
+    "text": "Respira. Quatro segundos. Solta."
+   }
+  ]
+ },
+ "bark_lucia_name": {
+  "dur": 0.53,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 0.53,
+    "text": "Lu?"
+   }
+  ]
+ },
+ "bark_lucia_call": {
+  "dur": 0.99,
+  "cues": [
+   {
+    "t0": 0.0,
+    "t1": 0.99,
+    "text": "Lúcia!"
+   }
+  ]
  }
 }

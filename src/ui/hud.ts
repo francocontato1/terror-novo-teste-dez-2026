@@ -63,9 +63,14 @@ export class Hud {
   }
   clearSub(): void { this.subs.innerHTML = ''; this.subTimer = 0; }
 
+  private promptKey: string | null = null;
+  /** Chamado a cada quadro pelo Game: só reescreve o DOM quando o texto muda (innerHTML por quadro custa caro no celular). */
   setPrompt(text: string | null, key?: string): void {
-    if (!text) { this.prompt.classList.remove('show'); this.dot.classList.remove('show'); return; }
     const k = key ?? (this.touch ? '' : 'E');
+    const id = text ? k + '\u0000' + text : null;
+    if (id === this.promptKey) return;
+    this.promptKey = id;
+    if (!text) { this.prompt.classList.remove('show'); this.dot.classList.remove('show'); return; }
     this.prompt.innerHTML = `${k ? `<kbd>${k}</kbd>` : ''}${escapeHtml(text)}`;
     this.prompt.classList.add('show');
     this.dot.classList.add('show');
@@ -115,11 +120,17 @@ export class Hud {
     return new Promise((r) => setTimeout(() => { this.card.classList.remove('show'); setTimeout(r, 1800); }, secs * 1000));
   }
 
+  private brHold = false;
+  private brBar = -1;
+  private brFx = -1;
+  /** Chamado a cada quadro: escreve estilos só quando mudam de forma perceptível. */
   setBreath(holding: boolean, frac: number, fear: number): void {
-    this.holdbar.classList.toggle('show', holding);
-    (this.holdbar.firstElementChild as HTMLElement).style.transform = `scaleX(${Math.max(0, 1 - frac)})`;
+    if (holding !== this.brHold) { this.brHold = holding; this.holdbar.classList.toggle('show', holding); }
+    const bar = Math.round(Math.max(0, 1 - frac) * 200) / 200;
+    if (holding && bar !== this.brBar) { this.brBar = bar; (this.holdbar.firstElementChild as HTMLElement).style.transform = `scaleX(${bar})`; }
     const k = holding ? Math.max(0, (frac - 0.55) / 0.45) : 0;
-    this.breathFx.style.opacity = String(Math.min(1, k * 0.9 + fear * 0.35));
+    const fx = Math.round(Math.min(1, k * 0.9 + fear * 0.35) * 100) / 100;
+    if (fx !== this.brFx) { this.brFx = fx; this.breathFx.style.opacity = String(fx); }
   }
 
   openNotebook(onClose: () => void): void {

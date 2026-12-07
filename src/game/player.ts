@@ -41,7 +41,9 @@ export class Player {
   holdT = 0;
   holdCap = 8;
   holdCooldown = 0;
-  breathState: 'calm' | 'fast' | 'panic' | 'hold' | 'none' = 'calm';
+  // 'none' no início: o primeiro quadro calcula 'calm' e liga o laço de respiração calma (antes ele só tocava
+  // depois de a jogadora passar por 'fast' e voltar)
+  breathState: 'calm' | 'fast' | 'panic' | 'hold' | 'none' = 'none';
   private breathHandle: Handle | null = null;
   private breathId = '';
   heart: Handle | null = null;
@@ -60,6 +62,8 @@ export class Player {
   time = 0;
   onNoise: ((n: NoiseEvent) => void) | null = null;
   headHeight = 1.62;
+  /** altura dos olhos imposta (esconderijo: debaixo da cama, atrás do balcão); null = em pé/agachada */
+  eyeOverride: number | null = null;
   indoor = false;
   lastSafePos = new THREE.Vector3();
   onFlashlightEmpty: (() => void) | null = null;
@@ -284,7 +288,7 @@ export class Player {
 
   private syncCamera(dt: number): void {
     const p = this.body.pos;
-    const eye = THREE.MathUtils.lerp(1.62, 1.02, this.crouch);
+    const eye = this.eyeOverride ?? THREE.MathUtils.lerp(1.62, 1.02, this.crouch);
     this.headHeight = eye;
     this.yaw.position.set(p.x, this.body.feetY + eye, p.z);
     this.yaw.rotation.y = this.lookYaw;
@@ -323,6 +327,14 @@ export class Player {
   setFrozen(f: boolean): void {
     this.frozen = f;
     if (f) this.vel.set(0, 0);
+  }
+
+  /** Depois de um stopAll (captura/reinício): esquece o laço de respiração para recriá-lo no próximo quadro. */
+  resetAudio(): void {
+    this.breathHandle?.stop(0.3);
+    this.breathHandle = null;
+    this.breathId = '';
+    this.breathState = 'none';
   }
 
   dispose(): void { this.breathHandle?.stop(0.3); this.heart?.stop(0.3); }

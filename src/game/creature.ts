@@ -442,7 +442,8 @@ export class Creature {
     this.litT = 0; this.freezeT = 0;
     if (this.blinkT > 0) { this.g.rc.post.black.value = this.blinkPrev; this.blinkT = 0; }
     this.stopBreath(0.3);
-    if (this.chaseMusic) { this.chaseMusic = false; this.prevMusic = null; }
+    // a trilha da perseguição não sobrevive ao reinício (antes ficava tocando e virava a "anterior" da próxima)
+    if (this.chaseMusic) { this.chaseMusic = false; this.g.setMusic(this.prevMusic, 2); this.prevMusic = null; }
     this.setInsects(false);
     this.vanishOnLight = true;
     this.onLit = null;
@@ -1022,12 +1023,18 @@ export class Creature {
       return;
     }
     this.safeT = 0; this.watchT = 0;
-    if (this.canCatchFromHere()) {
-      this.cancelRoute();
-      this.dropT = 0.6;
-      this.breathHitchT = 1.0;
-      this.snd('cr_breath_hitch', 0.9);
-      return;
+    // descida: só depois de um instante de perseguição (nunca no quadro em que ela se derrama do forro) e só sobre quem
+    // ela acabou de ouvir/ver (embaixo ela é cega — SCARE §6.3/§6.4). Em cima de alguém calado e no escuro, ela espreita:
+    // prender o fôlego, parada, sempre funciona.
+    if (this.stateT > 1.2 && this.canCatchFromHere()) {
+      if (this.memoryAge() < 1.5) {
+        this.cancelRoute();
+        this.dropT = 0.6;
+        this.breathHitchT = 1.0;
+        this.snd('cr_breath_hitch', 0.9);
+        return;
+      }
+      if (this.canStalkHere(1.8)) { this.beginStalk(rand(4, 6), false, this.pos.clone()); return; }
     }
     if (this.lostT > 8) { this.endChase('busca'); return; }
     if (this.stateT > 40) { this.endChase('retirada'); return; }
@@ -1035,7 +1042,9 @@ export class Creature {
     if (this.retargetT <= 0 || this.routeDone) {
       this.retargetT = 0.7;
       this.refreshBlocked();
-      const n = this.nearestAllowedNode(this.feet, true);
+      // persegue a ÚLTIMA POSIÇÃO PERCEBIDA (som/luz), não a posição real: antes ela rastreava a jogadora calada e no
+      // escuro por até 8 s, como se visse através do forro
+      const n = this.nearestAllowedNode(this.lastKnown, true);
       if (n) {
         const last = this.routeNode[this.routeNode.length - 1];
         if (this.routeDone || last !== n.id) this.routeToNode(n.id, (2.6 + this.aggression * 0.6) * (this.surf === 'wire' ? 0.8 : 1));
@@ -1164,7 +1173,7 @@ export class Creature {
   private pullFromHide(): void {
     const g = this.g;
     this.snd('wardrobe_open', 1);
-    if (g.hidden) { const h = g.hidden; g.hidden = null; g.player.setFrozen(false); g.player.body.teleport(h.exit.x, h.exit.y, h.exit.z); }
+    if (g.hidden) { const h = g.hidden; g.hidden = null; g.player.eyeOverride = null; g.player.setFrozen(false); g.player.body.teleport(h.exit.x, h.exit.y, h.exit.z); }
     this.readPlayer();
     this.beginCatch();
   }

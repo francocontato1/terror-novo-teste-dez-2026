@@ -19,7 +19,7 @@ B = V.BUILD
 TEX = os.path.join(B, 'lucia'); os.makedirs(TEX, exist_ok=True)
 OUT = os.path.join(V.REPO, 'public', 'models'); os.makedirs(OUT, exist_ok=True)
 FROM = int(os.environ.get('VZ_FROM', '1'))
-SCR = '/tmp/claude-0/s/251293610934/scratchpad'
+SCR = os.environ.get('VZ_DL', '/tmp/claude-0/s/251293610934/scratchpad')   # where dl-chars-ual/ was extracted
 UAL1 = os.environ.get('VZ_UAL1', SCR + '/dl-chars-ual/ual1/Animation Library[Standard]/Godot/AnimationLibrary_Godot_Standard.glb')
 U = V.MPFB_USER
 FPS = 30

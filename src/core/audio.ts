@@ -278,6 +278,8 @@ class HandleImpl implements Handle {
   private extraSrc: AudioScheduledSourceNode[] = [];
   private ended: (() => void)[] = [];
   private stopped = false;
+  /** finish() já rodou (nós desligados, handle solto do motor) */
+  private done = false;
   private posFn: (() => Vec3Like) | null = null;
   private raf = 0;
 
@@ -415,7 +417,8 @@ class HandleImpl implements Handle {
   fail(): void { this.finish(); }
 
   private finish(): void {
-    if (!this.playing && this.stopped) return;
+    if (this.done) return;
+    this.done = true;
     this.playing = false;
     this.stopped = true;
     cancelAnimationFrame(this.raf);
@@ -429,7 +432,9 @@ class HandleImpl implements Handle {
 
   stop(fade = 0.05): void {
     if (this.stopped) return;
-    if (!this.src) { this.stopped = true; this.finish(); return; }
+    // parado antes de o buffer chegar: finish() precisa rodar de verdade (antes a guarda o pulava e o handle ficava
+    // para sempre no conjunto do motor, sem disparar onEnd)
+    if (!this.src) { this.finish(); return; }
     const t = this.eng.ctx.currentTime;
     this.gain.gain.cancelScheduledValues(t);
     this.gain.gain.setValueAtTime(this.gain.gain.value, t);
@@ -461,6 +466,6 @@ class HandleImpl implements Handle {
   }
 
   onEnd(fn: () => void): void {
-    if (this.stopped && !this.playing) fn(); else this.ended.push(fn);
+    if (this.done) fn(); else this.ended.push(fn);
   }
 }

@@ -151,18 +151,37 @@ export function pew(b: Builder, x: number, y: number, z: number, rot: number, w 
 }
 
 export function saint(b: Builder, x: number, y: number, z: number, rot: number, scale = 1, faceless = true): void {
-  // Nossa Senhora de louça: manto em cone, cabeça; sem rosto (esmalte foi embora)
+  // Nossa Senhora de louça: túnica em sino, manto/véu sobre a cabeça e os ombros, mãos postas; sem rosto (o esmalte foi embora)
   const m = new THREE.Matrix4();
-  const body = new THREE.CylinderGeometry(0.06 * scale, 0.16 * scale, 0.55 * scale, 12);
-  m.compose(new THREE.Vector3(x, y + 0.275 * scale, z), new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rot, 0)), new THREE.Vector3(1, 1, 1));
-  b.geo('ceramic', body, m, { color: 0x9db3c9 });
-  const head = new THREE.SphereGeometry(0.065 * scale, 10, 8);
-  m.compose(new THREE.Vector3(x, y + 0.6 * scale, z), new THREE.Quaternion(), new THREE.Vector3(0.9, 1.1, 0.9));
-  b.geo('ceramic', head, m, { color: faceless ? 0xb8ad9a : 0xd9c9b0 });
-  const veil = new THREE.CylinderGeometry(0.07 * scale, 0.12 * scale, 0.22 * scale, 10, 1, true);
-  m.compose(new THREE.Vector3(x, y + 0.56 * scale, z), new THREE.Quaternion(), new THREE.Vector3(1, 1, 1));
-  b.geo('ceramic', veil, m, { color: 0x8aa2bd });
-  body.dispose(); head.dispose(); veil.dispose();
+  const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, rot, 0));
+  const S = new THREE.Vector3(scale, scale, scale);
+  const lathe = (pts: [number, number][], seg: number): THREE.LatheGeometry => new THREE.LatheGeometry(pts.map(([r, h]) => new THREE.Vector2(r, h)), seg);
+  // peanha (nuvem/base) + túnica
+  const body = lathe([[0, 0], [0.165, 0], [0.17, 0.03], [0.145, 0.065], [0.122, 0.16], [0.106, 0.3], [0.098, 0.4], [0.1, 0.46], [0.093, 0.5], [0.062, 0.535], [0.03, 0.552], [0, 0.556]], 14);
+  m.compose(new THREE.Vector3(x, y, z), q, S);
+  b.geo('ceramic', body, m, { color: 0x8f969a }); // louça encardida de lodo
+  // cabeça (oval, sem feições)
+  const head = new THREE.SphereGeometry(0.056, 12, 9);
+  m.compose(new THREE.Vector3(x, y + 0.605 * scale, z), q, new THREE.Vector3(0.88 * scale, 1.1 * scale, 0.95 * scale));
+  b.geo('ceramic', head, m, { color: faceless ? 0x9c917f : 0xc4b49c });
+  // manto azul: casca do alto da cabeça até a cintura, aberta na frente pelo próprio corte do torno
+  const veil = new THREE.LatheGeometry([[0.128, 0.3], [0.124, 0.38], [0.118, 0.45], [0.104, 0.51], [0.082, 0.56], [0.072, 0.6], [0.064, 0.645], [0.042, 0.675], [0.001, 0.686]].map(([r, h]) => new THREE.Vector2(r, h)), 14, Math.PI * 0.27, Math.PI * 1.46);
+  m.compose(new THREE.Vector3(x, y, z), q, S);
+  b.geo('ceramic', veil, m, { color: 0x5d7694 });
+  // forro do manto (faces invertidas): sem ele, pela abertura da frente se via através da casca
+  const lining = veil.clone();
+  lining.scale(0.96, 1, 0.96);
+  if (lining.index) lining.setIndex(Array.from(lining.index.array).reverse());
+  const ln = lining.attributes.normal as THREE.BufferAttribute;
+  for (let i = 0; i < ln.count; i++) ln.setXYZ(i, -ln.getX(i), -ln.getY(i), -ln.getZ(i));
+  b.geo('ceramic', lining, m, { color: 0x56708f });
+  lining.dispose();
+  // mãos postas
+  const hands = new THREE.BoxGeometry(0.035, 0.07, 0.03);
+  const hp = new THREE.Vector3(0, 0.43 * scale, 0.1 * scale).applyQuaternion(q);
+  m.compose(new THREE.Vector3(x + hp.x, y + hp.y, z + hp.z), q.clone().multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.35, 0, 0))), S);
+  b.geo('ceramic', hands, m, { color: 0xa89c88 });
+  body.dispose(); head.dispose(); veil.dispose(); hands.dispose();
 }
 
 /** Oratório de beira de estrada: pilar de alvenaria com nicho, santo e lugar da vela. Retorna posição da vela. */

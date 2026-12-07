@@ -285,8 +285,13 @@ export class Story {
         this.cause = '';
         r.bg(async () => { await r.wait(1.4); void g.hud.showCard(`<div style="${CAVEAT};font-size:2.4em">${t}</div>`, 2.6); });
       }
-      const ot = g.flags.objT, og = g.flags.objG;
-      if (resumed && typeof ot === 'string' && typeof og === 'string') r.bg(async () => { await r.wait(2.5); g.objective(ot, og); });
+      // no retorno, repete o objetivo ATUAL depois do fade (lido na hora: o salvo no checkpoint é o do trecho anterior
+      // e, mostrado 2,5 s depois, sobrescrevia o que o segmento acabou de pôr — ex.: "a janela dos fundos" já do lado de fora)
+      if (resumed) r.bg(async () => {
+        await r.wait(2.5);
+        const ot = g.flags.objT, og = g.flags.objG;
+        if (typeof ot === 'string' && typeof og === 'string') g.objective(ot, og);
+      });
       r.hintLoop();
       for (; i < ORDER.length; i++) {
         const name = ORDER[i];
@@ -326,6 +331,9 @@ export class Story {
     g.audio.duck(1, 0.5);
     for (const h of this.loops.values()) h.stop(0.5);
     this.loops.clear();
+    // a captura para todos os laços: sem zerar a referência, a chuva no telhado nunca mais voltava (Ato 3)
+    this.roofRain?.stop(0.5);
+    this.roofRain = null;
     this.luFollow(false);
     this.atticBreathOn(false);
     g.fearTarget = 0;
@@ -606,6 +614,8 @@ class Run {
   }
   async read(html: string, style: 'paper' | 'hand' | 'screen' = 'paper'): Promise<void> {
     if (style !== 'screen') this.g.sfx('paper', null, 0.5);
+    // solta o mouse (como o caderno): com o ponteiro travado o clique ia para o canvas e "clique para fechar" não fechava
+    this.g.input.exitLock();
     await new Promise<void>((res) => this.g.hud.read(html, style, () => { if (!isTouch()) this.g.input.requestLock(); res(); }));
     this.alive();
   }
@@ -1169,9 +1179,14 @@ class Run {
   private async a1Rua(res: boolean): Promise<void> {
     const g = this.g;
     this.startPose(res, 'rua_east', 'rua_mid');
-    g.setMusic('mus_explore', 5, 0.28);
-    this.obj('As fitas laranja', 'Seguir as fitas da Lu, poste por poste, até a base dela.');
-    this.hints(['As fitas laranja nos postes. A Lu marca tudo.', 'A última fita é na venda do Seu Tonho. A da tabela da Copa.']);
+    // quem volta (oratório da praça/da rua aceso) já com a mochila não precisa voltar à venda: antes o roteiro esperava
+    // a jogadora entrar na venda de novo enquanto o objetivo mandava ir à torre — nada acontecia na igreja
+    const had = this.f('backpack');
+    g.setMusic(had ? null : 'mus_explore', 5, 0.28);
+    if (!had) {
+      this.obj('As fitas laranja', 'Seguir as fitas da Lu, poste por poste, até a base dela.');
+      this.hints(['As fitas laranja nos postes. A Lu marca tudo.', 'A última fita é na venda do Seu Tonho. A da tabela da Copa.']);
+    }
     // E1: passos mancos em cima de uma casa da rua
     if (!this.f('e1')) this.watch('e1', async () => {
       await this.until(() => this.near('e1_trigger', 5));
@@ -1199,18 +1214,20 @@ class Run {
       this.e3watch();
     });
     // a venda
-    await this.until(() => this.near('venda_inside', 2.4) || this.near('venda_backpack', 3) || (g.zoneId === 'venda'));
-    g.setMusic(null, 4);
-    if (!this.f('venda_in')) {
-      this.set('venda_in');
-      this.s.busy++;
-      await this.wait(0.6);
-      await this.line('bark_lucia_call');
-      await this.wait(1.6);
-      this.s.busy--;
+    if (!had) {
+      await this.until(() => this.near('venda_inside', 2.4) || this.near('venda_backpack', 3) || (g.zoneId === 'venda'));
+      g.setMusic(null, 4);
+      if (!this.f('venda_in')) {
+        this.set('venda_in');
+        this.s.busy++;
+        await this.wait(0.6);
+        await this.line('bark_lucia_call');
+        await this.wait(1.6);
+        this.s.busy--;
+      }
+      this.obj('As fitas laranja', 'A base da Lu. Procurar as coisas dela.');
+      this.hints(['A mochila dela. No canto do colchonete.', 'O canto da Lu, perto da janela da frente.']);
     }
-    this.obj('As fitas laranja', 'A base da Lu. Procurar as coisas dela.');
-    this.hints(['A mochila dela. No canto do colchonete.', 'O canto da Lu, perto da janela da frente.']);
     this.drip('e7_drip_venda');
     if (!this.f('n2340')) this.watch('n2340', async () => {
       const pr = this.P('venda_prints');
@@ -1979,6 +1996,9 @@ class Run {
       this.s.atticBreathOn(false);
       this.s.applyActors();
       // checkpoint gravado depois do gatilho (SCARE §6.8): quem for pega na fuga volta ao pé da escada, com a Lu
+      // (esquece o oratório aceso antes de subir: senão o retorno punha a jogadora lá fora, longe do trilho da fuga,
+      // e a regra "parar = ser pega" a alcançava em 3,6 s)
+      this.set('spawnAt', '');
       g.checkpoint('a3_attic');
       g.markCheckpointState();
       this.s.busy--;

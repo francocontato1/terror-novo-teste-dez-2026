@@ -21,7 +21,8 @@ export class Input {
     this.canvas = canvas;
     window.addEventListener('keydown', (e) => this.onKey(e, true));
     window.addEventListener('keyup', (e) => this.onKey(e, false));
-    window.addEventListener('blur', () => { this.keys.clear(); this.held.clear(); this.move.x = this.move.y = 0; });
+    // perder o foco (alt-tab) sem keyup: zera teclas E o vetor de movimento do teclado (senão ela segue andando sozinha)
+    window.addEventListener('blur', () => { this.keys.clear(); this.held.clear(); this.updateKeyMove(); this.move.x = this.move.y = 0; });
     document.addEventListener('mousemove', (e) => {
       if (document.pointerLockElement !== this.canvas || !this.enabled) return;
       const s = settings().sensitivity * 0.0022;
@@ -32,10 +33,11 @@ export class Input {
     canvas.addEventListener('mousedown', (e) => {
       if (!this.enabled) return;
       if (document.pointerLockElement !== canvas) return;
-      if (e.button === 0) this.press('interact');
+      // botão esquerdo segura de verdade: interações de "segurar" (vela, deitar, falar) também funcionam no mouse
+      if (e.button === 0) this.down('interact');
       if (e.button === 2) this.down('focus');
     });
-    window.addEventListener('mouseup', (e) => { if (e.button === 2) this.up('focus'); });
+    window.addEventListener('mouseup', (e) => { if (e.button === 0) this.up('interact'); if (e.button === 2) this.up('focus'); });
     canvas.addEventListener('contextmenu', (e) => e.preventDefault());
     if (isTouch()) this.touch = new TouchControls(this, uiRoot);
   }
@@ -95,6 +97,8 @@ export class Input {
     this.held.delete(a);
   }
   press(a: Action): void { this.pressed.add(a); this.released.add(a); }
+  /** Descarta os toques deste quadro (a tecla que fechou um painel não pode agir também no jogo). */
+  clearPressed(): void { this.pressed.clear(); this.released.clear(); }
 
   /** Respiração: segurar (teclado/gamepad) ou alternar (toque, se configurado). */
   setBreathToggle(on: boolean): void { this.toggles.breath = on; }
@@ -256,9 +260,9 @@ export class TouchControls {
         downAt = performance.now();
         input.lastDevice = 'touch';
         if (a === 'breath' && settings().breathToggle) {
-          const on = !input.breathHeld;
-          input.setBreathToggle(on);
-          if (on) input.down('breath'); else input.up('breath');
+          // só o estado alternado: se 'breath' também ficasse em `held`, o arquejo (fim do ar) não soltaria o fôlego
+          // e ela voltaria a prender sozinha depois do intervalo
+          input.setBreathToggle(!input.breathHeld);
           this.sync();
           return;
         }
@@ -283,11 +287,15 @@ export class TouchControls {
   }
 
   show(on: boolean): void { this.root.classList.toggle('hidden', !on); }
+  private readyOn = false;
+  private readyLabel = 'USAR';
+  /** Chamado a cada quadro: só toca no DOM quando muda. */
   setInteractReady(on: boolean, label?: string): void {
     const b = this.btn.interact;
     if (!b) return;
-    b.classList.toggle('ready', on);
-    b.textContent = label ?? 'USAR';
+    const l = label ?? 'USAR';
+    if (on !== this.readyOn) { this.readyOn = on; b.classList.toggle('ready', on); }
+    if (l !== this.readyLabel) { this.readyLabel = l; b.textContent = l; }
   }
   sync(): void {
     const i = this.input;
